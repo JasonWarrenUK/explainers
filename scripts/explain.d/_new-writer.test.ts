@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -9,6 +9,12 @@ import { spawnSync } from 'node:child_process';
 // of the repo layout rather than imported. Each case checks the same three
 // things: exit code, whether the two source files are intact or updated, and
 // that no .bak file is left behind on any path.
+//
+// Failures are forced with dangling symlinks into a directory that does not
+// exist, never with read-only permissions: root ignores permission bits, so a
+// chmod-based case passes on a laptop and fails in any container running as
+// root. A dangling link fails the same way for every user: existsSync() says
+// the path is free, then the write through it throws ENOENT.
 
 // vitest runs from the project root; import.meta.url is not a plain file
 // URL under its jsdom environment, so cwd is the reliable anchor here.
@@ -46,9 +52,11 @@ beforeEach(() => {
 	cpSync(join(REPO_ROOT, REGISTRY_REL), registryPath);
 });
 
+function blockPath(path: string): void {
+	symlinkSync(join(sandbox, 'does-not-exist', 'target'), path);
+}
+
 afterEach(() => {
-	// Undo any read-only directory a case set up, or rmSync cannot clear it.
-	chmodSync(componentsDir, 0o755);
 	rmSync(sandbox, { recursive: true, force: true });
 });
 
@@ -67,10 +75,10 @@ describe('_new-writer.ts write', () => {
 	it('restores both files and leaves no backups when a write fails', () => {
 		const explainersBefore = readFileSync(explainersPath, 'utf8');
 		const registryBefore = readFileSync(registryPath, 'utf8');
-		// Backups land beside their sources; the component stub is the only
-		// write into this directory, so making it read-only fails the third
-		// write after the first two have already gone through.
-		chmodSync(componentsDir, 0o555);
+		// Both backups and both source writes go through; the component stub
+		// is the third write, so blocking its path fails after the first two
+		// have already landed.
+		blockPath(join(componentsDir, 'BlockedWrite.svelte'));
 		const { status, stderr } = run('write', 'blocked-write');
 		expect(status).toBe(1);
 		expect(stderr).toContain('write failed, restored originals');
@@ -81,14 +89,16 @@ describe('_new-writer.ts write', () => {
 
 	it('reports a failed backup through fail() and leaves no backups', () => {
 		const explainersBefore = readFileSync(explainersPath, 'utf8');
-		// registry.ts lives in the read-only directory, so its .bak cannot be
-		// created: the first backup succeeds, the second throws before any
-		// source file is touched.
-		chmodSync(componentsDir, 0o555);
+		const registryBefore = readFileSync(registryPath, 'utf8');
+		// The first backup succeeds, the second throws before any source file
+		// is touched.
+		blockPath(`${registryPath}.bak`);
 		const { status, stderr } = run('write', 'blocked-backup');
 		expect(status).toBe(1);
 		expect(stderr).toContain('write failed, restored originals');
 		expect(readFileSync(explainersPath, 'utf8')).toBe(explainersBefore);
+		expect(readFileSync(registryPath, 'utf8')).toBe(registryBefore);
+		expect(existsSync(join(componentsDir, 'BlockedBackup.svelte'))).toBe(false);
 		expect(strandedBackups()).toEqual([]);
 	});
 });

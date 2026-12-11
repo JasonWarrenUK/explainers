@@ -9,9 +9,11 @@
 	import { base } from '$app/paths';
 	import { slide } from 'svelte/transition';
 	import { getLivery, liveryStyle } from '$lib/components/explainers/livery';
+	import { explainerHref, type EntryRoute } from '$lib/navigation/entry-route';
 	import type { ExplainerMeta } from '$lib/data/types';
 
-	let { explainer }: { explainer: ExplainerMeta } = $props();
+	/** `from` is the hub this card sits on, when that hub is a route worth remembering. */
+	let { explainer, from }: { explainer: ExplainerMeta; from?: EntryRoute } = $props();
 
 	const livery = $derived(getLivery(explainer.id));
 	let open = $state(false);
@@ -49,7 +51,7 @@
 		{#if open}
 			<div class="detail" id={detailId} transition:slide={{ duration: slideDuration() }}>
 				<p class="blurb">{explainer.blurb}</p>
-				<a class="go" href="{base}/explainer/{explainer.id}" aria-label="Read {explainer.title}">
+				<a class="go" href="{base}{explainerHref(explainer.id, from)}" aria-label="Read {explainer.title}">
 					Read the explainer <span aria-hidden="true">→</span>
 				</a>
 			</div>
