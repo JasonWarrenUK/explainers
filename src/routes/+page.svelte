@@ -45,10 +45,6 @@
 
 <svelte:head>
 	<title>Explainers</title>
-	<!--
-		Faces only the liveried index cards need on this page: the display and
-		label faces of the explainers that do not wear the shared three.
-	-->
 	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 

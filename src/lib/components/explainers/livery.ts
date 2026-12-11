@@ -18,6 +18,8 @@ export interface Livery {
 	rule: string;
 	accent: string;
 	display: string;
+	/** Italic for display faces the explainer only ever sets slanted. */
+	displayStyle?: 'normal' | 'italic';
 	displayWeight: number;
 	displayTracking: string;
 	label: string;
@@ -30,7 +32,8 @@ export interface Livery {
 	 * Englishes. The rest match the explainer's own masthead: the asterisk of
 	 * a reconstructed form, the stone's dark second face, the break in the
 	 * clay, the template braces, the form's boxes, the scraped under-text,
-	 * the punched card's clipped corner and the verification stamp.
+	 * the punched card's clipped corner and the verification stamp, and a
+	 * red frieze band for Reach.
 	 */
 	motif?:
 		| 'graph-paper'
@@ -42,7 +45,8 @@ export interface Livery {
 		| 'comb'
 		| 'ghost'
 		| 'clipped'
-		| 'stamp';
+		| 'stamp'
+		| 'frieze';
 	/** Highlighter colour behind the card title, where the explainer uses one. */
 	highlight?: string;
 	/** Grid line colour for the graph-paper motif. */
@@ -242,6 +246,30 @@ export const liveries: Record<string, Livery> = {
 		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
 		body: "'Barlow', system-ui, sans-serif",
 		scheme: 'dark'
+	},
+	/*
+	 * Reach's tuff theme (.claude/themes/reach-tuff-html.json), light variant
+	 * by default. On Reach's own page, reach.css defines the
+	 * --reach-livery-* bridge from its live tokens, so the nav and ground
+	 * follow its light/dark switch; anywhere else (the index card) they are
+	 * unset and the light hexes apply. The red is the frieze its controls sit
+	 * on, which is what a reader remembers of the page.
+	 */
+	reach: {
+		ground: 'var(--reach-livery-ground, #efeae2)',
+		panel: 'var(--reach-livery-panel, #efeae2)',
+		ink: 'var(--reach-livery-ink, #272219)',
+		inkSoft: 'var(--reach-livery-ink-soft, #5d5649)',
+		rule: 'var(--reach-livery-rule, #c6bcac)',
+		accent: 'var(--reach-livery-accent, #9f2f24)',
+		display: "'Instrument Serif', 'Iowan Old Style', Palatino, Georgia, serif",
+		displayStyle: 'italic',
+		displayWeight: 400,
+		displayTracking: '-0.02em',
+		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
+		body: "'Newsreader', 'Iowan Old Style', Palatino, Georgia, serif",
+		scheme: 'light',
+		motif: 'frieze'
 	}
 };
 
@@ -253,7 +281,7 @@ export const liveries: Record<string, Livery> = {
 export const cardFontsHref =
 	'https://fonts.googleapis.com/css2?' +
 	[
-		'family=Instrument+Serif',
+		'family=Instrument+Serif:ital@0;1',
 		'family=IBM+Plex+Sans:wght@400',
 		'family=Bodoni+Moda:opsz,wght@6..96,400',
 		'family=Barlow+Condensed:wght@500',
@@ -291,6 +319,7 @@ export function liveryStyle(id: string): string {
 		`--livery-rule: ${l.rule}`,
 		`--livery-accent: ${l.accent}`,
 		`--livery-display: ${l.display}`,
+		`--livery-display-style: ${l.displayStyle ?? 'normal'}`,
 		`--livery-display-weight: ${l.displayWeight}`,
 		`--livery-display-tracking: ${l.displayTracking}`,
 		`--livery-label: ${l.label}`,
