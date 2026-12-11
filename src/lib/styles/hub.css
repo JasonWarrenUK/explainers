@@ -3,6 +3,15 @@
  * Tokens come from +layout.svelte; nothing here names a colour directly.
  */
 
+/*
+ * Under Jason's site the core site's proxy puts its shared top bar (.corridor)
+ * first in <body>, with its own skip link and the way home. Anything marked
+ * data-standalone-only is this site's copy of those, and steps aside.
+ */
+body:has(> .corridor) [data-standalone-only] {
+	display: none;
+}
+
 .hub {
 	max-width: var(--ex-hub-width);
 	margin: 0 auto;
