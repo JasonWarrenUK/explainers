@@ -22,6 +22,17 @@
 					"value": "explainers-eta.vercel.app"
 				}
 			]
+		},
+		{
+			"source": "/",
+			"destination": "/gallery/explainers",
+			"permanent": false,
+			"missing": [
+				{
+					"type": "host",
+					"value": "explainers-eta.vercel.app"
+				}
+			]
 		}
 	]
 }
