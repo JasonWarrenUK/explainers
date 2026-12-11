@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import HowTo from './unhurried/HowTo.svelte';
 	import Question from './unhurried/Question.svelte';
 	import TwoSided from './unhurried/TwoSided.svelte';
@@ -7,7 +9,12 @@
 	let guess = $state<string | null>(null);
 </script>
 
-<div class="un-shell">
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.rubbing} />
+</svelte:head>
+
+<div class="un-shell look-rubbing">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
@@ -21,6 +28,10 @@
 					<br />
 					A surprising amount of what they said about it survives. Almost none of it was written for
 					us, and that turns out to be exactly why it can be trusted.
+				</p>
+				<p class="rubbing-faces" aria-hidden="true">
+					<span><b class="rubbing-seal">敕</b>The face meant to travel</span>
+					<span>The face meant to stay home</span>
 				</p>
 			</header>
 

@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import Waiting from './unhurried/Waiting.svelte';
 	import Question from './unhurried/Question.svelte';
 
@@ -17,14 +19,22 @@
 
 <svelte:head>
 	<title>What Exists</title>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.form} />
 </svelte:head>
 
-<div class="un-shell">
+<div class="un-shell look-form">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
 				<p class="un-eyebrow">Five of six · Designing records</p>
-				<h1>What Exists</h1>
+				<p class="form-label" aria-hidden="true">Title (block capitals, one letter per box)</p>
+				<h1 class="form-comb" aria-label="What Exists">
+					{#each ['W', 'H', 'A', 'T', '', 'E', 'X', 'I', 'S'] as letter, i (i)}
+						<span aria-hidden="true">{letter}</span>
+					{/each}
+					<span class="over" aria-hidden="true">TS</span>
+				</h1>
 				<p class="un-standfirst">
 					Before anybody can build a computer system, somebody has to decide what kinds of thing it
 					will know about, and what facts it is allowed to hold about each of them.

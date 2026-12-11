@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import HowTo from './unhurried/HowTo.svelte';
 	import Question from './unhurried/Question.svelte';
 	import Stepped from './unhurried/Stepped.svelte';
@@ -8,6 +10,11 @@
 	let guess = $state<string | null>(null);
 	let broken = $state(false);
 </script>
+
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.clay} />
+</svelte:head>
 
 {#snippet shipExtra()}
 	<div class="un-fossil-kids" style="margin-bottom: 1rem;">
@@ -275,7 +282,7 @@
 	</p>
 {/snippet}
 
-<div class="un-shell">
+<div class="un-shell look-clay">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
@@ -290,6 +297,9 @@
 					The people who came afterwards lived among the ruins, could see them perfectly well, and
 					had lost the ability to read a single word of the writing left on them.
 				</p>
+				<div class="clay-chain" aria-hidden="true">
+					<span></span><span></span><span></span><span class="gone"></span><span></span><span></span>
+				</div>
 			</header>
 
 			<section class="un-section">

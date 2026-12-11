@@ -1,0 +1,416 @@
+/*
+ * Six looks for the six explainers that used to share the unhurried layer.
+ *
+ * Each class sits beside `.un-shell` on one explainer and re-points the
+ * layer's tokens: palette, faces and weights. Layout stays in unhurried.css.
+ * Each look is tied to its explainer's argument, so a change here should
+ * keep that tie or replace it. Faces load from each explainer's own
+ * <svelte:head>. livery.ts copies these values for the cards and the nav:
+ * change both together.
+ */
+
+/* ---------- Inherited Property: the cognate table ----------
+ * A philology handbook: cool paper, Gentium (built for linguists), and the
+ * correspondences marked in magenta, because the argument is that the
+ * consistent difference, not the resemblance, is the evidence. The asterisk
+ * is the mark for a form nobody ever wrote down. */
+.look-cognate {
+	--un-paper: #edf0f2;
+	--un-paper-deep: #e1e6ea;
+	--un-card: #fbfcfd;
+	--un-ink: #16202a;
+	--un-ink-mid: #3a4754;
+	--un-ink-soft: #52606c;
+	--un-rule: #c5cdd5;
+	--un-rule-soft: #d8dee4;
+	--un-mark: #a3245e;
+	--un-mark-soft: #d99ab6;
+	--un-deep: #1d4f6e;
+	--un-deep-soft: #a9c3d4;
+	--un-quiet-ground: #dfe4e8;
+	--un-quiet-rule: #c5cdd5;
+	--un-quiet-ink-mid: #3a4754;
+	--un-quiet-ink: #16202a;
+	--un-shadow: rgba(22, 32, 42, 0.07);
+	--un-font-display: 'Gentium Book Plus', 'Charis SIL', Georgia, serif;
+	--un-font-body: 'Gentium Book Plus', 'Charis SIL', Georgia, serif;
+	--un-font-label: 'Gentium Book Plus', 'Charis SIL', Georgia, serif;
+	--un-display-weight: 700;
+	--un-heading-weight: 700;
+	--un-display-tracking: -0.005em;
+}
+.look-cognate .un-root {
+	font-size: 20px;
+}
+.look-cognate .un-mast h1::before {
+	content: '*';
+	color: var(--un-mark);
+	margin-right: 0.04em;
+}
+.look-cognate .un-eyebrow,
+.look-cognate .un-howto-lab,
+.look-cognate .un-two-which {
+	letter-spacing: 0.06em;
+	text-transform: none;
+	font-style: italic;
+	font-size: 0.95rem;
+}
+
+/* ---------- The Other Face: the rubbing ----------
+ * One stone, two faces. The page is the face meant to travel: pale, carved
+ * capitals, a cinnabar seal. Turn an exhibit over and you get the face meant
+ * for home, as an ink rubbing. */
+.look-rubbing {
+	--un-paper: #f3efe6;
+	--un-paper-deep: #e8e2d5;
+	--un-card: #fbf9f4;
+	--un-ink: #1f1e1c;
+	--un-ink-mid: #45423d;
+	--un-ink-soft: #5d5850;
+	--un-rule: #d3cbbc;
+	--un-rule-soft: #e2dccf;
+	--un-mark: #a8321f;
+	--un-mark-soft: #d9988c;
+	--un-deep: #45423d;
+	--un-deep-soft: #b9b2a5;
+	--un-quiet-ground: #e3ddd1;
+	--un-quiet-rule: #cdc5b5;
+	--un-quiet-ink-mid: #45423d;
+	--un-quiet-ink: #1f1e1c;
+	--un-shadow: rgba(31, 30, 28, 0.08);
+	--un-font-display: 'Marcellus', 'Trajan Pro', Georgia, serif;
+	--un-font-body: 'Crimson Pro', Georgia, serif;
+	--un-font-label: 'Marcellus', Georgia, serif;
+	--un-display-weight: 400;
+	--un-heading-weight: 400;
+	--un-display-tracking: 0.02em;
+	--rubbing-ground: #1f1e1c;
+	--rubbing-ink: #ebe5d8;
+	--rubbing-ink-mid: #cfc7b7;
+	--rubbing-seal: #e8806f;
+}
+.look-rubbing .un-root {
+	font-size: 22px;
+}
+.look-rubbing .un-two.reverse {
+	background: radial-gradient(circle at 30% 35%, #2c2a27, var(--rubbing-ground) 70%);
+	border-color: var(--rubbing-ground);
+	color: var(--rubbing-ink);
+}
+.look-rubbing .un-two.reverse h3,
+.look-rubbing .un-two.reverse strong {
+	color: var(--rubbing-ink);
+}
+.look-rubbing .un-two.reverse p,
+.look-rubbing .un-two.reverse .un-two-when {
+	color: var(--rubbing-ink-mid);
+}
+.look-rubbing .un-two.reverse .un-term,
+.look-rubbing .un-two.reverse .un-two-which {
+	color: var(--rubbing-seal);
+}
+.look-rubbing .un-two.reverse .un-turn {
+	color: var(--rubbing-ink);
+	border-color: var(--rubbing-ink-mid);
+}
+.look-rubbing .un-two.reverse .un-turn:hover {
+	background: var(--rubbing-ink);
+	color: var(--rubbing-ground);
+}
+.look-rubbing .rubbing-faces {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	margin-top: 2.2rem;
+	font-family: var(--un-font-label);
+	font-size: 0.72rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	line-height: 1.4;
+}
+.look-rubbing .rubbing-faces span {
+	padding: 0.9rem 1rem;
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+.look-rubbing .rubbing-faces span:first-child {
+	background: var(--un-card);
+	border: 1px solid var(--un-rule);
+	color: var(--un-ink-mid);
+}
+.look-rubbing .rubbing-faces span:last-child {
+	background: var(--rubbing-ground);
+	color: var(--rubbing-ink);
+}
+.look-rubbing .rubbing-seal {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 1.7rem;
+	height: 1.7rem;
+	background: var(--un-mark);
+	color: var(--un-paper);
+	font-size: 0.95rem;
+	letter-spacing: 0;
+}
+
+/* ---------- The Break: clay and patina ----------
+ * Fired clay and slab serifs cut like a stylus, with patina where the
+ * bronze was. The chain under the standfirst is the explainer's point:
+ * literacy is a line of readers, and one missing link ends it. */
+.look-clay {
+	--un-paper: #dfcdaf;
+	--un-paper-deep: #d3bf9d;
+	--un-card: #ebe0cb;
+	--un-ink: #2a1c12;
+	--un-ink-mid: #45321f;
+	--un-ink-soft: #57412e;
+	--un-rule: #b89d76;
+	--un-rule-soft: #cbb38f;
+	--un-mark: #1a5053;
+	--un-mark-soft: #7fa7a4;
+	--un-deep: #1a5053;
+	--un-deep-soft: #93b5b1;
+	--un-quiet-ground: #cbb592;
+	--un-quiet-rule: #ad9470;
+	--un-quiet-ink-mid: #3a2a1c;
+	--un-quiet-ink: #1f140c;
+	--un-shadow: rgba(42, 28, 18, 0.12);
+	--un-font-display: 'Zilla Slab', Rockwell, Georgia, serif;
+	--un-font-body: 'Source Serif 4', Georgia, serif;
+	--un-font-label: 'Zilla Slab', Rockwell, Georgia, serif;
+	--un-display-weight: 700;
+	--un-heading-weight: 700;
+	--un-display-tracking: -0.01em;
+}
+.look-clay .un-root {
+	font-size: 20px;
+}
+.look-clay .un-mast {
+	position: relative;
+}
+.look-clay .clay-chain {
+	display: flex;
+	gap: 0.4rem;
+	margin-top: 2rem;
+}
+.look-clay .clay-chain span {
+	width: 1.7rem;
+	height: 0.8rem;
+	border: 2.5px solid var(--un-mark);
+	border-radius: 0.5rem;
+}
+.look-clay .clay-chain span.gone {
+	border: 2px dashed var(--un-rule);
+}
+
+/* ---------- The Apparatus: the finds register ----------
+ * A typed catalogue card from a site that does not exist. The braces in the
+ * title are the template slot showing through: the giveaway that the page
+ * only reveals at the end, there all along for anybody looking. */
+.look-register {
+	--un-paper: #efe4c4;
+	--un-paper-deep: #e5d7ae;
+	--un-card: #f8f1dc;
+	--un-ink: #24211b;
+	--un-ink-mid: #474134;
+	--un-ink-soft: #5b5444;
+	--un-rule: #cdbd92;
+	--un-rule-soft: #ddd0a9;
+	--un-mark: #a3360a;
+	--un-mark-soft: #dfa07c;
+	--un-deep: #7a2c0b;
+	--un-deep-soft: #d9b48f;
+	--un-quiet-ground: #e2d4a9;
+	--un-quiet-rule: #c9b98c;
+	--un-quiet-ink-mid: #474134;
+	--un-quiet-ink: #24211b;
+	--un-shadow: rgba(36, 33, 27, 0.1);
+	--un-font-display: 'Courier Prime', 'Courier New', monospace;
+	--un-font-body: 'Literata', Georgia, serif;
+	--un-font-label: 'Courier Prime', 'Courier New', monospace;
+	--un-display-weight: 700;
+	--un-heading-weight: 700;
+	--un-display-tracking: -0.01em;
+}
+.look-register .un-root {
+	font-size: 19px;
+}
+.look-register .un-mast h1 {
+	font-size: clamp(2.3rem, 7.4vw, 3.7rem);
+}
+.look-register .register-slot::before,
+.look-register .register-slot::after {
+	color: var(--un-mark);
+}
+/* Empty alt text: the braces are decoration, not part of the title. */
+.look-register .register-slot::before {
+	content: '{' / '';
+}
+.look-register .register-slot::after {
+	content: '}' / '';
+}
+.look-register .register-stamp {
+	display: inline-block;
+	margin-top: 2rem;
+	transform: rotate(-4deg);
+	border: 2.5px solid var(--un-mark);
+	color: var(--un-mark);
+	font-family: var(--un-font-label);
+	font-weight: 700;
+	font-size: 0.8rem;
+	letter-spacing: 0.1em;
+	padding: 0.3rem 0.6rem;
+}
+
+/* ---------- What Exists: the form ----------
+ * The page is the form. Rules are printed in drop-out green, the ink that
+ * scanners are built not to see, and the title runs out of boxes. */
+.look-form {
+	--un-paper: #f1f6f1;
+	--un-paper-deep: #e3eee4;
+	--un-card: #ffffff;
+	--un-ink: #0f1f17;
+	--un-ink-mid: #30463a;
+	--un-ink-soft: #445b4f;
+	--un-rule: #9fcab1;
+	--un-rule-soft: #c8e0d1;
+	--un-mark: #17683b;
+	--un-mark-soft: #8cc2a3;
+	--un-deep: #17683b;
+	--un-deep-soft: #b9dcc6;
+	--un-quiet-ground: #e0ebe2;
+	--un-quiet-rule: #9fcab1;
+	--un-quiet-ink-mid: #30463a;
+	--un-quiet-ink: #0f1f17;
+	--un-shadow: rgba(15, 31, 23, 0.07);
+	--un-font-display: 'Public Sans', system-ui, sans-serif;
+	--un-font-body: 'Public Sans', system-ui, sans-serif;
+	--un-font-label: 'Space Mono', ui-monospace, monospace;
+	--un-display-weight: 800;
+	--un-heading-weight: 700;
+	--un-display-tracking: -0.01em;
+}
+.look-form .un-root {
+	font-size: 19px;
+	line-height: 1.68;
+}
+.look-form .un-eyebrow,
+.look-form .form-label {
+	color: var(--un-mark);
+}
+.look-form .form-label {
+	font-family: var(--un-font-label);
+	font-size: 0.66rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin: 0 0 0.35rem;
+}
+.look-form .form-comb {
+	display: flex;
+	align-items: stretch;
+	margin: 0 0 1.6rem;
+	font-family: var(--un-font-display);
+	font-weight: 800;
+	font-size: clamp(1.55rem, 6.4vw, 2.6rem);
+	line-height: 1;
+}
+.look-form .form-comb span {
+	width: 1.18em;
+	height: 1.5em;
+	display: grid;
+	place-items: center;
+	border: 1.5px solid var(--un-rule);
+	border-left: none;
+	background: var(--un-card);
+}
+.look-form .form-comb span:first-child {
+	border-left: 1.5px solid var(--un-rule);
+}
+.look-form .form-comb span.over {
+	width: auto;
+	border: none;
+	background: none;
+	color: var(--un-mark);
+	padding-left: 0.08em;
+}
+
+/* ---------- The Older Layer: the palimpsest ----------
+ * A clean book hand on top, and an older one scraped back but still
+ * showing, at right angles, the way under-texts run in the real ones. The
+ * ghost lines quote the formulae the explainer says outlived the theology. */
+.look-palimpsest {
+	--un-paper: #ebe5e1;
+	--un-paper-deep: #e1d8d2;
+	--un-card: #f6f2ef;
+	--un-ink: #1d1a1c;
+	--un-ink-mid: #433c40;
+	--un-ink-soft: #5a5056;
+	--un-rule: #cfc2ba;
+	--un-rule-soft: #ddd3cc;
+	--un-mark: #8e3f26;
+	--un-mark-soft: #c98f78;
+	--un-deep: #6b3324;
+	--un-deep-soft: #d4b3a6;
+	--un-quiet-ground: #dfd6d0;
+	--un-quiet-rule: #c9bcb3;
+	--un-quiet-ink-mid: #433c40;
+	--un-quiet-ink: #1d1a1c;
+	--un-shadow: rgba(29, 26, 28, 0.08);
+	--un-font-display: 'Spectral', Georgia, serif;
+	--un-font-body: 'Spectral', Georgia, serif;
+	--un-font-label: 'Spectral', Georgia, serif;
+	--un-display-weight: 600;
+	--un-heading-weight: 600;
+	--un-display-tracking: -0.01em;
+	--palimpsest-under: 'IM Fell English', Georgia, serif;
+}
+.look-palimpsest .un-root {
+	font-size: 20px;
+}
+.look-palimpsest .un-mast {
+	position: relative;
+}
+.look-palimpsest .un-mast > :not(.palimpsest-under) {
+	position: relative;
+}
+/* Narrow screens: the under-text runs across the top margin, clear of the title. */
+.look-palimpsest .palimpsest-under {
+	position: absolute;
+	top: 0.6rem;
+	left: 0;
+	right: 0;
+	height: 1.6rem;
+	overflow: hidden;
+	white-space: nowrap;
+	transform: rotate(-3deg);
+	font-family: var(--palimpsest-under);
+	font-style: italic;
+	font-size: 1rem;
+	line-height: 1.5;
+	color: #b0583a;
+	opacity: 0.22;
+	pointer-events: none;
+	user-select: none;
+}
+/* Wide screens: it runs at right angles down the margin, as real under-texts do. */
+@media (min-width: 64rem) {
+	.look-palimpsest .palimpsest-under {
+		top: 3rem;
+		left: auto;
+		right: -11rem;
+		bottom: 0;
+		width: 8rem;
+		height: auto;
+		white-space: normal;
+		transform: none;
+		writing-mode: vertical-rl;
+		font-size: 1.35rem;
+	}
+}
+.look-palimpsest .un-section h3 {
+	font-family: var(--palimpsest-under);
+	font-style: italic;
+	font-weight: 400;
+	color: var(--un-mark);
+}
