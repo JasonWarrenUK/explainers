@@ -91,9 +91,10 @@
 	.theme-toggle button:hover {
 		background: color-mix(in srgb, var(--reach-bone) 8%, transparent);
 	}
+	/* Cream on the held red in both schemes (reach.css, --reach-red-solid). */
 	.theme-toggle button[aria-pressed="true"] {
-		background: var(--reach-red);
-		color: var(--reach-bone);
+		background: var(--reach-red-solid);
+		color: var(--reach-on-dark);
 	}
 	.theme-toggle button:focus-visible {
 		outline: 2px solid var(--reach-ochre);
