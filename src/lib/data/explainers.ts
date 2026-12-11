@@ -85,6 +85,13 @@ export const explainers: ExplainerMeta[] = [
 		blurb:
 			'A perfect diamond lattice is colourless. Every colour, from Cape yellow to the Hope’s blue, is a wrong atom, a missing one or a shear through the crystal: set what the mantle did and read the grade.',
 		tags: ['science', 'data']
+	},
+	{
+		id: 'reach',
+		title: 'Reach',
+		blurb:
+			'Which is further from Sorrento: Positano, nine kilometres east, or Naples, twenty-six across the water? A chart of how far a first-century Sorrentine could get, measured in wind, season and cargo.',
+		tags: ['history', 'data']
 	}
 ];
 

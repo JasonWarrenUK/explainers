@@ -18,7 +18,14 @@ describe('getExplainersByTag', () => {
 		const history = getExplainersByTag('history');
 		const ids = history.map((e) => e.id).sort();
 		expect(ids).toEqual(
-			['4-englishes', 'inherited-property', 'the-break', 'the-older-layer', 'the-other-face'].sort()
+			[
+				'4-englishes',
+				'inherited-property',
+				'reach',
+				'the-break',
+				'the-older-layer',
+				'the-other-face'
+			].sort()
 		);
 	});
 

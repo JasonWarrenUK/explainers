@@ -12,5 +12,6 @@ export const explainerComponents: Record<string, () => Promise<{ default: Compon
 	'what-everyone-said': () => import('./WhatEveryoneSaid.svelte'),
 	'norway-is-not-a-boolean': () => import('./NorwayIsNotABoolean.svelte'),
 	'last-verified': () => import('./LastVerified.svelte'),
-	'colour-is-a-defect': () => import('./colour-is-a-defect/ColourIsADefect.svelte')
+	'colour-is-a-defect': () => import('./colour-is-a-defect/ColourIsADefect.svelte'),
+	reach: () => import('./reach/Reach.svelte')
 };

@@ -138,6 +138,30 @@ export const liveries: Record<string, Livery> = {
 		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
 		body: "'Barlow', system-ui, sans-serif",
 		scheme: 'dark'
+	},
+	/*
+	 * Reach's tuff theme (.claude/themes/reach-tuff-html.json), light variant
+	 * by default. On Reach's own page, reach.css defines the
+	 * --reach-livery-* bridge from its live tokens, so the nav and ground
+	 * follow its light/dark switch; anywhere else (the index card) they are
+	 * unset and the light hexes apply. The red is the frieze its controls sit
+	 * on, which is what a reader remembers of the page.
+	 */
+	reach: {
+		ground: 'var(--reach-livery-ground, #efeae2)',
+		panel: 'var(--reach-livery-panel, #efeae2)',
+		ink: 'var(--reach-livery-ink, #272219)',
+		inkSoft: 'var(--reach-livery-ink-soft, #5d5649)',
+		rule: 'var(--reach-livery-rule, #c6bcac)',
+		accent: 'var(--reach-livery-accent, #9f2f24)',
+		display: "'Instrument Serif', 'Iowan Old Style', Palatino, Georgia, serif",
+		displayStyle: 'italic',
+		displayWeight: 400,
+		displayTracking: '-0.02em',
+		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
+		body: "'Newsreader', 'Iowan Old Style', Palatino, Georgia, serif",
+		scheme: 'light',
+		motif: 'frieze'
 	}
 };
 
