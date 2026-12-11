@@ -1,25 +1,14 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import Trail from './Trail.svelte';
+	import type { ContextLink } from '$lib/navigation/entry-route';
 
-	/** Hrefs are base-relative ('/collection/x'); the deployment base is added here. */
-	interface NextLink {
-		href: string;
-		label: string;
-	}
-
-	let {
-		backHref,
-		backLabel,
-		next
-	}: { backHref: string; backLabel: string; next?: NextLink } = $props();
+	/** The tag or collection the reader came by; null when they came from the index or no route is known. */
+	let { context }: { context: ContextLink | null } = $props();
 </script>
 
 <div class="explainer-nav">
 	<div class="explainer-nav-inner">
-		<a class="explainer-nav-btn" href="{base}{backHref}">← {backLabel}</a>
-		{#if next}
-			<a class="explainer-nav-btn" href="{base}{next.href}">{next.label} →</a>
-		{/if}
+		<Trail {context} />
 	</div>
 </div>
 
@@ -39,28 +28,11 @@
 	.explainer-nav-inner {
 		max-width: var(--explainer-nav-width, var(--ex-hub-width));
 		margin: 0 auto;
-		padding: 0.85rem 1.6rem;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-	.explainer-nav-btn {
-		font-family: var(--explainer-nav-font, var(--ex-font-mono));
-		font-size: 0.74rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--explainer-nav-ink, var(--ex-ink-soft));
-		text-decoration: none;
-		padding: 0.35rem 0;
-		white-space: nowrap;
-		transition: color 120ms ease;
-	}
-	.explainer-nav-btn:hover {
-		color: var(--explainer-nav-accent, var(--ex-mark));
-	}
-	.explainer-nav-btn:focus-visible {
-		outline: 2px solid var(--explainer-nav-accent, var(--ex-mark));
-		outline-offset: 3px;
+		padding: 0.6rem 1.6rem;
+		--trail-font: var(--explainer-nav-font, var(--ex-font-mono));
+		--trail-tracking: 0.14em;
+		--trail-ink: var(--explainer-nav-ink, var(--ex-ink-soft));
+		--trail-accent: var(--explainer-nav-accent, var(--ex-mark));
+		--trail-rule: var(--explainer-nav-rule, var(--ex-rule));
 	}
 </style>
