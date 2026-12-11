@@ -1,19 +1,25 @@
 <script lang="ts">
 	import ExplainerNav from '$lib/components/shared/ExplainerNav.svelte';
+	import ReadOn from '$lib/components/shared/ReadOn.svelte';
 	import { liveryStyle } from '$lib/components/explainers/livery';
+	import { forwardPlan } from '$lib/navigation/forward';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 	const Explainer = $derived(data.component);
+	const plan = $derived(forwardPlan(data.meta, data.route));
 </script>
 
 <svelte:head>
-	<title>{data.meta.title}</title>
+	<title>{data.meta.title} | Jason Warren</title>
 </svelte:head>
 
 <div class="explainer-page" style={liveryStyle(data.meta.id)}>
 	<ExplainerNav context={data.context} />
-	<Explainer />
+	<main id="main-content" tabindex="-1">
+		<Explainer />
+	</main>
+	<ReadOn {plan} />
 </div>
 
 <style>
@@ -30,5 +36,8 @@
 		--explainer-nav-ink: var(--livery-ink-soft);
 		--explainer-nav-accent: var(--livery-accent);
 		--explainer-nav-font: var(--livery-label);
+	}
+	main {
+		display: flow-root;
 	}
 </style>
