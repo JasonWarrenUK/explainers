@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import Waiting from './unhurried/Waiting.svelte';
 	import HowTo from './unhurried/HowTo.svelte';
 	import Question from './unhurried/Question.svelte';
@@ -57,14 +59,16 @@
 
 <svelte:head>
 	<title>The Apparatus</title>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.register} />
 </svelte:head>
 
-<div class="un-shell">
+<div class="un-shell look-register">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
 				<p class="un-eyebrow">Four of six · Making stories by machine</p>
-				<h1>The Apparatus</h1>
+				<h1>The <span class="register-slot">Apparatus</span></h1>
 				<p class="un-standfirst">
 					It is possible to build a machine that invents stories: you write the rules rather than
 					the words, set it running, and read what comes out.
@@ -73,6 +77,7 @@
 					The hard part is not making it produce a great deal. Anything can produce a great deal. The
 					hard part is making the things it produces feel meaningfully different from one another.
 				</p>
+				<p class="register-stamp" aria-hidden="true">Find 0447 · Season II</p>
 			</header>
 
 			<section class="un-section">

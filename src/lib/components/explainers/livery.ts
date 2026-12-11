@@ -29,10 +29,24 @@ export interface Livery {
 	 * The explainer's signature, so a card reads as that explainer even when
 	 * collapsed to a title: graph paper and a highlighter for the assessment
 	 * sheet, a highlighter for Norway, an inset manuscript frame for the four
-	 * Englishes, a red frieze band for Reach. None for explainers whose
-	 * palette alone carries it.
+	 * Englishes. The rest match the explainer's own masthead: the asterisk of
+	 * a reconstructed form, the stone's dark second face, the break in the
+	 * clay, the template braces, the form's boxes, the scraped under-text,
+	 * the punched card's clipped corner and the verification stamp, and a
+	 * red frieze band for Reach.
 	 */
-	motif?: 'graph-paper' | 'frame' | 'frieze';
+	motif?:
+		| 'graph-paper'
+		| 'frame'
+		| 'asterisk'
+		| 'diptych'
+		| 'crack'
+		| 'template'
+		| 'comb'
+		| 'ghost'
+		| 'clipped'
+		| 'stamp'
+		| 'frieze';
 	/** Highlighter colour behind the card title, where the explainer uses one. */
 	highlight?: string;
 	/** Grid line colour for the graph-paper motif. */
@@ -58,12 +72,98 @@ const unhurried: Livery = {
 const iowan = "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif";
 
 export const liveries: Record<string, Livery> = {
-	'inherited-property': unhurried,
-	'the-other-face': unhurried,
-	'the-break': unhurried,
-	'the-apparatus': unhurried,
-	'what-exists': unhurried,
-	'the-older-layer': unhurried,
+	/* Values copied from unhurried/looks.css: change both together. */
+	'inherited-property': {
+		ground: '#edf0f2',
+		panel: '#fbfcfd',
+		ink: '#16202a',
+		inkSoft: '#3a4754',
+		rule: '#c5cdd5',
+		accent: '#a3245e',
+		display: "'Gentium Book Plus', 'Charis SIL', Georgia, serif",
+		displayWeight: 700,
+		displayTracking: '-0.005em',
+		label: "'Gentium Book Plus', 'Charis SIL', Georgia, serif",
+		body: "'Gentium Book Plus', 'Charis SIL', Georgia, serif",
+		scheme: 'light',
+		motif: 'asterisk'
+	},
+	'the-other-face': {
+		ground: '#f3efe6',
+		panel: '#f3efe6',
+		ink: '#1f1e1c',
+		inkSoft: '#45423d',
+		rule: '#d3cbbc',
+		accent: '#a8321f',
+		display: "'Marcellus', 'Trajan Pro', Georgia, serif",
+		displayWeight: 400,
+		displayTracking: '0.02em',
+		label: "'Marcellus', Georgia, serif",
+		body: "'Crimson Pro', Georgia, serif",
+		scheme: 'light',
+		motif: 'diptych'
+	},
+	'the-break': {
+		ground: '#dfcdaf',
+		panel: '#dfcdaf',
+		ink: '#2a1c12',
+		inkSoft: '#45321f',
+		rule: '#b89d76',
+		accent: '#1a5053',
+		display: "'Zilla Slab', Rockwell, Georgia, serif",
+		displayWeight: 700,
+		displayTracking: '-0.01em',
+		label: "'Zilla Slab', Rockwell, Georgia, serif",
+		body: "'Source Serif 4', Georgia, serif",
+		scheme: 'light',
+		motif: 'crack'
+	},
+	'the-apparatus': {
+		ground: '#efe4c4',
+		panel: '#efe4c4',
+		ink: '#24211b',
+		inkSoft: '#474134',
+		rule: '#cdbd92',
+		accent: '#a3360a',
+		display: "'Courier Prime', 'Courier New', monospace",
+		displayWeight: 700,
+		displayTracking: '-0.01em',
+		label: "'Courier Prime', 'Courier New', monospace",
+		body: "'Literata', Georgia, serif",
+		scheme: 'light',
+		motif: 'template',
+		gridLine: '#ddd0a9'
+	},
+	'what-exists': {
+		ground: '#f1f6f1',
+		panel: '#f1f6f1',
+		ink: '#0f1f17',
+		inkSoft: '#30463a',
+		rule: '#9fcab1',
+		accent: '#17683b',
+		display: "'Public Sans', system-ui, sans-serif",
+		displayWeight: 800,
+		displayTracking: '-0.01em',
+		label: "'Space Mono', ui-monospace, monospace",
+		body: "'Public Sans', system-ui, sans-serif",
+		scheme: 'light',
+		motif: 'comb'
+	},
+	'the-older-layer': {
+		ground: '#ebe5e1',
+		panel: '#ebe5e1',
+		ink: '#1d1a1c',
+		inkSoft: '#433c40',
+		rule: '#cfc2ba',
+		accent: '#8e3f26',
+		display: "'Spectral', Georgia, serif",
+		displayWeight: 600,
+		displayTracking: '-0.01em',
+		label: "'Spectral', Georgia, serif",
+		body: "'Spectral', Georgia, serif",
+		scheme: 'light',
+		motif: 'ghost'
+	},
 	'the-cost-of-looking-fine': {
 		...unhurried,
 		ground: '#efeee8',
@@ -97,14 +197,17 @@ export const liveries: Record<string, Livery> = {
 	},
 	'what-everyone-said': {
 		...unhurried,
-		ground: '#f7f3ea',
-		panel: '#f7f3ea',
-		ink: '#1f1b16',
-		inkSoft: '#4a423a',
-		rule: '#dcd3c4',
+		ground: '#f8ece2',
+		panel: '#f8ece2',
+		ink: '#1e1a17',
+		inkSoft: '#463d37',
+		rule: '#e0c6b4',
 		accent: '#3b3a8c',
+		display: "'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif",
 		displayWeight: 600,
-		displayTracking: '-0.01em'
+		displayTracking: '-0.01em',
+		body: "'IBM Plex Serif', Georgia, serif",
+		motif: 'clipped'
 	},
 	'norway-is-not-a-boolean': {
 		...unhurried,
@@ -118,12 +221,17 @@ export const liveries: Record<string, Livery> = {
 	},
 	'last-verified': {
 		...unhurried,
-		ground: '#f6f2e9',
-		panel: '#f6f2e9',
+		ground: '#f4f5f2',
+		panel: '#ffffff',
 		ink: '#1c1e24',
-		inkSoft: '#43474f',
-		rule: '#dcd4c4',
-		accent: '#2a3f6b'
+		inkSoft: '#41454d',
+		rule: '#d1d4cd',
+		accent: '#2a3f6b',
+		display: "'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif",
+		displayWeight: 800,
+		displayTracking: '-0.02em',
+		body: "'PT Serif', Georgia, serif",
+		motif: 'stamp'
 	},
 	'colour-is-a-defect': {
 		ground: '#0b0b0d',
@@ -166,12 +274,34 @@ export const liveries: Record<string, Livery> = {
 };
 
 /**
- * Faces only the liveried cards need, beyond the shared three the layout
- * loads: the display and label faces of the explainers that do not wear
- * them. Every page that lists ExplainerCards puts this in its head.
+ * Faces the liveried cards need on a hub page: the display and label faces
+ * of every explainer that does not wear the hub's own three. Each explainer
+ * page loads its own full set; this is only what a card shows.
  */
 export const cardFontsHref =
-	'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap';
+	'https://fonts.googleapis.com/css2?' +
+	[
+		'family=Instrument+Serif:ital@0;1',
+		'family=IBM+Plex+Sans:wght@400',
+		'family=Bodoni+Moda:opsz,wght@6..96,400',
+		'family=Barlow+Condensed:wght@500',
+		'family=Barlow:wght@400',
+		'family=Gentium+Book+Plus:wght@400;700',
+		'family=Marcellus',
+		'family=Crimson+Pro:wght@400',
+		'family=Zilla+Slab:wght@700',
+		'family=Source+Serif+4:wght@400',
+		'family=Courier+Prime:wght@400;700',
+		'family=Literata:wght@400',
+		'family=Public+Sans:wght@400;800',
+		'family=Space+Mono',
+		'family=Spectral:wght@400;600',
+		'family=IBM+Plex+Sans+Condensed:wght@600',
+		'family=IBM+Plex+Serif:wght@400',
+		'family=Libre+Franklin:wght@800',
+		'family=PT+Serif:wght@400',
+		'display=swap'
+	].join('&');
 
 /** The livery for an explainer, or the house look if it has none. */
 export function getLivery(id: string): Livery {

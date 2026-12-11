@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import HowTo from './unhurried/HowTo.svelte';
 	import Question from './unhurried/Question.svelte';
 	import Word from './unhurried/Word.svelte';
@@ -16,7 +18,12 @@
 	const NEGATION_LEN = 3;
 </script>
 
-<div class="un-shell">
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.cognate} />
+</svelte:head>
+
+<div class="un-shell look-cognate">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">

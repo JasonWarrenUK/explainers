@@ -1,6 +1,6 @@
 import postcss from 'postcss';
-import reachCss from './reach.css?raw';
-import tokensCss from './tokens.css?raw';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /*
@@ -9,6 +9,13 @@ import { describe, expect, it } from 'vitest';
  * root, or it would restyle the hub or another explainer after a reader has
  * visited Reach.
  */
+/*
+ * Read from disk: under Vitest a `?raw` CSS import comes back empty, which
+ * made this test pass on any stylesheet.
+ */
+const reachCss = readFileSync(resolve('src/lib/components/explainers/reach/styles/reach.css'), 'utf8');
+const tokensCss = readFileSync(resolve('src/lib/components/explainers/reach/styles/tokens.css'), 'utf8');
+
 const SCOPED = [/^:where\(\.reach\) /, /^\.reach(?![\w-])/, /^:root:has\(\.reach\)/];
 
 function unscopedSelectors(css: string): string[] {
@@ -24,6 +31,11 @@ function unscopedSelectors(css: string): string[] {
 }
 
 describe("Reach's global stylesheets", () => {
+	it('reads both stylesheets in full', () => {
+		expect(reachCss.length).toBeGreaterThan(1000);
+		expect(tokensCss.length).toBeGreaterThan(100);
+	});
+
 	it.each([
 		['reach.css', reachCss],
 		['tokens.css', tokensCss]

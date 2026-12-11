@@ -357,18 +357,22 @@ negative statement about meetings.</div>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
-		href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+		href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap"
 		rel="stylesheet"
 	/>
 </svelte:head>
 
 <div class="canvas">
 	<main>
-		<h1>What Everyone Said</h1>
-		<p class="standfirst">
-			How you find out what a group thinks, when the only thing you can collect is what individuals say, one at a
-			time.
-		</p>
+		<header class="card-head">
+			<p class="columns" aria-hidden="true">01234567890123456789012345678901234567890123456789</p>
+			<h1>What Everyone Said</h1>
+			<p class="standfirst">
+				How you find out what a group thinks, when the only thing you can collect is what individuals say, one at a
+				time.
+			</p>
+			<p class="code" aria-hidden="true">Code 896 → No religion</p>
+		</header>
 
 		<section class="box" aria-labelledby="how">
 			<h2 id="how">How this page works</h2>
@@ -587,20 +591,28 @@ negative statement about meetings.</div>
 
 <style>
 	.canvas {
-		--paper: #f7f3ea;
-		--paper-sunk: #efe9dc;
-		--mark-wash: #e7e4f0;
-		--cost-wash: #f2e4df;
-		--ink: #1f1b16;
-		--ink-mid: #4a423a;
-		--ink-soft: #6b6157;
-		--rule: #dcd3c4;
-		--edge: #8f8069;
+		/*
+		 * The coding card: census punched-card stock, because the explainer is
+		 * about what happens between what people said and the column it is
+		 * counted in. IBM faces for the machine that counted the 1890 census.
+		 */
+		--paper: #f8ece2;
+		--paper-sunk: #f0dccd;
+		--mark-wash: #e9e2ee;
+		--cost-wash: #f3ddd5;
+		--ink: #1e1a17;
+		--ink-mid: #463d37;
+		--ink-soft: #5f534b;
+		--rule: #e0c6b4;
+		--edge: #8f7462;
 		--mark: #3b3a8c;
 		--gain: #2a6b45;
 		--cost: #7a2617;
+		--holes: #a98a75;
 		--measure: 40rem;
-		--body: 21px;
+		--body: 20px;
+		--face-display: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+		--face-body: 'IBM Plex Serif', Georgia, serif;
 
 		min-height: 100dvh;
 		background: var(--paper);
@@ -610,7 +622,7 @@ negative statement about meetings.</div>
 		max-width: var(--measure);
 		margin: 0 auto;
 		padding: 4rem 1.25rem 8rem;
-		font-family: 'Newsreader', Georgia, serif;
+		font-family: var(--face-body);
 		font-size: var(--body);
 		line-height: 1.72;
 		font-variant-numeric: oldstyle-nums;
@@ -622,12 +634,50 @@ negative statement about meetings.</div>
 		color: var(--mark);
 	}
 	h1 {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-weight: 600;
-		font-size: 2.6rem;
-		line-height: 1.1;
+		font-size: 2.8rem;
+		line-height: 1.05;
 		letter-spacing: -0.01em;
 		margin: 0 0 0.4rem;
+	}
+	.card-head .standfirst {
+		margin-bottom: 0.8rem;
+	}
+	/* The card's edge: column numbers and the clipped corner. */
+	.card-head {
+		position: relative;
+		margin: 0 0 1.6rem;
+		padding: 1.9rem 0 0;
+		border-top: 1px solid var(--rule);
+	}
+	.card-head::before {
+		content: '';
+		position: absolute;
+		top: -1px;
+		left: 0;
+		width: 1.6rem;
+		height: 1.6rem;
+		background: linear-gradient(135deg, var(--paper) 50%, var(--rule) 50%, var(--rule) calc(50% + 1px), transparent calc(50% + 1px));
+	}
+	.columns {
+		font-family: 'IBM Plex Mono', monospace;
+		font-size: 0.62rem;
+		letter-spacing: 0.5em;
+		color: var(--holes);
+		white-space: nowrap;
+		overflow: hidden;
+		margin: 0 0 1.4rem;
+	}
+	.code {
+		display: inline-block;
+		font-family: 'IBM Plex Mono', monospace;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		background: var(--mark);
+		color: var(--paper);
+		padding: 0.2rem 0.55rem;
+		margin: 0.4rem 0 0;
 	}
 	.standfirst {
 		color: var(--ink-mid);
@@ -635,14 +685,14 @@ negative statement about meetings.</div>
 		margin-bottom: 2.5rem;
 	}
 	h2 {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-weight: 600;
 		font-size: 1.5rem;
 		line-height: 1.2;
 		margin: 0 0 0.9rem;
 	}
 	main :global(h3) {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-weight: 600;
 		font-size: 1.12rem;
 		margin: 2rem 0 0.6rem;
@@ -746,7 +796,7 @@ negative statement about meetings.</div>
 		display: block;
 		width: 100%;
 		text-align: left;
-		font-family: 'Newsreader', Georgia, serif;
+		font-family: var(--face-body);
 		font-size: 1rem;
 		line-height: 1.55;
 		color: var(--ink);
@@ -873,7 +923,7 @@ negative statement about meetings.</div>
 	}
 	main :global(summary) {
 		cursor: pointer;
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-weight: 600;
 		font-size: 1.2rem;
 	}

@@ -35,7 +35,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
-		href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+		href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
 		rel="stylesheet"
 	/>
 </svelte:head>
@@ -76,6 +76,7 @@
 				This is about the machinery people build to close that gap, and about which part of a
 				document that machinery decides, in advance, not to look at.
 			</p>
+			<p class="stamp" aria-hidden="true">Last verified<br />10 Jan 1980</p>
 		</header>
 
 		<section>
@@ -632,13 +633,20 @@
 
 <style>
 	.page {
-		--paper: #f6f2e9;
-		--paper-sunk: #ede7da;
+		/*
+		 * The stamped letter: a journal page in cool white, a masthead sans and
+		 * a date stamp. The explainer is about a five-sentence letter whose
+		 * conditions came off in transit, and about what review stamps as true.
+		 */
+		--paper: #f4f5f2;
+		--paper-sunk: #e8eae5;
 		--card: #ffffff;
 		--ink: #1c1e24;
-		--ink-mid: #43474f;
-		--ink-soft: #5d6069;
-		--rule: #dcd4c4;
+		--ink-mid: #41454d;
+		--ink-soft: #565a63;
+		--rule: #d1d4cd;
+		--face-display: 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif;
+		--face-body: 'PT Serif', Georgia, serif;
 		--mark: #2a3f6b;
 		--machine: #6e6455;
 		--gain: #24503a;
@@ -647,7 +655,7 @@
 		background: var(--paper);
 		min-height: 100dvh;
 		color: var(--ink);
-		font-family: 'Newsreader', Georgia, serif;
+		font-family: var(--face-body);
 		font-weight: 400;
 		font-size: 21px;
 		line-height: 1.72;
@@ -674,12 +682,38 @@
 		margin: 0 0 1.4rem;
 	}
 	.mast {
+		position: relative;
 		padding: 5.5rem 0 3rem;
 	}
+	.stamp {
+		position: absolute;
+		top: 2.4rem;
+		right: 0;
+		transform: rotate(6deg);
+		border: 3px double var(--mark);
+		color: var(--mark);
+		font-family: var(--face-display);
+		font-weight: 600;
+		font-size: 0.68rem;
+		letter-spacing: 0.12em;
+		line-height: 1.35;
+		text-transform: uppercase;
+		text-align: center;
+		padding: 0.35rem 0.6rem;
+		margin: 0;
+		opacity: 0.85;
+	}
+	@media (max-width: 40rem) {
+		.stamp {
+			position: static;
+			display: inline-block;
+			margin-top: 2rem;
+		}
+	}
 	.mast h1 {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-variation-settings: 'SOFT' 20, 'WONK' 0, 'opsz' 144;
-		font-weight: 700;
+		font-weight: 800;
 		font-size: clamp(2.6rem, 8vw, 4.2rem);
 		line-height: 1.02;
 		letter-spacing: -0.02em;
@@ -699,7 +733,7 @@
 		border-top: 1px solid var(--rule);
 	}
 	h2 {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-variation-settings: 'SOFT' 20, 'WONK' 0, 'opsz' 90;
 		font-weight: 600;
 		font-size: clamp(1.6rem, 4.2vw, 2.15rem);
@@ -709,7 +743,7 @@
 		color: var(--ink);
 	}
 	h3 {
-		font-family: 'Fraunces', Georgia, serif;
+		font-family: var(--face-display);
 		font-variation-settings: 'SOFT' 20, 'WONK' 0, 'opsz' 40;
 		font-weight: 600;
 		font-size: 1.28rem;
@@ -879,7 +913,7 @@
 		background: var(--card);
 		border: 1px solid var(--rule);
 		color: var(--ink);
-		font-family: 'Newsreader', Georgia, serif;
+		font-family: var(--face-body);
 		font-size: 1.02rem;
 		font-weight: 400;
 		padding: 0.95rem 1.15rem;

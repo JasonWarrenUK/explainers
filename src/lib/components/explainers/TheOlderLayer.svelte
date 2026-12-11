@@ -1,5 +1,7 @@
 <script lang="ts">
 	import './unhurried/unhurried.css';
+	import './unhurried/looks.css';
+	import { lookFonts } from './unhurried/looks';
 	import HowTo from './unhurried/HowTo.svelte';
 	import Stepped from './unhurried/Stepped.svelte';
 	import Dig from './unhurried/Dig.svelte';
@@ -7,6 +9,11 @@
 
 	let shown = $state(false);
 </script>
+
+<svelte:head>
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+	<link rel="stylesheet" href={lookFonts.palimpsest} />
+</svelte:head>
 
 {#snippet asherahFound()}
 	<p>
@@ -229,10 +236,14 @@
 	</p>
 {/snippet}
 
-<div class="un-shell">
+<div class="un-shell look-palimpsest">
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
+				<div class="palimpsest-under" aria-hidden="true">
+					and his asherah · the one who rides on the clouds · and his asherah · the one who rides on
+					the clouds · and his asherah · the one who rides on the clouds
+				</div>
 				<p class="un-eyebrow">Six of six · Comparative mythology</p>
 				<h1>The Older Layer</h1>
 				<p class="un-standfirst">

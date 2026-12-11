@@ -56,6 +56,22 @@ describe('collections', () => {
 			}
 		}
 	});
+
+	it('every collection holds at least three explainers', () => {
+		for (const collection of collections) {
+			expect(collection.explainerIds.length, collection.id).toBeGreaterThanOrEqual(3);
+		}
+	});
+
+	it('no collection is a subset of another, in either direction', () => {
+		for (const a of collections) {
+			for (const b of collections) {
+				if (a.id === b.id) continue;
+				const inside = a.explainerIds.every((id) => b.explainerIds.includes(id));
+				expect(inside, `${a.id} sits entirely inside ${b.id}`).toBe(false);
+			}
+		}
+	});
 });
 
 describe('explainers', () => {
