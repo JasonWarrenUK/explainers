@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
+	import TagFilter from '$lib/components/shared/TagFilter.svelte';
 	import { collections } from '$lib/data/collections';
 	import {
 		explainers,
@@ -7,12 +11,23 @@
 		getExplainer,
 		getExplainersByTag
 	} from '$lib/data/explainers';
-	import { liveryStyle } from '$lib/components/explainers/livery';
+	import { decodeTags, encodeTags, matchesAny, toggleTag } from '$lib/data/tag-filter';
 
 	const tags = getAllTags();
-	const byTag = tags.map((tag) => ({ tag, items: getExplainersByTag(tag) }));
+	const tagCounts = tags.map((tag) => ({ tag, count: getExplainersByTag(tag).length }));
 	const titlesOf = (ids: string[]): string[] =>
 		ids.map((id) => getExplainer(id)?.title).filter((t): t is string => Boolean(t));
+
+	/* The selection lives in the URL (?tags=a,b) so a filtered view can be linked. */
+	const active = $derived(decodeTags(page.url.searchParams.get('tags'), tags));
+	const shown = $derived(explainers.filter((e) => matchesAny(e.tags, active)));
+
+	function setTags(next: Set<string>): void {
+		const url = new URL(page.url);
+		if (next.size === 0) url.searchParams.delete('tags');
+		else url.searchParams.set('tags', encodeTags(next));
+		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+	}
 </script>
 
 <svelte:head>
@@ -54,37 +69,21 @@
 		</div>
 	</section>
 
-	<section class="hub-section" aria-labelledby="tags-heading">
-		<div class="hub-section-head">
-			<h2 id="tags-heading" class="hub-eyebrow">Browse by tag</h2>
-			<p class="hub-section-note">Computed groupings. Grows automatically as explainers are added.</p>
-		</div>
-		<ul class="tag-list">
-			{#each byTag as { tag, items } (tag)}
-				<li>
-					<a class="tag-chip" href="{base}/tag/{tag}">
-						<span class="tag-name">{tag}</span>
-						<span class="tag-count">{items.length}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</section>
-
 	<section class="hub-section" aria-labelledby="all-heading">
 		<div class="hub-section-head">
 			<h2 id="all-heading" class="hub-eyebrow">All explainers</h2>
-			<p class="hub-section-note">{explainers.length} so far</p>
 		</div>
+		<TagFilter
+			tags={tagCounts}
+			{active}
+			ontoggle={(tag) => setTags(toggleTag(active, tag))}
+			onclear={() => setTags(new Set())}
+			shown={shown.length}
+			total={explainers.length}
+		/>
 		<ul class="entry-grid">
-			{#each explainers as e (e.id)}
-				<li>
-					<a class="entry-card" style={liveryStyle(e.id)} href="{base}/explainer/{e.id}">
-						<span class="entry-tags">{e.tags.join(' · ')}</span>
-						<span class="entry-title">{e.title}</span>
-						<span class="entry-blurb">{e.blurb}</span>
-					</a>
-				</li>
+			{#each shown as e (e.id)}
+				<li><ExplainerCard explainer={e} /></li>
 			{/each}
 		</ul>
 	</section>
@@ -118,39 +117,6 @@
 		font-size: 1.9rem;
 	}
 
-	.tag-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-	.tag-chip {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.6rem;
-		font-family: var(--ex-font-mono);
-		font-size: 0.82rem;
-		color: var(--ex-ink-mid);
-		background: var(--ex-paper-deep);
-		border: 1px solid transparent;
-		border-radius: 2px;
-		padding: 0.4rem 0.75rem;
-		text-decoration: none;
-		transition:
-			border-color 120ms ease,
-			color 120ms ease;
-	}
-	.tag-chip:hover {
-		border-color: var(--ex-mark-soft);
-		color: var(--ex-ink);
-	}
-	.tag-count {
-		font-size: 0.72rem;
-		color: var(--ex-mark);
-	}
-
 	.collection-contents {
 		margin: 1.1rem 0 0;
 		padding: 1rem 0 0;
@@ -176,66 +142,16 @@
 		color: var(--ex-mark);
 	}
 
-	/*
-	 * Each card dresses as the explainer it opens, from livery.ts, so the
-	 * index previews six different rooms rather than one corridor.
-	 */
+	/* Each card dresses as the explainer it opens (ExplainerCard, livery.ts). */
 	.entry-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		align-items: start;
 		gap: 1rem;
 	}
-	.entry-grid li {
-		display: flex;
-	}
-	.entry-card {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-		background: var(--livery-panel);
-		color: var(--livery-ink);
-		border: 1px solid var(--livery-rule);
-		border-top: 3px solid var(--livery-accent);
-		border-radius: 2px;
-		padding: 1.25rem 1.4rem 1.4rem;
-		text-decoration: none;
-		transition:
-			transform 160ms ease,
-			box-shadow 160ms ease;
-	}
-	.entry-card:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
-	}
-	.entry-card:focus-visible {
-		outline: 2px solid var(--ex-mark);
-		outline-offset: 3px;
-	}
-	.entry-tags {
-		font-family: var(--livery-label);
-		font-size: 0.68rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--livery-ink-soft);
-	}
-	.entry-title {
-		font-family: var(--livery-display);
-		font-weight: var(--livery-display-weight);
-		letter-spacing: var(--livery-display-tracking);
-		font-size: 1.7rem;
-		line-height: 1.1;
-	}
-	.entry-blurb {
-		font-family: var(--livery-body);
-		font-size: 0.98rem;
-		line-height: 1.55;
-		color: var(--livery-ink-soft);
-	}
-
 	@media (max-width: 40rem) {
 		.collection-contents {
 			columns: 1;

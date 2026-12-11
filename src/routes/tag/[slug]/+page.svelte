@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -18,14 +19,9 @@
 		</p>
 		<h1 class="hub-title">{data.tag.replace(/-/g, ' ')}</h1>
 	</header>
-	<ul class="list">
+	<ul class="entry-grid">
 		{#each data.items as e (e.id)}
-			<li>
-				<a href="{base}/explainer/{e.id}">
-					<h2 class="hub-entry-title">{e.title}</h2>
-					<p class="hub-entry-blurb">{e.blurb}</p>
-				</a>
-			</li>
+			<li><ExplainerCard explainer={e} /></li>
 		{/each}
 	</ul>
 </main>
@@ -34,19 +30,13 @@
 	.hub-title::first-letter {
 		text-transform: uppercase;
 	}
-	.list {
+	.entry-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid var(--ex-rule);
-	}
-	.list li {
-		border-bottom: 1px solid var(--ex-rule-soft);
-	}
-	.list a {
-		display: block;
-		text-decoration: none;
-		color: inherit;
-		padding: 1.5rem 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		align-items: start;
+		gap: 1rem;
 	}
 </style>
