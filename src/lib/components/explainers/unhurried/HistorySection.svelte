@@ -166,7 +166,7 @@
 	.history-note {
 		display: block;
 		margin-top: 0.25rem;
-		font-family: 'IBM Plex Mono', monospace;
+		font-family: var(--un-font-label, 'IBM Plex Mono', monospace);
 		font-size: 0.72rem;
 		letter-spacing: 0.04em;
 		color: var(--un-mark);
