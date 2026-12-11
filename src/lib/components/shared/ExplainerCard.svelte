@@ -186,7 +186,7 @@
 	.card--stamp::after {
 		content: 'Verified';
 		position: absolute;
-		top: 0.9rem;
+		bottom: 1rem;
 		right: 1rem;
 		transform: rotate(6deg);
 		border: 3px double var(--livery-accent);
