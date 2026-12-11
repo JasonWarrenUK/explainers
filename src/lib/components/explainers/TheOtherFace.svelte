@@ -18,7 +18,7 @@
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
-				<p class="un-eyebrow">Two of six · Early medieval history</p>
+				<p class="un-eyebrow">Early medieval history</p>
 				<h1>The Other Face</h1>
 				<p class="un-standfirst">
 					In the centuries after the Roman empire fell, a great many peoples across the world were
@@ -704,7 +704,7 @@
 					The other face is always there. It is simply not always the one you were looking for.
 				</p>
 
-				<div class="un-colophon">The Other Face &middot; two of six &middot; the unhurried edition</div>
+				<div class="un-colophon">The Other Face &middot; the unhurried edition</div>
 			</section>
 		</div>
 	</div>

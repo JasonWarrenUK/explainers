@@ -108,6 +108,28 @@ a:hover .hub-entry-title {
 	color: var(--ex-mark);
 }
 
+/*
+ * The grid of explainer cards on the index and tag pages. Each card dresses
+ * as the explainer it opens (ExplainerCard, livery.ts). An opened card takes
+ * the whole row (Jason's pick, J6 option B, same as the gallery's cards), so
+ * no neighbour is left floating over a hole; dense flow lets later cards
+ * move up into the space it leaves. The container query lives in the card.
+ */
+.entry-grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	grid-auto-flow: dense;
+	align-items: start;
+	gap: 1rem;
+	container: explainer-grid / inline-size;
+}
+.entry-grid > li:has(> .card--open) {
+	grid-column: 1 / -1;
+}
+
 @media (max-width: 40rem) {
 	.hub {
 		padding-top: 3rem;

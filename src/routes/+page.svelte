@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -6,22 +7,25 @@
 	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
 	import Trail from '$lib/components/shared/Trail.svelte';
-	import { collections, getCollectionForExplainer } from '$lib/data/collections';
+	import { collections } from '$lib/data/collections';
+	import { explainers, getAllTags } from '$lib/data/explainers';
 	import {
-		explainers,
-		getAllTags,
-		getExplainer,
-		getExplainersByTag
-	} from '$lib/data/explainers';
-	import { decodeTags, encodeTags, matchesAny, toggleTag } from '$lib/data/tag-filter';
+		cleanFilterSearch,
+		decodeTags,
+		encodeTags,
+		facetCounts,
+		matchesFilter,
+		toggleTag
+	} from '$lib/data/tag-filter';
 
 	const tags = getAllTags();
-	const tagCounts = tags.map((tag) => ({ tag, count: getExplainersByTag(tag).length }));
-	const titlesOf = (ids: string[]): string[] =>
-		ids.map((id) => getExplainer(id)?.title).filter((t): t is string => Boolean(t));
-
-	const inNoCollection = (id: string): boolean => !getCollectionForExplainer(id);
-	const standaloneCount = explainers.filter((e) => inNoCollection(e.id)).length;
+	const inNoCollection = (id: string): boolean =>
+		!collections.some((c) => c.explainerIds.includes(id));
+	const filterable = explainers.map((e) => ({
+		explainer: e,
+		tags: e.tags,
+		standalone: inNoCollection(e.id)
+	}));
 
 	/*
 	 * The selection lives in the URL (?tags=a,b&standalone=1) so a filtered
@@ -29,9 +33,9 @@
 	 */
 	const active = $derived(decodeTags(page.url.searchParams.get('tags'), tags));
 	const standalone = $derived(page.url.searchParams.get('standalone') === '1');
-	const shown = $derived(
-		explainers.filter((e) => matchesAny(e.tags, active) && (!standalone || inNoCollection(e.id)))
-	);
+	const state = $derived({ tags: active, standalone });
+	const counts = $derived(facetCounts(filterable, tags, state));
+	const shown = $derived(filterable.filter((f) => matchesFilter(f, state)).map((f) => f.explainer));
 
 	function setFilters(nextTags: Set<string>, nextStandalone: boolean): void {
 		const url = new URL(page.url);
@@ -41,17 +45,26 @@
 		else url.searchParams.delete('standalone');
 		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
 	}
+
+	/* A stale or mistyped value in a shared link is dropped, not counted. */
+	onMount(() => {
+		const clean = cleanFilterSearch(page.url.search, tags);
+		if (clean === null) return;
+		const url = new URL(page.url);
+		url.search = clean;
+		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+	});
 </script>
 
 <svelte:head>
-	<title>Explainers</title>
+	<title>Explainers | Jason Warren</title>
 	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 
-<main class="hub">
+<main class="hub" id="main" tabindex="-1">
 	<div class="hub-trail"><Trail showIndex={false} /></div>
 	<header class="hub-mast">
-		<p class="hub-eyebrow">Everything I've made</p>
+		<p class="hub-eyebrow">Gallery</p>
 		<h1 class="hub-title">Explainers</h1>
 	</header>
 
@@ -66,11 +79,6 @@
 					<p class="hub-eyebrow count">{collection.explainerIds.length} explainers</p>
 					<h3 class="hub-entry-title">{collection.title}</h3>
 					<p class="hub-entry-blurb">{collection.description}</p>
-					<ol class="collection-contents">
-						{#each titlesOf(collection.explainerIds) as title (title)}
-							<li>{title}</li>
-						{/each}
-					</ol>
 				</a>
 			{/each}
 		</div>
@@ -81,21 +89,30 @@
 			<h2 id="all-heading" class="hub-eyebrow">All explainers</h2>
 		</div>
 		<ExplainerFilter
-			tags={tagCounts}
+			tags={counts.tags}
 			{active}
 			ontoggle={(tag) => setFilters(toggleTag(active, tag), standalone)}
 			{standalone}
-			{standaloneCount}
+			standaloneCount={counts.standalone}
 			onstandalone={() => setFilters(active, !standalone)}
 			onclear={() => setFilters(new Set(), false)}
 			shown={shown.length}
 			total={explainers.length}
 		/>
-		<ul class="entry-grid">
-			{#each shown as e (e.id)}
-				<li><ExplainerCard explainer={e} /></li>
-			{/each}
-		</ul>
+		{#if shown.length > 0}
+			<ul class="entry-grid">
+				{#each shown as e (e.id)}
+					<li><ExplainerCard explainer={e} /></li>
+				{/each}
+			</ul>
+		{:else}
+			<div class="empty">
+				<p>Nothing matches all of those.</p>
+				<button type="button" class="empty-clear" onclick={() => setFilters(new Set(), false)}>
+					Clear filters
+				</button>
+			</div>
+		{/if}
 	</section>
 </main>
 
@@ -127,44 +144,33 @@
 		font-size: 1.9rem;
 	}
 
-	.collection-contents {
-		margin: 1.1rem 0 0;
-		padding: 1rem 0 0;
+
+	.empty {
+		padding: 2.5rem 0;
 		border-top: 1px solid var(--ex-rule-soft);
-		list-style: none;
-		counter-reset: entry;
-		columns: 2;
-		column-gap: 2rem;
-		font-size: 0.98rem;
+	}
+	.empty p {
+		margin: 0 0 1rem;
+		font-style: italic;
 		color: var(--ex-ink-mid);
 	}
-	.collection-contents li {
-		counter-increment: entry;
-		padding: 0.1rem 0;
-		break-inside: avoid;
+	.empty-clear {
+		font-family: var(--ex-font-mono);
+		font-size: 0.74rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--ex-paper);
+		background: var(--ex-ink);
+		border: 0;
+		border-radius: 2px;
+		padding: 0.55rem 0.9rem;
+		cursor: pointer;
 	}
-	.collection-contents li::before {
-		content: counter(entry);
-		display: inline-block;
-		width: 1.4rem;
-		font-family: var(--ex-font-display);
-		font-style: italic;
-		color: var(--ex-mark);
+	.empty-clear:hover {
+		background: var(--ex-mark);
 	}
-
-	/* Each card dresses as the explainer it opens (ExplainerCard, livery.ts). */
-	.entry-grid {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-		align-items: start;
-		gap: 1rem;
-	}
-	@media (max-width: 40rem) {
-		.collection-contents {
-			columns: 1;
-		}
+	.empty-clear:focus-visible {
+		outline: 2px solid var(--ex-mark);
+		outline-offset: 3px;
 	}
 </style>

@@ -1,5 +1,4 @@
 <svelte:head>
-	<title>One Sentence, Four Englishes</title>
 </svelte:head>
 
 <div class="canvas">

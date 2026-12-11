@@ -286,7 +286,7 @@
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
-				<p class="un-eyebrow">Three of six · The Bronze Age</p>
+				<p class="un-eyebrow">The Bronze Age</p>
 				<h1>The Break</h1>
 				<p class="un-standfirst">
 					Three thousand years ago the eastern Mediterranean was a connected world of kingdoms,
@@ -594,7 +594,7 @@
 				</p>
 				<p style="color: var(--un-ink-soft);">Neither, for a good deal of it, do we.</p>
 
-				<div class="un-colophon">The Break · three of six · the unhurried edition</div>
+				<div class="un-colophon">The Break · the unhurried edition</div>
 			</section>
 		</div>
 	</div>

@@ -13,5 +13,5 @@ export const load: PageLoad = async ({ params, url }) => {
 
 	const mod = await loadComponent();
 	const route = parseEntryRoute(url.searchParams.get(ENTRY_ROUTE_PARAM), meta);
-	return { meta, component: mod.default, context: route ? contextLink(route) : null };
+	return { meta, component: mod.default, route, context: route ? contextLink(route) : null };
 };

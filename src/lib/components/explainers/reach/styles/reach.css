@@ -61,7 +61,8 @@
 	--reach-ink-soft: var(--ink-muted);
 	--reach-rule: var(--accent);
 	--reach-red: var(--accent-2);
-	--reach-red-deep: var(--danger);
+	/* Held at the light scheme's value: see --reach-red-solid below. */
+	--reach-red-deep: #AF302B;
 	--reach-ochre: var(--accent);
 	--reach-bone: var(--ink);
 	--reach-serif: var(--font-body);
@@ -78,6 +79,13 @@
 	--reach-coast-stroke: #E9D3A3;
 	--reach-sea-leg: #9DB8C6;
 	--reach-on-dark: #EFE6D4;
+	/* Reds that carry --reach-on-dark lettering (the frieze, selected chips
+	   and buttons, the text selection) hold the light scheme's values in both
+	   variants. The dark scheme's lighter reds measured 3.23:1 (--danger,
+	   #D4564D) and 3.41:1 (--accent-2, #CA5749) under that cream, below the
+	   4.5:1 line; these give 5.16:1 and 5.83:1. Marks with no lettering on
+	   them keep following the theme through --reach-red. */
+	--reach-red-solid: #9F2F24;
 	--reach-chart-ochre: #D9A441;
 	--reach-frieze-ink: color-mix(in srgb, var(--reach-on-dark) 92%, var(--reach-red) 8%);
 	--reach-flag-bg: color-mix(in srgb, var(--reach-red-deep) 55%, var(--reach-ground));
@@ -93,7 +101,7 @@
 	background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--reach-red) 10%, transparent), transparent 55%);
 }
 .reach * { box-sizing: border-box; }
-.reach ::selection { background: var(--reach-red); color: var(--reach-on-dark); }
+.reach ::selection { background: var(--reach-red-solid); color: var(--reach-on-dark); }
 
 /* ---- masthead: the title as an inscription, the question as the panel ---- */
 :where(.reach) .masthead { max-width: var(--reach-page); margin: 0 auto; padding: 4.5rem 1.5rem 2.5rem; }
@@ -220,7 +228,7 @@
 :where(.reach) .chart-zoom { bottom: 10px; left: 10px; }
 :where(.reach) .chart-btn { font-family: var(--reach-sans); font-size: 0.98rem; font-weight: 500; background: transparent; color: var(--reach-bone); border: 0; padding: 0.4rem 0.75rem; min-height: 36px; cursor: pointer; }
 :where(.reach) .chart-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--reach-bone) 8%, transparent); }
-:where(.reach) .chart-btn.is-on { background: var(--reach-red); color: var(--reach-on-dark); }
+:where(.reach) .chart-btn.is-on { background: var(--reach-red-solid); color: var(--reach-on-dark); }
 :where(.reach) .chart-btn:disabled { opacity: 0.35; cursor: default; }
 :where(.reach) .chart-level { font-family: var(--reach-sans); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--reach-ochre); padding: 0 0.6rem; min-width: 8rem; text-align: center; }
 
@@ -287,7 +295,7 @@
 :where(.reach) .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
 :where(.reach) .chip { font-family: var(--reach-sans); font-size: 0.98rem; background: transparent; border: 1px solid color-mix(in srgb, var(--reach-bone) 35%, transparent); padding: 0.32rem 0.65rem; cursor: pointer; color: var(--reach-bone); min-height: 36px; }
 :where(.reach) .chip:hover { border-color: var(--reach-bone); }
-:where(.reach) .chip.is-on { background: var(--reach-red); border-color: var(--reach-red); color: var(--reach-on-dark); }
+:where(.reach) .chip.is-on { background: var(--reach-red-solid); border-color: var(--reach-red-solid); color: var(--reach-on-dark); }
 :where(.reach) .chip-days { margin-left: 0.5rem; opacity: 0.7; font-size: 0.85rem; }
 :where(.reach) .chip-empty { font-family: var(--reach-sans); font-size: 0.95rem; color: var(--reach-ink-soft); font-style: italic; }
 

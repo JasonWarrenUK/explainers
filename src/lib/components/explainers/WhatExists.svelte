@@ -18,7 +18,6 @@
 </script>
 
 <svelte:head>
-	<title>What Exists</title>
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link rel="stylesheet" href={lookFonts.form} />
 </svelte:head>
@@ -27,7 +26,7 @@
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
-				<p class="un-eyebrow">Five of six · Designing records</p>
+				<p class="un-eyebrow">Designing records</p>
 				<p class="form-label" aria-hidden="true">Title (block capitals, one letter per box)</p>
 				<h1 class="form-comb" aria-label="What Exists">
 					{#each ['W', 'H', 'A', 'T', '', 'E', 'X', 'I', 'S'] as letter, i (i)}
@@ -538,7 +537,7 @@
 						</p>
 					{/if}
 
-					<div class="un-colophon">What Exists · five of six · the unhurried edition</div>
+					<div class="un-colophon">What Exists · the unhurried edition</div>
 				</section>
 			{/if}
 		</div>

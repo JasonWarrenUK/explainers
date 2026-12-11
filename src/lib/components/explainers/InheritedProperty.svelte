@@ -27,7 +27,7 @@
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
-				<p class="un-eyebrow">One of six · Historical linguistics</p>
+				<p class="un-eyebrow">Historical linguistics</p>
 				<h1>Inherited Property</h1>
 				<p class="un-standfirst">
 					Nobody knows anything at all about the people who spoke the languages that English and
@@ -785,7 +785,7 @@
 					</p>
 				</div>
 
-				<div class="un-colophon">Inherited Property &middot; one of six &middot; the unhurried edition</div>
+				<div class="un-colophon">Inherited Property &middot; the unhurried edition</div>
 			</section>
 		</div>
 	</div>

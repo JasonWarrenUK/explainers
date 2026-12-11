@@ -38,3 +38,83 @@ export function toggleTag(tags: ReadonlySet<string>, tag: string): Set<string> {
 export function matchesAny(itemTags: readonly string[], active: ReadonlySet<string>): boolean {
 	return active.size === 0 || itemTags.some((t) => active.has(t));
 }
+
+/*
+ * The index has two rows: tags (any match) and a standalone switch (only
+ * explainers in no collection). Across rows an explainer must pass every row
+ * with a selection. Agreed with jason-warren's FilterPanel so both feel the
+ * same: each chip counts what it would show alongside the OTHER rows'
+ * selections (its own row is ignored, so any-match siblings don't shrink
+ * each other), and a chip that would show nothing is disabled.
+ */
+
+export interface FilterState {
+	tags: ReadonlySet<string>;
+	standalone: boolean;
+}
+
+export interface Filterable {
+	tags: readonly string[];
+	/** True when the explainer belongs to no collection. */
+	standalone: boolean;
+}
+
+type Row = 'tags' | 'standalone';
+
+/** True when the item passes every row with a selection, skipping `ignore`. */
+export function matchesFilter(item: Filterable, state: FilterState, ignore?: Row): boolean {
+	const tagsPass = ignore === 'tags' || matchesAny(item.tags, state.tags);
+	const standalonePass = ignore === 'standalone' || !state.standalone || item.standalone;
+	return tagsPass && standalonePass;
+}
+
+export interface FacetCounts {
+	tags: TagCount[];
+	standalone: number;
+}
+
+/** What each chip would show, given the other row's selection. */
+export function facetCounts(
+	items: readonly Filterable[],
+	allTags: readonly string[],
+	state: FilterState
+): FacetCounts {
+	const forTags = items.filter((item) => matchesFilter(item, state, 'tags'));
+	const forStandalone = items.filter((item) => matchesFilter(item, state, 'standalone'));
+	return {
+		tags: allTags.map((tag) => ({
+			tag,
+			count: forTags.filter((item) => item.tags.includes(tag)).length
+		})),
+		standalone: forStandalone.filter((item) => item.standalone).length
+	};
+}
+
+/**
+ * The query string with unknown or malformed filter values dropped, or null
+ * when it is already clean. A stale tag in a shared link would otherwise
+ * count as "1 selected" while lighting no chip.
+ */
+export function cleanFilterSearch(search: string, known: readonly string[]): string | null {
+	const params = new URLSearchParams(search);
+	const rawTags = params.get('tags');
+	const rawStandalone = params.get('standalone');
+	let changed = false;
+
+	if (rawTags !== null) {
+		const kept = decodeTags(rawTags, known);
+		const encoded = encodeTags(kept);
+		if (encoded !== rawTags) {
+			changed = true;
+			if (kept.size === 0) params.delete('tags');
+			else params.set('tags', encoded);
+		}
+	}
+	if (rawStandalone !== null && rawStandalone !== '1') {
+		changed = true;
+		params.delete('standalone');
+	}
+	if (!changed) return null;
+	const next = params.toString();
+	return next ? `?${next}` : '';
+}

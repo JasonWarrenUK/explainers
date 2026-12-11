@@ -244,7 +244,7 @@
 					and his asherah · the one who rides on the clouds · and his asherah · the one who rides on
 					the clouds · and his asherah · the one who rides on the clouds
 				</div>
-				<p class="un-eyebrow">Six of six · Comparative mythology</p>
+				<p class="un-eyebrow">Comparative mythology</p>
 				<h1>The Older Layer</h1>
 				<p class="un-standfirst">
 					Old religious texts were copied by hand for centuries, and each generation of copyists
@@ -533,7 +533,7 @@
 				</p>
 				<p style="color: var(--un-ink-soft);">Everyone who has ever tried to read the ground has been doing this. These are just the earliest drafts.</p>
 
-				<div class="un-colophon">The Older Layer · six of six · the unhurried edition</div>
+				<div class="un-colophon">The Older Layer · the unhurried edition</div>
 			</section>
 		</div>
 	</div>
