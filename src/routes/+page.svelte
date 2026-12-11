@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { collections } from '$lib/data/collections';
 	import { explainers, getAllTags, getExplainersByTag } from '$lib/data/explainers';
 
@@ -21,7 +22,7 @@
 		<p class="section-note">Curated sets, put together on purpose.</p>
 		<div class="collection-list">
 			{#each collections as collection (collection.id)}
-				<a class="collection-card" href="/collection/{collection.id}">
+				<a class="collection-card" href="{base}/collection/{collection.id}">
 					<h3>{collection.title}</h3>
 					<p>{collection.description}</p>
 					<p class="count">{collection.explainerIds.length} explainers</p>
@@ -35,7 +36,7 @@
 		<p class="section-note">Computed groupings. Grows automatically as explainers are added.</p>
 		<div class="tag-list">
 			{#each byTag as { tag, items } (tag)}
-				<a class="tag-chip" href="/tag/{tag}">
+				<a class="tag-chip" href="{base}/tag/{tag}">
 					<span class="tag-name">{tag}</span>
 					<span class="tag-count">{items.length}</span>
 				</a>
@@ -48,7 +49,7 @@
 		<ul class="all-list">
 			{#each explainers as e (e.id)}
 				<li>
-					<a href="/explainer/{e.id}">{e.title}</a>
+					<a href="{base}/explainer/{e.id}">{e.title}</a>
 					<span class="tags-inline">{e.tags.join(', ')}</span>
 				</li>
 			{/each}

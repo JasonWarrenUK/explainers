@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { base } from '$app/paths';
+
+	/** Hrefs are base-relative ('/collection/x'); the deployment base is added here. */
 	interface NextLink {
 		href: string;
 		label: string;
@@ -13,9 +16,9 @@
 
 <div class="explainer-nav">
 	<div class="explainer-nav-inner">
-		<a class="explainer-nav-btn" href={backHref}>← {backLabel}</a>
+		<a class="explainer-nav-btn" href="{base}{backHref}">← {backLabel}</a>
 		{#if next}
-			<a class="explainer-nav-btn" href={next.href}>{next.label} →</a>
+			<a class="explainer-nav-btn" href="{base}{next.href}">{next.label} →</a>
 		{/if}
 	</div>
 </div>

@@ -1,0 +1,15 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"redirects": [
+		{
+			"source": "/",
+			"destination": "https://jason-warren.vercel.app/gallery/explainers/",
+			"permanent": false
+		},
+		{
+			"source": "/:section(explainer|collection|tag)/:path*",
+			"destination": "https://jason-warren.vercel.app/gallery/explainers/:section/:path*",
+			"permanent": false
+		}
+	]
+}
