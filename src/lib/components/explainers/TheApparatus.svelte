@@ -58,7 +58,6 @@
 </script>
 
 <svelte:head>
-	<title>The Apparatus</title>
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link rel="stylesheet" href={lookFonts.register} />
 </svelte:head>
@@ -67,7 +66,7 @@
 	<div class="un-root">
 		<div class="un-wrap">
 			<header class="un-mast">
-				<p class="un-eyebrow">Four of six · Making stories by machine</p>
+				<p class="un-eyebrow">Making stories by machine</p>
 				<h1>The <span class="register-slot">Apparatus</span></h1>
 				<p class="un-standfirst">
 					It is possible to build a machine that invents stories: you write the rules rather than
@@ -83,7 +82,7 @@
 			<section class="un-section">
 				<h2>A word before this one starts.</h2>
 				<p class="un-lead">
-					The other five explain something and then show you the evidence. This one goes the other
+					Usually you get the explanation first and the evidence after. This one goes the other
 					way round: it asks for your opinion first, and opens the workings at the end. It seemed
 					only decent to say so before starting rather than afterwards.
 				</p>

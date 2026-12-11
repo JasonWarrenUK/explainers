@@ -142,7 +142,7 @@
 		somebody else can come along afterwards and get it wrong in the ordinary way.
 	</p>
 
-	<div class="un-colophon">The Apparatus · four of six · the unhurried edition</div>
+	<div class="un-colophon">The Apparatus · the unhurried edition</div>
 </section>
 
 <style>
