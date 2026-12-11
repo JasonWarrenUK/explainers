@@ -1,0 +1,37 @@
+{
+	"$schema": "clod-theme/target@1",
+	"family": "explainers",
+	"target": "html",
+	"rationale": {
+		"mapping_notes": "The explainers identity is the unhurried layer, which six of the twelve explainers already wear (DESIGN_AUDIT.md section 4.2, question 1). This file owns the hub tokens: src/lib/theme/tokens.ts reads it and +layout.svelte emits it as :root custom properties, so nothing else restates a value. Light only, deliberately: every explainer is a fixed paper page in both colour schemes, so a dark hub would flip the lights at every click; html.tokens.dark is therefore absent rather than empty. Per-explainer character (each explainer's own palette and faces) lives in src/lib/components/explainers/livery.ts, not here. External consumers (the Explainers card on jason-warren's Gallery) should read html.tokens.light and html.type from main."
+	},
+	"html": {
+		"tokens": {
+			"light": {
+				"--ex-paper": "#f7f4ed",
+				"--ex-paper-deep": "#efeae0",
+				"--ex-card": "#ffffff",
+				"--ex-ink": "#1a2426",
+				"--ex-ink-mid": "#40514f",
+				"--ex-ink-soft": "#5e706e",
+				"--ex-rule": "#d6cec0",
+				"--ex-rule-soft": "#e4ddd1",
+				"--ex-mark": "#9a5b18",
+				"--ex-mark-soft": "#c4915a"
+			}
+		},
+		"type": {
+			"--ex-font-display": "'Fraunces', Georgia, serif",
+			"--ex-font-body": "'Newsreader', Georgia, serif",
+			"--ex-font-mono": "'IBM Plex Mono', ui-monospace, Menlo, monospace"
+		},
+		"shape": {
+			"--ex-hub-width": "56rem",
+			"--ex-measure": "38rem"
+		},
+		"google_fonts": [
+			"https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+		],
+		"theme_switch": "none: light only"
+	}
+}

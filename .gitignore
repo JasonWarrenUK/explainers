@@ -1,5 +1,6 @@
 node_modules
-.claude
+.claude/*
+!.claude/themes/
 .playwright-mcp
 
 # Output

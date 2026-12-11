@@ -4,12 +4,35 @@
 		{
 			"source": "/",
 			"destination": "https://jason-warren.vercel.app/gallery/explainers/",
-			"permanent": true
+			"permanent": true,
+			"has": [
+				{
+					"type": "host",
+					"value": "explainers-eta.vercel.app"
+				}
+			]
 		},
 		{
 			"source": "/:section(explainer|collection|tag)/:path*",
 			"destination": "https://jason-warren.vercel.app/gallery/explainers/:section/:path*",
-			"permanent": true
+			"permanent": true,
+			"has": [
+				{
+					"type": "host",
+					"value": "explainers-eta.vercel.app"
+				}
+			]
+		},
+		{
+			"source": "/",
+			"destination": "/gallery/explainers",
+			"permanent": false,
+			"missing": [
+				{
+					"type": "host",
+					"value": "explainers-eta.vercel.app"
+				}
+			]
 		}
 	]
 }

@@ -1,69 +1,42 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
 <svelte:head>
-	<title>{data.tag} — Explainers</title>
+	<title>{data.tag}: Explainers</title>
 </svelte:head>
 
-<main>
-	<p class="eyebrow"><a href="{base}/">← All explainers</a></p>
-	<h1>Tagged &ldquo;{data.tag}&rdquo;</h1>
-	<ul class="list">
+<main class="hub">
+	<a class="hub-back" href="{base}/">← All explainers</a>
+	<header class="hub-mast">
+		<p class="hub-eyebrow">
+			Tag · {data.items.length}
+			{data.items.length === 1 ? 'explainer' : 'explainers'}
+		</p>
+		<h1 class="hub-title">{data.tag.replace(/-/g, ' ')}</h1>
+	</header>
+	<ul class="entry-grid">
 		{#each data.items as e (e.id)}
-			<li>
-				<a href="{base}/explainer/{e.id}">
-					<h2>{e.title}</h2>
-					<p>{e.blurb}</p>
-				</a>
-			</li>
+			<li><ExplainerCard explainer={e} /></li>
 		{/each}
 	</ul>
 </main>
 
 <style>
-	main {
-		max-width: 56rem;
-		margin: 0 auto;
-		padding: 3rem 1.25rem 6rem;
-		font-family: system-ui, sans-serif;
-		color: #1a1a1a;
+	.hub-title::first-letter {
+		text-transform: uppercase;
 	}
-	.eyebrow {
-		margin: 0 0 1rem;
-	}
-	.eyebrow a {
-		color: #666;
-		text-decoration: none;
-		font-size: 0.85rem;
-	}
-	h1 {
-		text-transform: capitalize;
-		margin: 0 0 2rem;
-	}
-	.list {
+	.entry-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-	}
-	.list li {
-		border-bottom: 1px solid #eee;
-		padding: 1.25rem 0;
-	}
-	.list a {
-		text-decoration: none;
-		color: inherit;
-		display: block;
-	}
-	.list h2 {
-		margin: 0 0 0.3rem;
-		font-size: 1.15rem;
-	}
-	.list p {
-		margin: 0;
-		color: #555;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		align-items: start;
+		gap: 1rem;
 	}
 </style>

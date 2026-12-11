@@ -25,43 +25,42 @@
 
 <style>
 	/*
-	 * Themeable via CSS custom properties, so a future per-explainer
-	 * wrapper can override --explainer-nav-* to stay coherent with that
-	 * explainer's own palette. Falls back to sane neutral defaults when
-	 * nothing overrides them.
+	 * Themeable via CSS custom properties, so a per-explainer wrapper can
+	 * override --explainer-nav-* to stay coherent with that explainer's own
+	 * palette. Falls back to the hub tokens from +layout.svelte.
 	 */
 	.explainer-nav {
 		position: sticky;
 		top: 0;
 		z-index: 20;
-		background: var(--explainer-nav-bg, #ffffff);
-		border-bottom: 1px solid var(--explainer-nav-rule, #ddd);
+		background: var(--explainer-nav-bg, var(--ex-paper));
+		border-bottom: 1px solid var(--explainer-nav-rule, var(--ex-rule));
 	}
 	.explainer-nav-inner {
-		max-width: var(--explainer-nav-width, 56rem);
+		max-width: var(--explainer-nav-width, var(--ex-hub-width));
 		margin: 0 auto;
-		padding: 0.75rem 1.25rem;
+		padding: 0.85rem 1.6rem;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
 	}
 	.explainer-nav-btn {
-		font-family: var(--explainer-nav-font, system-ui, sans-serif);
-		font-size: 0.9rem;
-		background: transparent;
-		border: 1px solid var(--explainer-nav-rule, #ddd);
-		color: var(--explainer-nav-ink, #444);
+		font-family: var(--explainer-nav-font, var(--ex-font-mono));
+		font-size: 0.74rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--explainer-nav-ink, var(--ex-ink-soft));
 		text-decoration: none;
-		padding: 0.5rem 0.9rem;
-		border-radius: 3px;
+		padding: 0.35rem 0;
 		white-space: nowrap;
+		transition: color 120ms ease;
 	}
 	.explainer-nav-btn:hover {
-		background: var(--explainer-nav-hover-bg, #f2f2f2);
+		color: var(--explainer-nav-accent, var(--ex-mark));
 	}
 	.explainer-nav-btn:focus-visible {
-		outline: 3px solid var(--explainer-nav-accent, #1230c8);
-		outline-offset: 2px;
+		outline: 2px solid var(--explainer-nav-accent, var(--ex-mark));
+		outline-offset: 3px;
 	}
 </style>

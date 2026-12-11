@@ -9,18 +9,21 @@
 	<title>{data.collection.title}</title>
 </svelte:head>
 
-<main>
-	<p class="eyebrow"><a href="{base}/">← All explainers</a></p>
-	<h1>{data.collection.title}</h1>
-	<p class="description">{data.collection.description}</p>
+<main class="hub">
+	<a class="hub-back" href="{base}/">← All explainers</a>
+	<header class="hub-mast">
+		<p class="hub-eyebrow">Collection · {data.items.length} explainers</p>
+		<h1 class="hub-title">{data.collection.title}</h1>
+		<p class="hub-standfirst">{data.collection.description}</p>
+	</header>
 	<ol class="list">
 		{#each data.items as e, i (e.id)}
 			<li>
 				<a href="{base}/explainer/{e.id}">
-					<span class="n">{i + 1}</span>
+					<span class="n" aria-hidden="true">{i + 1}</span>
 					<span class="body">
-						<h2>{e.title}</h2>
-						<p>{e.blurb}</p>
+						<h2 class="hub-entry-title">{e.title}</h2>
+						<p class="hub-entry-blurb">{e.blurb}</p>
 					</span>
 				</a>
 			</li>
@@ -29,56 +32,34 @@
 </main>
 
 <style>
-	main {
-		max-width: 56rem;
-		margin: 0 auto;
-		padding: 3rem 1.25rem 6rem;
-		font-family: system-ui, sans-serif;
-		color: #1a1a1a;
-	}
-	.eyebrow {
-		margin: 0 0 1rem;
-	}
-	.eyebrow a {
-		color: #666;
-		text-decoration: none;
-		font-size: 0.85rem;
-	}
-	h1 {
-		margin: 0 0 0.5rem;
-	}
-	.description {
-		color: #555;
-		margin: 0 0 2.5rem;
-	}
 	.list {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		counter-reset: none;
+		border-top: 1px solid var(--ex-rule);
 	}
 	.list li {
-		border-bottom: 1px solid #eee;
+		border-bottom: 1px solid var(--ex-rule-soft);
 	}
 	.list a {
-		display: flex;
-		gap: 1.25rem;
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
 		align-items: baseline;
 		text-decoration: none;
 		color: inherit;
-		padding: 1.5rem 0;
+		padding: 1.6rem 0;
 	}
 	.n {
-		font-size: 2rem;
+		font-family: var(--ex-font-display);
+		font-variation-settings: 'opsz' 144;
+		font-weight: 400;
 		font-style: italic;
-		color: #bbb;
-		min-width: 2rem;
+		font-size: 2.2rem;
+		line-height: 1;
+		color: var(--ex-mark);
+		transition: color 120ms ease;
 	}
-	.body h2 {
-		margin: 0 0 0.3rem;
-	}
-	.body p {
-		margin: 0;
-		color: #555;
+	.list a:hover .n {
+		color: var(--ex-ink);
 	}
 </style>

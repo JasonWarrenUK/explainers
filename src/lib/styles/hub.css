@@ -1,0 +1,132 @@
+/*
+ * Chrome shared by the three hub routes (index, collection, tag).
+ * Tokens come from +layout.svelte; nothing here names a colour directly.
+ */
+
+.hub {
+	max-width: var(--ex-hub-width);
+	margin: 0 auto;
+	padding: 4.5rem 1.6rem 7rem;
+	font-family: var(--ex-font-body);
+	font-size: 1.125rem;
+	line-height: 1.6;
+	color: var(--ex-ink);
+}
+
+.hub *,
+.hub *::before,
+.hub *::after {
+	box-sizing: border-box;
+}
+
+.hub-eyebrow {
+	font-family: var(--ex-font-mono);
+	font-size: 0.74rem;
+	font-weight: 400;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ex-ink-soft);
+	margin: 0 0 1.2rem;
+}
+
+.hub-back {
+	display: inline-block;
+	font-family: var(--ex-font-mono);
+	font-size: 0.74rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--ex-ink-soft);
+	text-decoration: none;
+	margin: 0 0 2.5rem;
+}
+.hub-back:hover {
+	color: var(--ex-mark);
+}
+
+.hub-title {
+	font-family: var(--ex-font-display);
+	font-variation-settings: 'opsz' 144;
+	font-weight: 700;
+	font-size: clamp(2.6rem, 8vw, 4.2rem);
+	line-height: 1.02;
+	letter-spacing: -0.02em;
+	margin: 0 0 1.2rem;
+	color: var(--ex-ink);
+}
+
+.hub-standfirst {
+	font-size: 1.24rem;
+	line-height: 1.55;
+	max-width: var(--ex-measure);
+	margin: 0;
+	color: var(--ex-ink-mid);
+}
+
+.hub-mast {
+	padding-bottom: 3rem;
+}
+
+.hub-section {
+	border-top: 1px solid var(--ex-rule);
+	padding: 2.25rem 0 3rem;
+}
+
+.hub-section-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+.hub-section-head .hub-eyebrow {
+	margin: 0;
+}
+.hub-section-note {
+	font-style: italic;
+	font-size: 0.95rem;
+	color: var(--ex-ink-soft);
+	margin: 0;
+	text-align: right;
+}
+
+.hub a:focus-visible {
+	outline: 2px solid var(--ex-mark);
+	outline-offset: 3px;
+	border-radius: 1px;
+}
+
+/* An entry in any list of explainers: Fraunces title, Newsreader blurb. */
+.hub-entry-title {
+	font-family: var(--ex-font-display);
+	font-variation-settings: 'opsz' 48;
+	font-weight: 600;
+	font-size: 1.5rem;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	margin: 0 0 0.35rem;
+	color: var(--ex-ink);
+	transition: color 120ms ease;
+}
+.hub-entry-blurb {
+	font-size: 1.05rem;
+	line-height: 1.55;
+	max-width: var(--ex-measure);
+	margin: 0;
+	color: var(--ex-ink-mid);
+}
+a:hover .hub-entry-title {
+	color: var(--ex-mark);
+}
+
+@media (max-width: 40rem) {
+	.hub {
+		padding-top: 3rem;
+	}
+	.hub-section-head {
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+	.hub-section-note {
+		text-align: left;
+	}
+}

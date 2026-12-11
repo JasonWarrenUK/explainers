@@ -1,153 +1,174 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import { collections } from '$lib/data/collections';
-	import { explainers, getAllTags, getExplainersByTag } from '$lib/data/explainers';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
+	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
+	import { collections, getCollectionForExplainer } from '$lib/data/collections';
+	import {
+		explainers,
+		getAllTags,
+		getExplainer,
+		getExplainersByTag
+	} from '$lib/data/explainers';
+	import { decodeTags, encodeTags, matchesAny, toggleTag } from '$lib/data/tag-filter';
 
 	const tags = getAllTags();
-	const byTag = tags.map((tag) => ({ tag, items: getExplainersByTag(tag) }));
+	const tagCounts = tags.map((tag) => ({ tag, count: getExplainersByTag(tag).length }));
+	const titlesOf = (ids: string[]): string[] =>
+		ids.map((id) => getExplainer(id)?.title).filter((t): t is string => Boolean(t));
+
+	const inNoCollection = (id: string): boolean => !getCollectionForExplainer(id);
+	const standaloneCount = explainers.filter((e) => inNoCollection(e.id)).length;
+
+	/*
+	 * The selection lives in the URL (?tags=a,b&standalone=1) so a filtered
+	 * view can be linked. Tags match any; standalone narrows on top.
+	 */
+	const active = $derived(decodeTags(page.url.searchParams.get('tags'), tags));
+	const standalone = $derived(page.url.searchParams.get('standalone') === '1');
+	const shown = $derived(
+		explainers.filter((e) => matchesAny(e.tags, active) && (!standalone || inNoCollection(e.id)))
+	);
+
+	function setFilters(nextTags: Set<string>, nextStandalone: boolean): void {
+		const url = new URL(page.url);
+		if (nextTags.size === 0) url.searchParams.delete('tags');
+		else url.searchParams.set('tags', encodeTags(nextTags));
+		if (nextStandalone) url.searchParams.set('standalone', '1');
+		else url.searchParams.delete('standalone');
+		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+	}
 </script>
 
 <svelte:head>
 	<title>Explainers</title>
+	<!--
+		Faces only the liveried index cards need on this page: the display and
+		label faces of the explainers that do not wear the shared three.
+	-->
+	<link
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap"
+	/>
 </svelte:head>
 
-<main>
-	<header class="mast">
-		<p class="eyebrow">Everything I've made</p>
-		<h1>Explainers</h1>
+<main class="hub">
+	<header class="hub-mast">
+		<p class="hub-eyebrow">Everything I've made</p>
+		<h1 class="hub-title">Explainers</h1>
 	</header>
 
-	<section class="collections">
-		<h2>Collections</h2>
-		<p class="section-note">Curated sets, put together on purpose.</p>
+	<section class="hub-section" aria-labelledby="collections-heading">
+		<div class="hub-section-head">
+			<h2 id="collections-heading" class="hub-eyebrow">Collections</h2>
+			<p class="hub-section-note">Curated sets, put together on purpose.</p>
+		</div>
 		<div class="collection-list">
 			{#each collections as collection (collection.id)}
 				<a class="collection-card" href="{base}/collection/{collection.id}">
-					<h3>{collection.title}</h3>
-					<p>{collection.description}</p>
-					<p class="count">{collection.explainerIds.length} explainers</p>
+					<p class="hub-eyebrow count">{collection.explainerIds.length} explainers</p>
+					<h3 class="hub-entry-title">{collection.title}</h3>
+					<p class="hub-entry-blurb">{collection.description}</p>
+					<ol class="collection-contents">
+						{#each titlesOf(collection.explainerIds) as title (title)}
+							<li>{title}</li>
+						{/each}
+					</ol>
 				</a>
 			{/each}
 		</div>
 	</section>
 
-	<section class="tags">
-		<h2>Browse by tag</h2>
-		<p class="section-note">Computed groupings. Grows automatically as explainers are added.</p>
-		<div class="tag-list">
-			{#each byTag as { tag, items } (tag)}
-				<a class="tag-chip" href="{base}/tag/{tag}">
-					<span class="tag-name">{tag}</span>
-					<span class="tag-count">{items.length}</span>
-				</a>
-			{/each}
+	<section class="hub-section" aria-labelledby="all-heading">
+		<div class="hub-section-head">
+			<h2 id="all-heading" class="hub-eyebrow">All explainers</h2>
 		</div>
-	</section>
-
-	<section class="all">
-		<h2>All explainers</h2>
-		<ul class="all-list">
-			{#each explainers as e (e.id)}
-				<li>
-					<a href="{base}/explainer/{e.id}">{e.title}</a>
-					<span class="tags-inline">{e.tags.join(', ')}</span>
-				</li>
+		<ExplainerFilter
+			tags={tagCounts}
+			{active}
+			ontoggle={(tag) => setFilters(toggleTag(active, tag), standalone)}
+			{standalone}
+			{standaloneCount}
+			onstandalone={() => setFilters(active, !standalone)}
+			onclear={() => setFilters(new Set(), false)}
+			shown={shown.length}
+			total={explainers.length}
+		/>
+		<ul class="entry-grid">
+			{#each shown as e (e.id)}
+				<li><ExplainerCard explainer={e} /></li>
 			{/each}
 		</ul>
 	</section>
 </main>
 
 <style>
-	main {
-		max-width: 56rem;
-		margin: 0 auto;
-		padding: 3rem 1.25rem 6rem;
-		font-family: system-ui, sans-serif;
-		color: #1a1a1a;
-	}
-	.mast {
-		margin-bottom: 3rem;
-	}
-	.eyebrow {
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		font-size: 0.75rem;
-		color: #666;
-		margin: 0 0 0.5rem;
-	}
-	h1 {
-		font-size: 2.5rem;
-		margin: 0;
-	}
-	section {
-		margin-bottom: 3.5rem;
-	}
-	h2 {
-		font-size: 1.4rem;
-		margin: 0 0 0.25rem;
-	}
-	.section-note {
-		color: #666;
-		margin: 0 0 1.25rem;
-	}
 	.collection-list {
 		display: grid;
 		gap: 1rem;
 	}
 	.collection-card {
 		display: block;
-		border: 1px solid #ddd;
-		border-radius: 6px;
-		padding: 1.25rem 1.5rem;
+		background: var(--ex-card);
+		border: 1px solid var(--ex-rule);
+		border-left: 3px solid var(--ex-mark);
+		border-radius: 2px;
+		padding: 1.5rem 1.75rem 1.6rem;
 		text-decoration: none;
 		color: inherit;
+		transition: border-color 120ms ease;
 	}
-	.collection-card h3 {
-		margin: 0 0 0.4rem;
-	}
-	.collection-card p {
-		margin: 0 0 0.4rem;
-		color: #444;
+	.collection-card:hover {
+		border-color: var(--ex-mark-soft);
+		border-left-color: var(--ex-mark);
 	}
 	.collection-card .count {
-		font-size: 0.85rem;
-		color: #888;
-		margin: 0;
+		margin-bottom: 0.6rem;
+		color: var(--ex-mark);
 	}
-	.tag-list {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
+	.collection-card .hub-entry-title {
+		font-size: 1.9rem;
 	}
-	.tag-chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		border: 1px solid #ccc;
-		border-radius: 999px;
-		padding: 0.35rem 0.9rem;
-		text-decoration: none;
-		color: inherit;
-		font-size: 0.9rem;
+
+	.collection-contents {
+		margin: 1.1rem 0 0;
+		padding: 1rem 0 0;
+		border-top: 1px solid var(--ex-rule-soft);
+		list-style: none;
+		counter-reset: entry;
+		columns: 2;
+		column-gap: 2rem;
+		font-size: 0.98rem;
+		color: var(--ex-ink-mid);
 	}
-	.tag-count {
-		color: #888;
-		font-size: 0.8rem;
+	.collection-contents li {
+		counter-increment: entry;
+		padding: 0.1rem 0;
+		break-inside: avoid;
 	}
-	.all-list {
+	.collection-contents li::before {
+		content: counter(entry);
+		display: inline-block;
+		width: 1.4rem;
+		font-family: var(--ex-font-display);
+		font-style: italic;
+		color: var(--ex-mark);
+	}
+
+	/* Each card dresses as the explainer it opens (ExplainerCard, livery.ts). */
+	.entry-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
-	}
-	.all-list li {
-		display: flex;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+		align-items: start;
 		gap: 1rem;
-		padding: 0.5rem 0;
-		border-bottom: 1px solid #eee;
 	}
-	.tags-inline {
-		color: #888;
-		font-size: 0.8rem;
+	@media (max-width: 40rem) {
+		.collection-contents {
+			columns: 1;
+		}
 	}
 </style>
