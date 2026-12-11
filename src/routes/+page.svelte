@@ -3,8 +3,8 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
-	import TagFilter from '$lib/components/shared/TagFilter.svelte';
-	import { collections } from '$lib/data/collections';
+	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
+	import { collections, getCollectionForExplainer } from '$lib/data/collections';
 	import {
 		explainers,
 		getAllTags,
@@ -18,14 +18,25 @@
 	const titlesOf = (ids: string[]): string[] =>
 		ids.map((id) => getExplainer(id)?.title).filter((t): t is string => Boolean(t));
 
-	/* The selection lives in the URL (?tags=a,b) so a filtered view can be linked. */
-	const active = $derived(decodeTags(page.url.searchParams.get('tags'), tags));
-	const shown = $derived(explainers.filter((e) => matchesAny(e.tags, active)));
+	const inNoCollection = (id: string): boolean => !getCollectionForExplainer(id);
+	const standaloneCount = explainers.filter((e) => inNoCollection(e.id)).length;
 
-	function setTags(next: Set<string>): void {
+	/*
+	 * The selection lives in the URL (?tags=a,b&standalone=1) so a filtered
+	 * view can be linked. Tags match any; standalone narrows on top.
+	 */
+	const active = $derived(decodeTags(page.url.searchParams.get('tags'), tags));
+	const standalone = $derived(page.url.searchParams.get('standalone') === '1');
+	const shown = $derived(
+		explainers.filter((e) => matchesAny(e.tags, active) && (!standalone || inNoCollection(e.id)))
+	);
+
+	function setFilters(nextTags: Set<string>, nextStandalone: boolean): void {
 		const url = new URL(page.url);
-		if (next.size === 0) url.searchParams.delete('tags');
-		else url.searchParams.set('tags', encodeTags(next));
+		if (nextTags.size === 0) url.searchParams.delete('tags');
+		else url.searchParams.set('tags', encodeTags(nextTags));
+		if (nextStandalone) url.searchParams.set('standalone', '1');
+		else url.searchParams.delete('standalone');
 		goto(url, { replaceState: true, keepFocus: true, noScroll: true });
 	}
 </script>
@@ -73,11 +84,14 @@
 		<div class="hub-section-head">
 			<h2 id="all-heading" class="hub-eyebrow">All explainers</h2>
 		</div>
-		<TagFilter
+		<ExplainerFilter
 			tags={tagCounts}
 			{active}
-			ontoggle={(tag) => setTags(toggleTag(active, tag))}
-			onclear={() => setTags(new Set())}
+			ontoggle={(tag) => setFilters(toggleTag(active, tag), standalone)}
+			{standalone}
+			{standaloneCount}
+			onstandalone={() => setFilters(active, !standalone)}
+			onclear={() => setFilters(new Set(), false)}
 			shown={shown.length}
 			total={explainers.length}
 		/>

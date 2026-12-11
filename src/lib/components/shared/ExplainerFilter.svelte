@@ -1,10 +1,14 @@
 <script lang="ts">
 	/**
-	 * "Filter by tag", collapsed by default: the same rule as jason-warren's
-	 * gallery (PR 61). A native <details>, so it works without script. It opens
-	 * itself once on load if a filter is already active (someone followed a
-	 * filtered link) and is left to the reader after that. The status line
-	 * stays outside so the count is always visible.
+	 * The index's filter menu, collapsed by default: the same rule as
+	 * jason-warren's gallery (PR 61). A native <details>, so it works without
+	 * script. It opens itself once on load if a filter is already active
+	 * (someone followed a filtered link) and is left to the reader after that.
+	 * The status line stays outside so the count is always visible.
+	 *
+	 * Two rows, like the games page's separate Players row: tags (any match)
+	 * and a standalone switch (only explainers in no collection). The rows
+	 * combine: a standalone explainer that also carries a selected tag.
 	 */
 	import { onMount } from 'svelte';
 	import type { TagCount } from '$lib/data/tag-filter';
@@ -13,29 +17,46 @@
 		tags: TagCount[];
 		active: ReadonlySet<string>;
 		ontoggle: (tag: string) => void;
+		/** Show only explainers that belong to no collection. */
+		standalone: boolean;
+		standaloneCount: number;
+		onstandalone: () => void;
 		onclear: () => void;
 		shown: number;
 		total: number;
 	}
 
-	let { tags, active, ontoggle, onclear, shown, total }: Props = $props();
+	let {
+		tags,
+		active,
+		ontoggle,
+		standalone,
+		standaloneCount,
+		onstandalone,
+		onclear,
+		shown,
+		total
+	}: Props = $props();
 	let open = $state(false);
+	const activeCount = $derived(active.size + (standalone ? 1 : 0));
 
 	onMount(() => {
-		if (active.size > 0) open = true;
+		if (activeCount > 0) open = true;
 	});
 </script>
 
-<div class="tag-filter" role="group" aria-label="Filter by tag">
+<div class="tag-filter" role="group" aria-label="Filter explainers">
 	<details class="disclosure" bind:open>
 		<summary>
 			<span class="chevron" aria-hidden="true"></span>
-			Filter by tag
-			{#if active.size > 0}
-				<span class="count">{active.size} selected</span>
+			Filters
+			{#if activeCount > 0}
+				<span class="count">{activeCount} selected</span>
 			{/if}
 		</summary>
-		<ul class="chips">
+		<div class="row">
+			<span class="row-label" aria-hidden="true">Tags</span>
+			<ul class="chips" aria-label="Filter by tag">
 			{#each tags as { tag, count } (tag)}
 				<li>
 					<button
@@ -50,13 +71,32 @@
 				</li>
 			{/each}
 		</ul>
+		</div>
+		<div class="row">
+			<span class="row-label" aria-hidden="true">Collections</span>
+			<ul class="chips" aria-label="Filter by collection">
+				<li>
+					<button
+						type="button"
+						class="chip"
+						aria-pressed={standalone}
+						onclick={onstandalone}
+					>
+						<span>not in a collection</span>
+						<span class="chip-count">{standaloneCount}</span>
+					</button>
+				</li>
+			</ul>
+		</div>
 	</details>
 
 	<p class="status" aria-live="polite">
-		{#if active.size === 0}
+		{#if activeCount === 0}
 			All {total} explainers
 		{:else}
-			{shown} of {total}, matching any selected tag
+			{shown} of {total}{#if standalone},
+				not in a collection{/if}{#if active.size > 0},
+				matching any selected tag{/if}
 			<button type="button" class="clear" onclick={onclear}>Clear</button>
 		{/if}
 	</p>
@@ -109,10 +149,32 @@
 		color: var(--ex-mark);
 	}
 
+	.row {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		padding-top: 0.9rem;
+	}
+	.row-label {
+		flex: none;
+		width: 6.5rem;
+		font-family: var(--ex-font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--ex-ink-soft);
+	}
+	@media (max-width: 40rem) {
+		.row {
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+	}
+
 	.chips {
 		list-style: none;
 		margin: 0;
-		padding: 0.9rem 0 0;
+		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
