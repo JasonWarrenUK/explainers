@@ -19,17 +19,17 @@ export const CORE_SITE_ORIGIN = 'https://jason-warren.vercel.app';
 export const CORE_SITE_GALLERY_PATH = '/gallery';
 
 /**
- * The explainers deployment's own hosts: local dev and preview, the production
- * alias, and Vercel's per-deployment and per-branch preview hosts for this
- * project (all of which start with the project name).
+ * The core site's own hosts: the production alias and Vercel's preview hosts
+ * for that project, which all start with its name. Anything else (this
+ * deployment's hosts, localhost, a LAN address in dev) gets the absolute
+ * link, which works from everywhere; only the core site answers "/gallery".
  */
-export function isExplainersOwnHost(hostname: string): boolean {
-	if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]') return true;
-	return /^explainers(-[a-z0-9-]+)?\.vercel\.app$/.test(hostname);
+export function isCoreSiteHost(hostname: string): boolean {
+	return /^jason-warren(-[a-z0-9-]+)?\.vercel\.app$/.test(hostname);
 }
 
 /** Href for a core-site path, given the host the page is on (null on the server). */
 export function coreSiteHref(path: string, hostname: string | null): string {
-	if (hostname === null || isExplainersOwnHost(hostname)) return `${CORE_SITE_ORIGIN}${path}`;
-	return path;
+	if (hostname !== null && isCoreSiteHost(hostname)) return path;
+	return `${CORE_SITE_ORIGIN}${path}`;
 }
