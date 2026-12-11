@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
+	import Trail from '$lib/components/shared/Trail.svelte';
+	import { explainerHref } from '$lib/navigation/entry-route';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -10,7 +12,7 @@
 </svelte:head>
 
 <main class="hub">
-	<a class="hub-back" href="{base}/">← All explainers</a>
+	<div class="hub-trail"><Trail /></div>
 	<header class="hub-mast">
 		<p class="hub-eyebrow">Collection · {data.items.length} explainers</p>
 		<h1 class="hub-title">{data.collection.title}</h1>
@@ -19,7 +21,7 @@
 	<ol class="list">
 		{#each data.items as e, i (e.id)}
 			<li>
-				<a href="{base}/explainer/{e.id}">
+				<a href="{base}{explainerHref(e.id, { kind: 'collection', id: data.collection.id })}">
 					<span class="n" aria-hidden="true">{i + 1}</span>
 					<span class="body">
 						<h2 class="hub-entry-title">{e.title}</h2>

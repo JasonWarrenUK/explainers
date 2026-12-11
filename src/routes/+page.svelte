@@ -5,6 +5,7 @@
 	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
 	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
+	import Trail from '$lib/components/shared/Trail.svelte';
 	import { collections, getCollectionForExplainer } from '$lib/data/collections';
 	import {
 		explainers,
@@ -52,6 +53,7 @@
 </svelte:head>
 
 <main class="hub">
+	<div class="hub-trail"><Trail showIndex={false} /></div>
 	<header class="hub-mast">
 		<p class="hub-eyebrow">Everything I've made</p>
 		<h1 class="hub-title">Explainers</h1>

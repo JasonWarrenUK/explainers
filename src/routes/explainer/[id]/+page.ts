@@ -1,9 +1,10 @@
 import { error } from '@sveltejs/kit';
-import { getExplainer, getStaticParent } from '$lib/data/explainers';
+import { getExplainer } from '$lib/data/explainers';
 import { explainerComponents } from '$lib/components/explainers/registry';
+import { ENTRY_ROUTE_PARAM, contextLink, parseEntryRoute } from '$lib/navigation/entry-route';
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = async ({ params }) => {
+export const load: PageLoad = async ({ params, url }) => {
 	const meta = getExplainer(params.id);
 	if (!meta) error(404, `No explainer "${params.id}"`);
 
@@ -11,5 +12,6 @@ export const load: PageLoad = async ({ params }) => {
 	if (!loadComponent) error(404, `No component registered for "${params.id}"`);
 
 	const mod = await loadComponent();
-	return { meta, component: mod.default, parent: getStaticParent(meta) };
+	const route = parseEntryRoute(url.searchParams.get(ENTRY_ROUTE_PARAM), meta);
+	return { meta, component: mod.default, context: route ? contextLink(route) : null };
 };

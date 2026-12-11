@@ -12,7 +12,7 @@
 </svelte:head>
 
 <div class="explainer-page" style={liveryStyle(data.meta.id)}>
-	<ExplainerNav backHref={data.parent.href} backLabel={data.parent.label} />
+	<ExplainerNav context={data.context} />
 	<Explainer />
 </div>
 
