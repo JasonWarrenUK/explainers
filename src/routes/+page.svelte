@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
+	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
 	import Trail from '$lib/components/shared/Trail.svelte';
 	import { collections, getCollectionForExplainer } from '$lib/data/collections';
@@ -44,14 +45,7 @@
 
 <svelte:head>
 	<title>Explainers</title>
-	<!--
-		Faces only the liveried index cards need on this page: the display and
-		label faces of the explainers that do not wear the shared three.
-	-->
-	<link
-		rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap"
-	/>
+	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 
 <main class="hub">

@@ -32,6 +32,7 @@
 	class:card--open={open}
 	class:card--graph-paper={livery.motif === 'graph-paper'}
 	class:card--frame={livery.motif === 'frame'}
+	class:card--frieze={livery.motif === 'frieze'}
 	style={liveryStyle(explainer.id)}
 >
 	<div class="sheet">
@@ -105,6 +106,21 @@
 		align-items: center;
 	}
 
+	/*
+	 * Reach: its controls sit on a red frieze with parchment lettering, so the
+	 * card's tags do too, run edge to edge across the head of the card.
+	 */
+	.card--frieze {
+		border-top-width: 1px;
+	}
+	.card--frieze .tags {
+		align-self: stretch;
+		margin: -1.2rem -1.4rem 0.35rem;
+		padding: 0.55rem 1.4rem;
+		background: var(--livery-accent);
+		color: var(--livery-panel);
+	}
+
 	.face {
 		display: flex;
 		flex-direction: column;
@@ -130,6 +146,7 @@
 
 	.title {
 		font-family: var(--livery-display);
+		font-style: var(--livery-display-style);
 		font-weight: var(--livery-display-weight);
 		letter-spacing: var(--livery-display-tracking);
 		font-size: 1.7rem;

@@ -18,6 +18,8 @@ export interface Livery {
 	rule: string;
 	accent: string;
 	display: string;
+	/** Italic for display faces the explainer only ever sets slanted. */
+	displayStyle?: 'normal' | 'italic';
 	displayWeight: number;
 	displayTracking: string;
 	label: string;
@@ -27,9 +29,10 @@ export interface Livery {
 	 * The explainer's signature, so a card reads as that explainer even when
 	 * collapsed to a title: graph paper and a highlighter for the assessment
 	 * sheet, a highlighter for Norway, an inset manuscript frame for the four
-	 * Englishes. None for explainers whose palette alone carries it.
+	 * Englishes, a red frieze band for Reach. None for explainers whose
+	 * palette alone carries it.
 	 */
-	motif?: 'graph-paper' | 'frame';
+	motif?: 'graph-paper' | 'frame' | 'frieze';
 	/** Highlighter colour behind the card title, where the explainer uses one. */
 	highlight?: string;
 	/** Grid line colour for the graph-paper motif. */
@@ -135,8 +138,40 @@ export const liveries: Record<string, Livery> = {
 		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
 		body: "'Barlow', system-ui, sans-serif",
 		scheme: 'dark'
+	},
+	/*
+	 * Reach's tuff theme (.claude/themes/reach-tuff-html.json), light variant
+	 * by default. On Reach's own page, reach.css defines the
+	 * --reach-livery-* bridge from its live tokens, so the nav and ground
+	 * follow its light/dark switch; anywhere else (the index card) they are
+	 * unset and the light hexes apply. The red is the frieze its controls sit
+	 * on, which is what a reader remembers of the page.
+	 */
+	reach: {
+		ground: 'var(--reach-livery-ground, #efeae2)',
+		panel: 'var(--reach-livery-panel, #efeae2)',
+		ink: 'var(--reach-livery-ink, #272219)',
+		inkSoft: 'var(--reach-livery-ink-soft, #5d5649)',
+		rule: 'var(--reach-livery-rule, #c6bcac)',
+		accent: 'var(--reach-livery-accent, #9f2f24)',
+		display: "'Instrument Serif', 'Iowan Old Style', Palatino, Georgia, serif",
+		displayStyle: 'italic',
+		displayWeight: 400,
+		displayTracking: '-0.02em',
+		label: "'Barlow Condensed', 'Arial Narrow', sans-serif",
+		body: "'Newsreader', 'Iowan Old Style', Palatino, Georgia, serif",
+		scheme: 'light',
+		motif: 'frieze'
 	}
 };
+
+/**
+ * Faces only the liveried cards need, beyond the shared three the layout
+ * loads: the display and label faces of the explainers that do not wear
+ * them. Every page that lists ExplainerCards puts this in its head.
+ */
+export const cardFontsHref =
+	'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap';
 
 /** The livery for an explainer, or the house look if it has none. */
 export function getLivery(id: string): Livery {
@@ -154,6 +189,7 @@ export function liveryStyle(id: string): string {
 		`--livery-rule: ${l.rule}`,
 		`--livery-accent: ${l.accent}`,
 		`--livery-display: ${l.display}`,
+		`--livery-display-style: ${l.displayStyle ?? 'normal'}`,
 		`--livery-display-weight: ${l.displayWeight}`,
 		`--livery-display-tracking: ${l.displayTracking}`,
 		`--livery-label: ${l.label}`,
