@@ -23,7 +23,7 @@
 	{@html tokenStyle}
 </svelte:head>
 
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#main-content" data-standalone-only>Skip to content</a>
 
 {@render children()}
 
