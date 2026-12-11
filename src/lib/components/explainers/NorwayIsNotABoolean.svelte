@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { createTokeniser } from './formats/tokenise';
 	import ParseCards from './norway-is-not-a-boolean/ParseCards.svelte';
 	import SpecimenBlock from './norway-is-not-a-boolean/SpecimenBlock.svelte';
@@ -430,7 +431,7 @@
 		{/if}
 
 		<footer>
-			A companion to <a href="/explainer/what-exists"><em>What Exists</em></a>, which stopped where
+			A companion to <a href="{base}/explainer/what-exists"><em>What Exists</em></a>, which stopped where
 			this one starts.<br />
 			Specimen values are synthetic. Line and byte counts are computed from the rendered text rather
 			than asserted.<br />

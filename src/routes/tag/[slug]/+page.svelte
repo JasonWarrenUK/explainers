@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -9,12 +10,12 @@
 </svelte:head>
 
 <main>
-	<p class="eyebrow"><a href="/">← All explainers</a></p>
+	<p class="eyebrow"><a href="{base}/">← All explainers</a></p>
 	<h1>Tagged &ldquo;{data.tag}&rdquo;</h1>
 	<ul class="list">
 		{#each data.items as e (e.id)}
 			<li>
-				<a href="/explainer/{e.id}">
+				<a href="{base}/explainer/{e.id}">
 					<h2>{e.title}</h2>
 					<p>{e.blurb}</p>
 				</a>
