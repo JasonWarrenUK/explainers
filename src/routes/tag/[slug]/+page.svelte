@@ -34,13 +34,4 @@
 	.hub-title::first-letter {
 		text-transform: uppercase;
 	}
-	.entry-grid {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-		align-items: start;
-		gap: 1rem;
-	}
 </style>

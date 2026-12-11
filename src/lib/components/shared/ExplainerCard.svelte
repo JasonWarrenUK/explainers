@@ -14,6 +14,7 @@
 	 * The links are lifted above that layer.
 	 */
 	import { base } from '$app/paths';
+	import { tick } from 'svelte';
 	import { slide } from 'svelte/transition';
 	import { getLivery, liveryStyle } from '$lib/components/explainers/livery';
 	import { explainerHref, type EntryRoute } from '$lib/navigation/entry-route';
@@ -33,11 +34,26 @@
 
 	const livery = $derived(getLivery(explainer.id));
 	let open = $state(false);
+	let card: HTMLElement | undefined = $state();
+
+	const reducedMotion = (): boolean =>
+		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/* Slide is the only motion, and none at all under reduced motion. */
 	function slideDuration(): number {
 		if (typeof window === 'undefined') return 0;
-		return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200;
+		return reducedMotion() ? 0 : 200;
+	}
+
+	/*
+	 * An opened card takes the whole row (hub.css), so it can drop below
+	 * where it was clicked; bring it back into view.
+	 */
+	async function toggle(): Promise<void> {
+		open = !open;
+		if (!open) return;
+		await tick();
+		card?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
 	}
 
 	const detailId = $derived(`explainer-card-${explainer.id}`);
@@ -45,6 +61,7 @@
 </script>
 
 <article
+	bind:this={card}
 	class="card {livery.motif ? `card--${livery.motif}` : ''}"
 	class:card--open={open}
 	style={liveryStyle(explainer.id)}
@@ -77,7 +94,7 @@
 				aria-expanded={open}
 				aria-controls={detailId}
 				aria-label="{open ? 'Hide' : 'Show'} what {explainer.title} is about"
-				onclick={() => (open = !open)}
+				onclick={toggle}
 			>
 				{open ? 'Collapse −' : 'Expand +'}
 			</button>
@@ -214,7 +231,7 @@
 		content: 'Verified';
 		position: absolute;
 		bottom: 1.35rem;
-		right: 6.2rem;
+		right: 7rem;
 		transform: rotate(6deg);
 		border: 3px double var(--livery-accent);
 		color: var(--livery-accent);
@@ -373,6 +390,56 @@
 	.tags a:focus-visible {
 		outline: 2px solid var(--livery-accent);
 		outline-offset: 4px;
+	}
+
+	/*
+	 * Open across a whole row (hub.css), the card reads left to right:
+	 * tags across the top, title and controls on the left, the blurb on the
+	 * right behind a rule. Narrow grids keep the stacked card.
+	 */
+	@container explainer-grid (min-width: 42rem) {
+		.card--open .sheet {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-rows: auto auto 1fr;
+			grid-template-areas:
+				'tags tags'
+				'title detail'
+				'actions detail';
+			column-gap: 1.75rem;
+			row-gap: 0.45rem;
+			align-items: start;
+		}
+		.card--open .tags {
+			grid-area: tags;
+		}
+		.card--open .title {
+			grid-area: title;
+		}
+		.card--open .detail {
+			grid-area: detail;
+			align-self: stretch;
+			margin-top: 0;
+			padding: 0.1rem 0 0 1.75rem;
+			border-top: 0;
+			border-left: 1px solid var(--livery-rule);
+		}
+		.card--graph-paper.card--open .detail {
+			border-left-color: var(--livery-grid-line);
+		}
+		.card--open .actions {
+			grid-area: actions;
+			align-self: end;
+		}
+		.card--frame.card--open .sheet {
+			text-align: left;
+		}
+		/* Up into the tag row, clear of the blurb. */
+		.card--stamp.card--open::after {
+			top: 0.9rem;
+			bottom: auto;
+			right: 1rem;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
