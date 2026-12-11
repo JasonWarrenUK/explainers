@@ -1,14 +1,30 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { collections } from '$lib/data/collections';
-	import { explainers, getAllTags, getExplainersByTag } from '$lib/data/explainers';
+	import {
+		explainers,
+		getAllTags,
+		getExplainer,
+		getExplainersByTag
+	} from '$lib/data/explainers';
+	import { liveryStyle } from '$lib/components/explainers/livery';
 
 	const tags = getAllTags();
 	const byTag = tags.map((tag) => ({ tag, items: getExplainersByTag(tag) }));
+	const titlesOf = (ids: string[]): string[] =>
+		ids.map((id) => getExplainer(id)?.title).filter((t): t is string => Boolean(t));
 </script>
 
 <svelte:head>
 	<title>Explainers</title>
+	<!--
+		Faces only the liveried index cards need on this page: the display and
+		label faces of the explainers that do not wear the shared three.
+	-->
+	<link
+		rel="stylesheet"
+		href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap"
+	/>
 </svelte:head>
 
 <main class="hub">
@@ -28,6 +44,11 @@
 					<p class="hub-eyebrow count">{collection.explainerIds.length} explainers</p>
 					<h3 class="hub-entry-title">{collection.title}</h3>
 					<p class="hub-entry-blurb">{collection.description}</p>
+					<ol class="collection-contents">
+						{#each titlesOf(collection.explainerIds) as title (title)}
+							<li>{title}</li>
+						{/each}
+					</ol>
 				</a>
 			{/each}
 		</div>
@@ -55,15 +76,13 @@
 			<h2 id="all-heading" class="hub-eyebrow">All explainers</h2>
 			<p class="hub-section-note">{explainers.length} so far</p>
 		</div>
-		<ul class="all-list">
+		<ul class="entry-grid">
 			{#each explainers as e (e.id)}
 				<li>
-					<a href="{base}/explainer/{e.id}">
-						<span class="entry">
-							<span class="hub-entry-title">{e.title}</span>
-							<span class="hub-entry-blurb">{e.blurb}</span>
-						</span>
-						<span class="tags-inline">{e.tags.join(' · ')}</span>
+					<a class="entry-card" style={liveryStyle(e.id)} href="{base}/explainer/{e.id}">
+						<span class="entry-tags">{e.tags.join(' · ')}</span>
+						<span class="entry-title">{e.title}</span>
+						<span class="entry-blurb">{e.blurb}</span>
 					</a>
 				</li>
 			{/each}
@@ -132,53 +151,94 @@
 		color: var(--ex-mark);
 	}
 
-	.all-list {
+	.collection-contents {
+		margin: 1.1rem 0 0;
+		padding: 1rem 0 0;
+		border-top: 1px solid var(--ex-rule-soft);
+		list-style: none;
+		counter-reset: entry;
+		columns: 2;
+		column-gap: 2rem;
+		font-size: 0.98rem;
+		color: var(--ex-ink-mid);
+	}
+	.collection-contents li {
+		counter-increment: entry;
+		padding: 0.1rem 0;
+		break-inside: avoid;
+	}
+	.collection-contents li::before {
+		content: counter(entry);
+		display: inline-block;
+		width: 1.4rem;
+		font-family: var(--ex-font-display);
+		font-style: italic;
+		color: var(--ex-mark);
+	}
+
+	/*
+	 * Each card dresses as the explainer it opens, from livery.ts, so the
+	 * index previews six different rooms rather than one corridor.
+	 */
+	.entry-grid {
 		list-style: none;
 		margin: 0;
 		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+		gap: 1rem;
 	}
-	.all-list li + li {
-		border-top: 1px solid var(--ex-rule-soft);
-	}
-	.all-list a {
+	.entry-grid li {
 		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 2rem;
-		padding: 1.25rem 0;
+	}
+	.entry-card {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		background: var(--livery-panel);
+		color: var(--livery-ink);
+		border: 1px solid var(--livery-rule);
+		border-top: 3px solid var(--livery-accent);
+		border-radius: 2px;
+		padding: 1.25rem 1.4rem 1.4rem;
 		text-decoration: none;
-		color: inherit;
+		transition:
+			transform 160ms ease,
+			box-shadow 160ms ease;
 	}
-	.entry {
-		display: block;
+	.entry-card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
 	}
-	.entry .hub-entry-title,
-	.entry .hub-entry-blurb {
-		display: block;
+	.entry-card:focus-visible {
+		outline: 2px solid var(--ex-mark);
+		outline-offset: 3px;
 	}
-	.entry .hub-entry-title {
-		font-size: 1.35rem;
-	}
-	.entry .hub-entry-blurb {
-		font-size: 1rem;
-	}
-	.tags-inline {
-		flex: none;
-		font-family: var(--ex-font-mono);
-		font-size: 0.7rem;
-		letter-spacing: 0.08em;
+	.entry-tags {
+		font-family: var(--livery-label);
+		font-size: 0.68rem;
+		letter-spacing: 0.14em;
 		text-transform: uppercase;
-		color: var(--ex-ink-soft);
-		text-align: right;
+		color: var(--livery-ink-soft);
+	}
+	.entry-title {
+		font-family: var(--livery-display);
+		font-weight: var(--livery-display-weight);
+		letter-spacing: var(--livery-display-tracking);
+		font-size: 1.7rem;
+		line-height: 1.1;
+	}
+	.entry-blurb {
+		font-family: var(--livery-body);
+		font-size: 0.98rem;
+		line-height: 1.55;
+		color: var(--livery-ink-soft);
 	}
 
 	@media (max-width: 40rem) {
-		.all-list a {
-			flex-direction: column;
-			gap: 0.5rem;
-		}
-		.tags-inline {
-			text-align: left;
+		.collection-contents {
+			columns: 1;
 		}
 	}
 </style>
