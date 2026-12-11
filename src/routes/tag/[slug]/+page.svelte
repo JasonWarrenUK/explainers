@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
+	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -8,6 +9,7 @@
 
 <svelte:head>
 	<title>{data.tag}: Explainers</title>
+	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 
 <main class="hub">

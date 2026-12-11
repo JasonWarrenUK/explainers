@@ -26,10 +26,8 @@
 </script>
 
 <article
-	class="card"
+	class="card {livery.motif ? `card--${livery.motif}` : ''}"
 	class:card--open={open}
-	class:card--graph-paper={livery.motif === 'graph-paper'}
-	class:card--frame={livery.motif === 'frame'}
 	style={liveryStyle(explainer.id)}
 >
 	<div class="sheet">
@@ -101,6 +99,103 @@
 	}
 	.card--frame .face {
 		align-items: center;
+	}
+
+	/* The reconstructed form: an asterisk, because nobody wrote it down. */
+	.card--asterisk .title-ink::before {
+		content: '*';
+		color: var(--livery-accent);
+	}
+
+	/* Two faces of one stone: a strip of the dark one down the edge. */
+	.card--diptych {
+		border-right: 0.9rem solid var(--livery-ink);
+	}
+
+	/* A crack through the clay. */
+	.card--crack {
+		background:
+			linear-gradient(
+				118deg,
+				transparent calc(100% - 3.1rem),
+				var(--livery-rule) calc(100% - 3.1rem) calc(100% - 3rem),
+				transparent calc(100% - 3rem)
+			),
+			var(--livery-panel);
+	}
+
+	/* A register card, the template slot showing through. */
+	.card--template {
+		background:
+			repeating-linear-gradient(transparent 0 1.6rem, var(--livery-grid-line) 1.6rem calc(1.6rem + 1px)),
+			var(--livery-panel);
+	}
+	.card--template .title-ink::before {
+		content: '{';
+		color: var(--livery-accent);
+	}
+	.card--template .title-ink::after {
+		content: '}';
+		color: var(--livery-accent);
+	}
+
+	/* A form: the title sits on a comb of letter boxes. */
+	.card--comb .title-ink {
+		padding-bottom: 0.2em;
+		background:
+			linear-gradient(90deg, var(--livery-rule) 1.5px, transparent 1.5px) 0 100% / 0.9em 0.35em repeat-x,
+			linear-gradient(var(--livery-rule), var(--livery-rule)) 0 100% / 100% 1.5px no-repeat;
+	}
+
+	/* A palimpsest: the scraped under-text, at right angles. */
+	.card--ghost {
+		position: relative;
+		overflow: hidden;
+	}
+	.card--ghost::after {
+		content: 'and his asherah · the one who rides on the clouds';
+		position: absolute;
+		top: 0.4rem;
+		right: 0.5rem;
+		bottom: 0.4rem;
+		writing-mode: vertical-rl;
+		font-family: var(--livery-body);
+		font-style: italic;
+		font-size: 0.85rem;
+		color: var(--livery-accent);
+		opacity: 0.22;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	/* A punched card: the clipped corner. */
+	.card--clipped {
+		clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%, 0 1.1rem);
+		border-top-width: 1px;
+		background:
+			linear-gradient(135deg, var(--livery-rule) 0.78rem, transparent 0.78rem),
+			var(--livery-panel);
+	}
+
+	/* A verification stamp. */
+	.card--stamp {
+		position: relative;
+	}
+	.card--stamp::after {
+		content: 'Verified';
+		position: absolute;
+		top: 0.9rem;
+		right: 1rem;
+		transform: rotate(6deg);
+		border: 3px double var(--livery-accent);
+		color: var(--livery-accent);
+		font-family: var(--livery-display);
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		padding: 0.15rem 0.4rem;
+		opacity: 0.85;
+		pointer-events: none;
 	}
 
 	.face {
