@@ -23,6 +23,17 @@ export interface Livery {
 	label: string;
 	body: string;
 	scheme: 'light' | 'dark';
+	/**
+	 * The explainer's signature, so a card reads as that explainer even when
+	 * collapsed to a title: graph paper and a highlighter for the assessment
+	 * sheet, a highlighter for Norway, an inset manuscript frame for the four
+	 * Englishes. None for explainers whose palette alone carries it.
+	 */
+	motif?: 'graph-paper' | 'frame';
+	/** Highlighter colour behind the card title, where the explainer uses one. */
+	highlight?: string;
+	/** Grid line colour for the graph-paper motif. */
+	gridLine?: string;
 }
 
 /** The unhurried layer, which is also the hub's own identity. */
@@ -61,7 +72,10 @@ export const liveries: Record<string, Livery> = {
 		display: "'Instrument Serif', 'Times New Roman', serif",
 		displayWeight: 400,
 		displayTracking: '-0.01em',
-		body: "'IBM Plex Sans', system-ui, sans-serif"
+		body: "'IBM Plex Sans', system-ui, sans-serif",
+		motif: 'graph-paper',
+		highlight: '#ffe95c',
+		gridLine: '#dddcd6'
 	},
 	'4-englishes': {
 		...unhurried,
@@ -75,7 +89,8 @@ export const liveries: Record<string, Livery> = {
 		displayWeight: 600,
 		displayTracking: '0.01em',
 		label: iowan,
-		body: iowan
+		body: iowan,
+		motif: 'frame'
 	},
 	'what-everyone-said': {
 		...unhurried,
@@ -95,7 +110,8 @@ export const liveries: Record<string, Livery> = {
 		ink: '#1a1226',
 		inkSoft: '#544869',
 		rule: '#d5cae8',
-		accent: '#5734a0'
+		accent: '#5734a0',
+		highlight: '#ffe783'
 	},
 	'last-verified': {
 		...unhurried,
@@ -142,6 +158,8 @@ export function liveryStyle(id: string): string {
 		`--livery-display-tracking: ${l.displayTracking}`,
 		`--livery-label: ${l.label}`,
 		`--livery-body: ${l.body}`,
+		`--livery-highlight: ${l.highlight ?? 'transparent'}`,
+		`--livery-grid-line: ${l.gridLine ?? 'transparent'}`,
 		`color-scheme: ${l.scheme}`
 	].join('; ');
 }
