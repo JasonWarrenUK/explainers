@@ -8,10 +8,10 @@
 </script>
 
 <svelte:head>
-	<title>{data.collection.title}</title>
+	<title>{data.collection.title} | Jason Warren</title>
 </svelte:head>
 
-<main class="hub">
+<main class="hub" id="main-content" tabindex="-1">
 	<div class="hub-trail"><Trail /></div>
 	<header class="hub-mast">
 		<p class="hub-eyebrow">Collection · {data.items.length} explainers</p>

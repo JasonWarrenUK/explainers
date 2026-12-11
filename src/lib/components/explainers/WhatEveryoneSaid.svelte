@@ -353,7 +353,6 @@ negative statement about meetings.</div>
 </script>
 
 <svelte:head>
-	<title>What Everyone Said</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 	<link
@@ -363,7 +362,7 @@ negative statement about meetings.</div>
 </svelte:head>
 
 <div class="canvas">
-	<main>
+	<div class="wes-main">
 		<header class="card-head">
 			<p class="columns" aria-hidden="true">01234567890123456789012345678901234567890123456789</p>
 			<h1>What Everyone Said</h1>
@@ -586,7 +585,7 @@ negative statement about meetings.</div>
 				</p>
 			</details>
 		{/if}
-	</main>
+	</div>
 </div>
 
 <style>
@@ -618,7 +617,7 @@ negative statement about meetings.</div>
 		background: var(--paper);
 		color: var(--ink);
 	}
-	main {
+	.wes-main {
 		max-width: var(--measure);
 		margin: 0 auto;
 		padding: 4rem 1.25rem 8rem;
@@ -627,10 +626,10 @@ negative statement about meetings.</div>
 		line-height: 1.72;
 		font-variant-numeric: oldstyle-nums;
 	}
-	main :global(p) {
+	.wes-main :global(p) {
 		margin: 0 0 1.15em;
 	}
-	main :global(a) {
+	.wes-main :global(a) {
 		color: var(--mark);
 	}
 	h1 {
@@ -691,7 +690,7 @@ negative statement about meetings.</div>
 		line-height: 1.2;
 		margin: 0 0 0.9rem;
 	}
-	main :global(h3) {
+	.wes-main :global(h3) {
 		font-family: var(--face-display);
 		font-weight: 600;
 		font-size: 1.12rem;
@@ -735,7 +734,7 @@ negative statement about meetings.</div>
 		white-space: pre-wrap;
 		color: var(--ink);
 	}
-	main :global(code) {
+	.wes-main :global(code) {
 		font-family: 'IBM Plex Mono', monospace;
 		font-size: 0.82em;
 		background: var(--paper-sunk);
@@ -916,22 +915,22 @@ negative statement about meetings.</div>
 	.wrap {
 		overflow-x: auto;
 	}
-	main :global(details) {
+	.wes-main :global(details) {
 		border-top: 1px solid var(--rule);
 		padding-top: 1.2rem;
 		margin-top: 3.5rem;
 	}
-	main :global(summary) {
+	.wes-main :global(summary) {
 		cursor: pointer;
 		font-family: var(--face-display);
 		font-weight: 600;
 		font-size: 1.2rem;
 	}
-	main :global(summary:focus-visible) {
+	.wes-main :global(summary:focus-visible) {
 		outline: 3px solid var(--mark);
 		outline-offset: 3px;
 	}
-	main :global(details[open] summary) {
+	.wes-main :global(details[open] summary) {
 		margin-bottom: 1.2rem;
 	}
 
@@ -942,7 +941,7 @@ negative statement about meetings.</div>
 		h1 {
 			font-size: 2rem;
 		}
-		main {
+		.wes-main {
 			padding: 2.5rem 1rem 6rem;
 		}
 		.typed {

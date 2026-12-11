@@ -301,7 +301,6 @@
 </script>
 
 <svelte:head>
-	<title>Colour Is a Defect</title>
 	<meta name="color-scheme" content="dark" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
