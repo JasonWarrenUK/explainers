@@ -29,18 +29,8 @@
 	margin: 0 0 1.2rem;
 }
 
-.hub-back {
-	display: inline-block;
-	font-family: var(--ex-font-mono);
-	font-size: 0.74rem;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--ex-ink-soft);
-	text-decoration: none;
+.hub-trail {
 	margin: 0 0 2.5rem;
-}
-.hub-back:hover {
-	color: var(--ex-mark);
 }
 
 .hub-title {
