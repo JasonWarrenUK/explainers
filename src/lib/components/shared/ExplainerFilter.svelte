@@ -9,6 +9,10 @@
 	 * Two rows, like the games page's separate Players row: tags (any match)
 	 * and a standalone switch (only explainers in no collection). The rows
 	 * combine: a standalone explainer that also carries a selected tag.
+	 *
+	 * Counts come from facetCounts (tag-filter.ts): what each chip would show
+	 * alongside the other row's selection. A chip that would show nothing is
+	 * disabled unless it is already on, so it can always be switched off.
 	 */
 	import { onMount } from 'svelte';
 	import type { TagCount } from '$lib/data/tag-filter';
@@ -63,6 +67,7 @@
 						type="button"
 						class="chip"
 						aria-pressed={active.has(tag)}
+						disabled={count === 0 && !active.has(tag)}
 						onclick={() => ontoggle(tag)}
 					>
 						<span>{tag}</span>
@@ -80,6 +85,7 @@
 						type="button"
 						class="chip"
 						aria-pressed={standalone}
+						disabled={standaloneCount === 0 && !standalone}
 						onclick={onstandalone}
 					>
 						<span>not in a collection</span>
@@ -196,7 +202,7 @@
 			border-color 120ms ease,
 			color 120ms ease;
 	}
-	.chip:hover {
+	.chip:hover:not(:disabled) {
 		border-color: var(--ex-mark-soft);
 		color: var(--ex-ink);
 	}
@@ -206,6 +212,17 @@
 	}
 	.chip[aria-pressed='true'] .chip-count {
 		color: var(--ex-paper-deep);
+	}
+	.chip:disabled {
+		cursor: default;
+		color: var(--ex-ink-soft);
+		background: none;
+		border-color: var(--ex-rule-soft);
+		text-decoration: line-through;
+		text-decoration-color: var(--ex-rule);
+	}
+	.chip:disabled .chip-count {
+		color: var(--ex-ink-soft);
 	}
 	.chip:focus-visible {
 		outline: 2px solid var(--ex-mark);
