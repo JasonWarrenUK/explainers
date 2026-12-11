@@ -18,6 +18,8 @@ export interface Livery {
 	rule: string;
 	accent: string;
 	display: string;
+	/** Italic for display faces the explainer only ever sets slanted. */
+	displayStyle?: 'normal' | 'italic';
 	displayWeight: number;
 	displayTracking: string;
 	label: string;
@@ -27,9 +29,10 @@ export interface Livery {
 	 * The explainer's signature, so a card reads as that explainer even when
 	 * collapsed to a title: graph paper and a highlighter for the assessment
 	 * sheet, a highlighter for Norway, an inset manuscript frame for the four
-	 * Englishes. None for explainers whose palette alone carries it.
+	 * Englishes, a red frieze band for Reach. None for explainers whose
+	 * palette alone carries it.
 	 */
-	motif?: 'graph-paper' | 'frame';
+	motif?: 'graph-paper' | 'frame' | 'frieze';
 	/** Highlighter colour behind the card title, where the explainer uses one. */
 	highlight?: string;
 	/** Grid line colour for the graph-paper motif. */
@@ -138,6 +141,14 @@ export const liveries: Record<string, Livery> = {
 	}
 };
 
+/**
+ * Faces only the liveried cards need, beyond the shared three the layout
+ * loads: the display and label faces of the explainers that do not wear
+ * them. Every page that lists ExplainerCards puts this in its head.
+ */
+export const cardFontsHref =
+	'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400&family=Bodoni+Moda:opsz,wght@6..96,400&family=Barlow+Condensed:wght@500&family=Barlow:wght@400&display=swap';
+
 /** The livery for an explainer, or the house look if it has none. */
 export function getLivery(id: string): Livery {
 	return liveries[id] ?? unhurried;
@@ -154,6 +165,7 @@ export function liveryStyle(id: string): string {
 		`--livery-rule: ${l.rule}`,
 		`--livery-accent: ${l.accent}`,
 		`--livery-display: ${l.display}`,
+		`--livery-display-style: ${l.displayStyle ?? 'normal'}`,
 		`--livery-display-weight: ${l.displayWeight}`,
 		`--livery-display-tracking: ${l.displayTracking}`,
 		`--livery-label: ${l.label}`,
