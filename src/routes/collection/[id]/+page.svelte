@@ -1,15 +1,18 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import Trail from '$lib/components/shared/Trail.svelte';
+	import PageMeta from '$lib/components/shared/PageMeta.svelte';
 	import { explainerHref } from '$lib/navigation/entry-route';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>{data.collection.title} | Jason Warren</title>
-</svelte:head>
+<PageMeta
+	title="{data.collection.title} | Jason Warren"
+	description="{data.collection.description} A collection of {data.collection.explainerIds
+		.length} interactive explainers."
+/>
 
 <main class="hub" id="main-content" tabindex="-1">
 	<div class="hub-trail"><Trail /></div>

@@ -7,6 +7,7 @@
 	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import ExplainerFilter from '$lib/components/shared/ExplainerFilter.svelte';
 	import Trail from '$lib/components/shared/Trail.svelte';
+	import PageMeta from '$lib/components/shared/PageMeta.svelte';
 	import { collections } from '$lib/data/collections';
 	import { explainers, getAllTags } from '$lib/data/explainers';
 	import {
@@ -56,15 +57,18 @@
 	});
 </script>
 
+<PageMeta
+	title="Explainers | Jason Warren"
+	description="Interactive essays on language, history, data and how people think: poke the ideas and watch them push back."
+/>
+
 <svelte:head>
-	<title>Explainers | Jason Warren</title>
 	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 
-<main class="hub" id="main" tabindex="-1">
+<main class="hub" id="main-content" tabindex="-1">
 	<div class="hub-trail"><Trail showIndex={false} /></div>
 	<header class="hub-mast">
-		<p class="hub-eyebrow">Gallery</p>
 		<h1 class="hub-title">Explainers</h1>
 	</header>
 

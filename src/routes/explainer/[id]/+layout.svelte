@@ -5,7 +5,8 @@
 	/*
 	 * Every explainer is a fixed page with its own look, so the site-wide
 	 * light/dark choice (Jason's top bar, key 'theme') is kept off it for now:
-	 * the meta below hides the bar's theme control, stops the bar's pre-paint
+	 * the meta below fades and disables the bar's theme control (it still
+	 * shows the choice saved for the rest of the site), stops the bar's pre-paint
 	 * script applying the choice and keeps the hub's dark tokens away
 	 * (src/lib/theme/tokens.ts). Reach keeps its own toggle.
 	 *
