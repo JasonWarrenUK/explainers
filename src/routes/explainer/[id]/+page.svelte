@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ExplainerNav from '$lib/components/shared/ExplainerNav.svelte';
 	import ReadOn from '$lib/components/shared/ReadOn.svelte';
+	import PageMeta from '$lib/components/shared/PageMeta.svelte';
 	import { liveryStyle } from '$lib/components/explainers/livery';
 	import { forwardPlan } from '$lib/navigation/forward';
 	import type { PageData } from './$types';
@@ -10,9 +11,7 @@
 	const plan = $derived(forwardPlan(data.meta, data.route));
 </script>
 
-<svelte:head>
-	<title>{data.meta.title} | Jason Warren</title>
-</svelte:head>
+<PageMeta title="{data.meta.title} | Jason Warren" description={data.meta.blurb} />
 
 <div class="explainer-page" style={liveryStyle(data.meta.id)}>
 	<ExplainerNav context={data.context} />

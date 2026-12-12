@@ -2,13 +2,18 @@
 	import ExplainerCard from '$lib/components/shared/ExplainerCard.svelte';
 	import { cardFontsHref } from '$lib/components/explainers/livery';
 	import Trail from '$lib/components/shared/Trail.svelte';
+	import PageMeta from '$lib/components/shared/PageMeta.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
+<PageMeta
+	title="Tagged {data.tag.replace(/-/g, ' ')} | Jason Warren"
+	description="Interactive explainers tagged {data.tag.replace(/-/g, ' ')}."
+/>
+
 <svelte:head>
-	<title>Tagged {data.tag.replace(/-/g, ' ')} | Jason Warren</title>
 	<link rel="stylesheet" href={cardFontsHref} />
 </svelte:head>
 
