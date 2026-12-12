@@ -1,42 +1,35 @@
-# sv
+# Explainers
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Interactive explainers by Jason Warren: a SvelteKit site of standalone, illustrated pieces, grouped by tag and collection. It is served at [jason-warren.vercel.app/gallery/explainers](https://jason-warren.vercel.app/gallery/explainers/), proxied through the core site.
 
-## Creating a project
+## What's here
 
-If you're seeing this, you've probably already done this step. Congrats!
+- `src/lib/components/explainers/`: one component (or folder) per explainer, registered in `registry.ts`
+- `src/lib/data/`: explainer metadata (`explainers.ts`), collections and tag filtering
+- `src/routes/`: the gallery index, `explainer/[id]`, `tag/[slug]`, `collection/[id]` and `count.json` (the explainer count shown on the core site's Gallery card)
+- `scripts/explain`: a `gum`-driven CLI for browsing and maintaining explainers; see [`scripts/README.md`](./scripts/README.md)
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Running it
 
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv create --template minimal --types ts --no-install .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Uses [Bun](https://bun.sh).
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev        # development server
+bun run build      # production build (adapter-vercel)
+bun run preview    # preview the build
+bun run test       # Vitest
+bun run check      # svelte-check
 ```
 
-## Building
+The app's base path is `/gallery/explainers` (set in `svelte.config.js`), so the dev server serves pages under that prefix.
 
-To create a production version of your app:
+## The `explain` CLI
 
 ```sh
-npm run build
+./scripts/explain            # menu
+./scripts/explain --help     # list commands
+./scripts/explain list       # e.g. list, show, open, new, doctor, roadmap
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Requires `zsh`, `bun` and [`gum`](https://github.com/charmbracelet/gum).
