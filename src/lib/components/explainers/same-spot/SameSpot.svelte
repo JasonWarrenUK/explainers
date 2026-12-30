@@ -709,8 +709,11 @@
 		nav button {
 			font-size: 14px;
 		}
+		h1 {
+			padding-left: 12px;
+		}
 		h1 button {
-			font-size: 15px;
+			font-size: 14px;
 		}
 	}
 
