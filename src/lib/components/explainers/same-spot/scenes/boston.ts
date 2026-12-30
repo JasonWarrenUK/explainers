@@ -4,7 +4,9 @@
  * `stage` is the stop's place in the story: 0 is 1485 and 18 is 1830.
  */
 import {
+	DARK_SKIN,
 	INDIGENOUS_SKIN,
+	LIGHT_SKIN,
 	beast,
 	brickHouse,
 	canoe,
@@ -286,12 +288,14 @@ export function boston(stage: number): string {
 			smoke(301, 154, 0.7, 0.5) +
 			[288, 295].map((x) => rect(x, 171, 4, 5, '#efe9dc')).join('');
 	if (stage == 12) {
+		/* About one Bostonian in ten is Black by now. */
 		for (let k = 0; k < 26; k++)
 			art += person(
 				308 + (k % 9) * 7.4 + (k > 8 ? 3 : 0),
 				166 + Math.floor(k / 9) * 5,
 				['#3b3f52', '#6a4a3a', '#7a3f55'][k % 3],
-				0.72
+				0.72,
+				k % 10 == 4 ? DARK_SKIN : LIGHT_SKIN
 			);
 		art += rect(334, 154, 8, 6, '#8a5a3a') + person(338, 154, '#1f1f24', 0.8);
 		art +=
@@ -339,7 +343,7 @@ export function boston(stage: number): string {
 			path('M50 243L73 179h8L64 243z', '#a08a6c') +
 			path('M50 243L73 179M64 243L81 179', 'none', 'stroke="#5b4a3c" stroke-width="1.6"') +
 			person(62, 226, '#3b3f52', 0.8) +
-			person(70, 206, '#7a3f55', 0.65);
+			person(70, 206, '#7a3f55', 0.65, DARK_SKIN);
 	if (stage == 15)
 		art +=
 			[0, 1, 2]
