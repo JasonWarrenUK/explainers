@@ -92,6 +92,16 @@ describe('words', () => {
 	});
 });
 
+describe('people', () => {
+	it('are never called slaves', () => {
+		/* The word stays in the names of laws and of the trade: see README.md. */
+		const essays = readFileSync(join(import.meta.dirname, 'components/BigQuestions.svelte'), 'utf8');
+		const words = JSON.stringify(places) + essays;
+		const uses = words.match(/\bslaves?\b(?![ -](code|law|trade|ships)\b)[^.]{0,30}/gi) ?? [];
+		expect(uses).toEqual([]);
+	});
+});
+
 describe('tokens.css', () => {
 	it('is scoped to this explainer', () => {
 		/* Read from disk: a ?raw CSS import is empty under Vitest. */

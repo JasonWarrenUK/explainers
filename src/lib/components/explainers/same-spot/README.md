@@ -4,7 +4,8 @@ Rebuilt from a single-file Claude artifact of the same name (December 2026).
 
 - `scenes/`: the pictures. SVG built from a few shapes, one function per
   place, taking a stage number. All 87 were compared with the original's
-  markup and are identical.
+  markup and matched. Since then, some of the people drawn in Boston from 1740
+  on are Black, as the text says some were; the original drew everybody white.
 - `data/`: the words, marks and figures for each stop.
 - `timeline.ts`, `hash-state.ts`, `gloss.ts`, `search.ts`: logic with no DOM.
   Addresses (`#boston-1775`) match the original's.
@@ -23,5 +24,15 @@ Changed in the rebuild:
 - Corrections to the text: four harvests under James II, the 1816 cooling put
   down to an eruption rather than its ash, the Barbados smallpox ship leaving in
   "the spring of 1721", Long Wharf a third of a mile long, and Manchester's 1758
-  count given without "about". "African slaves" and "slaves grew the cotton" now
-  say "enslaved Africans" and "enslaved people"; the other uses are unchanged.
+  count given without "about".
+
+## Writing about slavery and Indigenous people
+
+- `slave` names a law or the trade (the slave code, the slave trade), never a
+  person. `same-spot.test.ts` checks the ones a pattern can catch.
+- "Owner" is for what the law said or who held an estate, not a neutral word for
+  an enslaver.
+- No stock-keeping words for people: not "replaced", "arrivals" or "natural
+  increase". Say who bought, sold or killed whom.
+- Land was somebody's. Nobody "disappears"; say what happened to them, and say
+  they are still here where they are.
