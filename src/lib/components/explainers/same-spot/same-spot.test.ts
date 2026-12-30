@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { placeIds, places } from './data/places';
 import { gloss } from './gloss';
 import { formatHash, parseHash } from './hash-state';
-import { drawScene } from './scenes';
+import { drawCutOut, drawParts, drawScene, SKY } from './scenes';
 import { search } from './search';
 import { eraBands, FIRST_YEAR, LAST_YEAR, stopAt, yearsFor } from './timeline';
 
@@ -40,6 +40,35 @@ describe('the four places', () => {
 	it('draws something different at every stop', () => {
 		const pictures = everyStop.map(({ place, stop }) => drawScene(place, stop.stage));
 		expect(new Set(pictures).size).toBe(87);
+	});
+
+	it('has the same sky at every date, so that only the year changes the picture', () => {
+		for (const { place, stop } of everyStop) {
+			const sky = drawParts(place, stop.stage).filter(({ layer }) => layer === 'sky');
+			expect(sky.map(({ art }) => art)).toEqual([SKY]);
+		}
+	});
+
+	it('names each thing in a picture once, so that it can be followed to the next date', () => {
+		for (const { place, stop } of everyStop) {
+			const ids = drawParts(place, stop.stage).map(({ id }) => id);
+			expect(ids).toEqual([...new Set(ids)]);
+			for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
+		}
+	});
+
+	it('leaves the sky out of the title page’s cut-outs', () => {
+		for (const { place, stop } of everyStop) {
+			expect(drawCutOut(place, stop.stage, true)).not.toMatch(/same-spot-(sky|sun|cloud|pall)/);
+		}
+	});
+
+	it('only fills with materials that exist', () => {
+		const materials = readFileSync(join(import.meta.dirname, 'components/Materials.svelte'), 'utf8');
+		for (const { place, stop } of everyStop) {
+			const art = drawScene(place, stop.stage);
+			for (const [, id] of art.matchAll(/url\(#([^)]+)\)/g)) expect(materials + art).toContain(`id="${id}"`);
+		}
 	});
 
 	it('only crosses to somewhere else', () => {
@@ -105,8 +134,13 @@ describe('people', () => {
 describe('tokens.css', () => {
 	it('is scoped to this explainer', () => {
 		/* Read from disk: a ?raw CSS import is empty under Vitest. */
-		const css = readFileSync(join(import.meta.dirname, 'styles/tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-		const selectors = [...css.matchAll(/([^{}]+)\{/g)].map(([, s]) => s.trim()).filter((s) => !s.startsWith('@'));
+		const css = readFileSync(join(import.meta.dirname, 'styles/tokens.css'), 'utf8').replace(
+			/\/\*[\s\S]*?\*\//g,
+			''
+		);
+		const selectors = [...css.matchAll(/([^{}]+)\{/g)]
+			.map(([, s]) => s.trim())
+			.filter((s) => !s.startsWith('@'));
 		expect(selectors.length).toBeGreaterThan(3);
 		for (const selector of selectors) expect(selector).toContain(':has(.same-spot)');
 	});

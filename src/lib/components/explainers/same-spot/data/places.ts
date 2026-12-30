@@ -16,6 +16,8 @@ export interface Place {
 	titleYears: [number, number, number, number, number];
 	/** Which part of the picture a narrow title page keeps. */
 	titleCentre: number;
+	/** How far down the picture a wide, shallow title page reaches. */
+	titleGround: number;
 }
 
 export const places: Record<PlaceId, Place> = {
@@ -26,7 +28,8 @@ export const places: Record<PlaceId, Place> = {
 		line: 'Shared fields, a lost abbey and a workhouse',
 		stops: village,
 		titleYears: [1485, 1642, 1714, 1793, 1834],
-		titleCentre: 205
+		titleCentre: 205,
+		titleGround: 152
 	},
 	manchester: {
 		id: 'manchester',
@@ -35,7 +38,8 @@ export const places: Record<PlaceId, Place> = {
 		line: 'A market town becomes a city of mills',
 		stops: manchester,
 		titleYears: [1485, 1642, 1714, 1793, 1830],
-		titleCentre: 215
+		titleCentre: 215,
+		titleGround: 152
 	},
 	boston: {
 		id: 'boston',
@@ -44,7 +48,8 @@ export const places: Record<PlaceId, Place> = {
 		line: 'From Massachusett land to an American city',
 		stops: boston,
 		titleYears: [1485, 1625, 1714, 1775, 1830],
-		titleCentre: 220
+		titleCentre: 220,
+		titleGround: 186
 	},
 	barbados: {
 		id: 'barbados',
@@ -53,7 +58,8 @@ export const places: Record<PlaceId, Place> = {
 		line: 'Sugar, slavery and emancipation',
 		stops: barbados,
 		titleYears: [1485, 1642, 1727, 1807, 1834],
-		titleCentre: 215
+		titleCentre: 215,
+		titleGround: 168
 	}
 };
 

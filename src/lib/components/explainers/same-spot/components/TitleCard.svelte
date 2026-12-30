@@ -6,7 +6,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { placeIds, places } from '../data/places';
 	import type { PlaceId } from '../data/types';
-	import { drawCutOut } from '../scenes';
+	import { drawCutOut, SKY } from '../scenes';
 	import { FIRST_YEAR, stopAt, type View } from '../timeline';
 
 	let {
@@ -38,16 +38,17 @@
 		const w = portrait ? Math.min(400, Math.max(270, (width / height) * 300)) : 400;
 		const h = (height / width) * w;
 		const x = Math.max(0, Math.min(400 - w, places[shown].titleCentre - w / 2));
-		return { x, y: h > 232 ? 250 - h : 14, w, h };
+		const bottom = h > 232 ? 250 : Math.max(places[shown].titleGround, h + 14);
+		return { x, y: bottom - h, w, h };
 	});
 	const sliceWidth = $derived(crop.w / SLICES);
-	const slices = $derived(
-		places[shown].titleYears.map((sliceYear, index) => ({
+	const pictures = $derived(
+		places[shown].titleYears.map((sliceYear) => ({
 			year: sliceYear,
-			x: crop.x + index * sliceWidth,
 			art: drawCutOut(shown, stopAt(shown, sliceYear).stage, portrait)
 		}))
 	);
+	const slices = $derived(pictures.map((picture, index) => ({ ...picture, x: crop.x + index * sliceWidth })));
 	const dividerTop = $derived(crop.y + ((titleHeight + 10) * crop.h) / height);
 
 	const duration = $derived(prefersReducedMotion.current ? 0 : 1100);
@@ -75,6 +76,8 @@
 				out:hold={{ duration }}
 			>
 				<rect x={crop.x} y={crop.y - 5} width={crop.w} height={crop.h + 10} fill="var(--same-spot-key)" />
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+				{@html SKY}
 				{#each slices as slice, index (index)}
 					<clipPath id="same-spot-slice-{shown}-{index}">
 						<rect x={slice.x} y={crop.y - 5} width={sliceWidth + 0.2} height={crop.h + 10} />
@@ -132,7 +135,8 @@
 			better off?
 		</p>
 		<p>
-			The village and the families are invented, based on evidence about real ones. The Barbados pages are
+			The village and the families are invented, based on evidence about real ones. Every picture has the
+			same light and weather: nine o’clock on a fine morning at the start of August. The Barbados pages are
 			largely about slavery, and they include violence.
 		</p>
 		<button type="button" class="link" onclick={() => onopen('all')}>See all four at once</button>

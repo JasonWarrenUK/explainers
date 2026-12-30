@@ -8,7 +8,7 @@
 	import type { Snippet } from 'svelte';
 	import { places } from '../data/places';
 	import type { PlaceId, Stop } from '../data/types';
-	import { drawScene } from '../scenes';
+	import Landscape from './Landscape.svelte';
 
 	let {
 		place,
@@ -26,7 +26,7 @@
 		before: Stop | null;
 		/** Which mark is zoomed in on. */
 		zoomed: number | null;
-		/** Change picture without the fade, while the timeline is being dragged. */
+		/** Change picture without any movement, while the timeline is being dragged. */
 		still: boolean;
 		onzoom: (mark: number | null) => void;
 		onswipe: (direction: -1 | 1) => void;
@@ -36,7 +36,14 @@
 	const ZOOM = 2.5;
 
 	const pictured = $derived(before ?? stop);
-	const duration = $derived(still || prefersReducedMotion.current ? 0 : 450);
+	const instant = $derived(still || prefersReducedMotion.current);
+
+	/* Flicking back to compare is a quick swap. Only moving through time is acted out. */
+	let lastStop = '';
+	const pace = $derived(instant ? 'cut' : before || stop.id === lastStop ? 'swap' : 'build');
+	$effect(() => {
+		lastStop = stop.id;
+	});
 
 	/* Percentages of the view, so the camera needs no measuring. */
 	const camera = $derived.by(() => {
@@ -104,17 +111,16 @@
 <div class="stage" class:comparing={before !== null} class:zoomed={zoomed !== null} onpointerdown={press}>
 	<div class="view" bind:this={view}>
 		<div class="camera" style:transform="translate({camera.x}%, {camera.y}%) scale({camera.scale})">
-			{#key pictured.id}
-				<svg
-					viewBox="0 0 400 250"
-					role="img"
-					aria-label="{places[place].name}, {pictured.years}. {pictured.title}. {pictured.since}"
-					in:fade={{ duration }}
-					out:hold={{ duration }}
-				>
-					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-					{@html drawScene(place, pictured.stage)}
-				</svg>
+			<!-- A drag starts from a clean picture, without the last change still finishing. -->
+			{#key `${place} ${still}`}
+				<div class="picture" in:fade={{ duration: instant ? 0 : 450 }} out:hold={{ duration: instant ? 0 : 450 }}>
+					<Landscape
+						{place}
+						stage={pictured.stage}
+						{pace}
+						label="{places[place].name}, {pictured.years}. {pictured.title}. {pictured.since}"
+					/>
+				</div>
 			{/key}
 		</div>
 		{#if !before}
@@ -171,13 +177,10 @@
 		transform-origin: 0 0;
 		transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
 	}
-	.camera svg {
+	.picture {
 		position: absolute;
 		inset: 0;
 		z-index: 1;
-		width: 100%;
-		height: 100%;
-		overflow: visible;
 	}
 
 	.pins {

@@ -1,382 +1,932 @@
 /**
  * A west-coast estate on Barbados, looking down to the bay.
  *
- * `stage` is the stop's place in the story: 0 is 1485 and 17 is 1834.
+ * `stage` is the stop's place in the story: 0 is 1485 and 17 is 1834. Hurricanes
+ * are drawn as what they left behind, under the same sky as every other stop.
  */
+import { block, chimney, row, shell, stack, windows } from './buildings';
+import { beast, canoe, DARK_SKIN, flag, INDIGENOUS_SKIN, LIGHT_SKIN, person, ship, soldier } from './figures';
+import { canopy, dryWall, grass, palm, stump } from './nature';
+import { flames, Picture, smoke } from './picture';
 import {
-	LIGHT_SKIN,
-	DARK_SKIN,
-	INDIGENOUS_SKIN,
-	beast,
-	canoe,
+	at,
+	box,
+	cast,
 	circle,
-	clouds,
+	dark,
+	disc,
+	ellipse,
+	line,
+	lit,
+	material,
+	mix,
+	n,
 	path,
-	person,
+	poly,
+	range,
 	rect,
-	ship,
-	smoke
+	seeded,
+	SHADE
 } from './primitives';
 
-const palm = (x: number, y: number, s = 1, bent = false): string =>
-	`<g transform="translate(${x} ${y}) scale(${s}) ${bent ? 'rotate(38)' : ''}">${path('M-1.5 0Q1-12-1-24H2Q4-12 2 0z', '#7b6246')}${
-		bent
-			? path('M0-24q10 4 12 12', 'none', 'stroke="#6f8a45" stroke-width="2.5"')
-			: [
-					[-14, -22],
-					[-10, -32],
-					[0, -35],
-					[11, -32],
-					[14, -22]
-				]
-					.map((p) =>
-						path(
-							`M0-24Q${p[0] * 0.6} ${p[1] - 4} ${p[0]} ${p[1] + 4}Q${p[0] * 0.5} ${p[1] + 3} 0-24z`,
-							'#4f8a48'
-						)
-					)
-					.join('')
-	}</g>`;
-const bush = (x: number, y: number, s = 1): string =>
-	circle(x, y, 9 * s, '#3f7a45') +
-	circle(x - 6 * s, y + 3 * s, 7 * s, '#356c3c') +
-	circle(x + 5 * s, y + 2 * s, 6 * s, '#4b8a4e');
-const windmill = (x: number, y: number, s = 1, torn = false): string =>
-	`<g transform="translate(${x} ${y}) scale(${s})">${path('M-9 0L-6-30H6L9 0z', '#e2d8c2')}${path('M2-30H6L9 0H3z', '#c2b698')}${torn ? '' : path('M-7-30Q0-39 7-30z', '#6b5a48')}${torn ? path('M0-32L-10-46M0-32L14-26', 'none', 'stroke="#5b452f" stroke-width="2"') : path('M-17-49L17-15M17-49L-17-15', 'none', 'stroke="#5b452f" stroke-width="2"') + path('M-17-49l6-2 10 12-4 4zM17-49l2 6-12 10-4-4zM17-15l-6 2-10-12 4-4zM-17-15l-2-6 12-10 4 4z', '#f3ecda', 'opacity=".9"')}${rect(-2.5, -9, 5, 9, '#4a3a2e')}</g>`;
-const hut = (x: number, y: number, s = 1, wood = false, flat = false): string =>
-	`<g transform="translate(${x} ${y}) scale(${s})">${flat ? rect(-12, -4, 24, 4, '#8f7650') + path('M-14-3L2-9 13-2z', '#a08a58') : rect(-10, -11, 20, 11, wood ? '#b79a72' : '#a98f66') + path('M-13-10L0-22 13-10z', wood ? '#77685a' : '#b59a5a') + rect(-2.5, -8, 5, 8, '#3f2f24')}</g>`;
-
-export function barbados(stage: number): string {
-	let art = '';
-	/* Who is being drawn changes through the picture; most people here are African. */
-	let skin = DARK_SKIN;
-	const figure = (x: number, y: number, clothes?: string, scale?: number): string =>
-		person(x, y, clothes, scale, skin);
-	const hurricane = stage == 12,
-		storm = stage == 12 || stage == 16,
-		rebellion = stage == 14;
-	art +=
-		rect(
-			-500,
-			-600,
-			1400,
-			850,
-			hurricane ? '#b4bcc2' : rebellion ? '#5a4a5e' : stage == 16 ? '#c4dfe8' : '#a9dbea'
-		) +
-		(hurricane || rebellion ? '' : clouds()) +
-		rect(-500, 72, 1400, 50, hurricane ? '#6d97a0' : rebellion ? '#3f5a72' : '#3fa7b8') +
-		rect(-500, 72, 1400, 3, hurricane ? '#5b838c' : '#2f8ea2');
-	art += path('M0 116Q80 104 170 108T400 98V128H0z', rebellion ? '#b9a27a' : '#efe0b4');
-	const g = stage < 2 ? '#4b8a4e' : stage == 2 ? '#7fa35a' : stage == 9 || stage == 8 ? '#8fae55' : '#8bbb58';
-	art += path(
-		'M0 122Q80 110 170 114T400 104V250H0z',
-		hurricane ? '#a39a6c' : stage == 16 ? '#9db566' : rebellion ? '#6b7a45' : g
+function windmill(x: number, y: number, scale: number, torn: boolean): string {
+	const sail = (turn: number): string =>
+		`<g transform="rotate(${turn})">${line('M0 0V-23', '#5b452f', 1.4)}${path('M.6-22H6V-5H.6z', '#f3ecda', 'opacity=".95"')}${line('M.6-18H6M.6-14H6M.6-10H6M3.4-22V-5', '#a59a80', 0.4)}</g>`;
+	return at(
+		x,
+		y,
+		scale,
+		cast(-7, 0, 18, 16) +
+			path('M-9 0L-6-30H6L9 0z', '#e6dbc2') +
+			path('M-9 0L-6-30H6L9 0z', material('stone')) +
+			path('M-9 0L-6-30H6L9 0z', material('column')) +
+			(torn
+				? path('M-6-30l2-3 3 2 2-3 3 3 2-1V-29H-6z', '#cfc3a6')
+				: path('M-7-30Q0-40 7-30z', '#7d6a55') + path('M0-35Q5-35 7-30H2z', '#4f4236')) +
+			windows([{ x: -1.6, y: -23, w: 3, h: 4 }], { sill: '#f3ecda' }) +
+			path('M-3 0V-7Q0-10 3-7V0z', '#46372b') +
+			(torn
+				? line('M0-32L-9-45M0-32L14-27M9-3L22-1', '#5b452f', 1.4) + path('M10-4l10 1-1 3-9-1z', '#e6dcc4')
+				: `<g transform="translate(-1 -32)">${[22, 112, 202, 292].map(sail).join('')}${circle(0, 0, 1.6, '#4a3828')}</g>`)
 	);
-	// forest
-	const fr = stage < 2 ? 70 : stage == 2 ? 66 : stage == 3 ? 14 : 0;
-	for (let k = 0; k < 70; k++) {
-		if (k < 70 - fr) continue;
-		const x = (k * 61) % 410,
-			y = 126 + ((k * 37) % 118);
-		if (stage == 2 && ((x > 124 && x < 258 && y > 140) || (x > 118 && x < 176 && y < 142))) continue;
-		if (stage == 3 && x < 300) continue;
-		if (stage == 0 && x < 150 && y < 140) continue;
-		art += bush(x, y, 0.9 + ((k * 7) % 5) / 8);
-	}
-	if (stage < 2) for (let k = 0; k < 6; k++) art += palm(30 + k * 66, 126 - k * 2.4, 0.8);
-	if (stage == 0)
-		art +=
+}
+
+/** An enslaved family's house: wattle and thatch, or small and wooden, or blown flat. */
+function hut(x: number, y: number, scale: number, wooden: boolean, flat = false): string {
+	const random = seeded(`hut ${x} ${y}`);
+	const wall = wooden ? mix('#bb9c74', '#a08a6c', random()) : mix('#b09668', '#9c8458', random());
+	const roof = wooden ? '#83766a' : mix('#c0a562', '#a58c52', random());
+	return at(
+		x,
+		y,
+		scale,
+		flat
+			? ellipse(1, 0, 15, 2.4, SHADE, 'opacity=".2"') +
+					path('M-14-1L-3-8 12-3 14 0-10 1z', '#a8915e') +
+					path('M-14-1L-3-8 12-3 14 0-10 1z', material('thatch')) +
+					line('M-12 0L4-7M-4 1L10-8M6 0L14-6M-9-4L-14-8', '#6b5138', 1)
+			: cast(-8, 0, 22, 8) +
+					path('M10 0L14-1.4V-12L10-11z', dark(wall, 0.45)) +
+					rect(-10, -11, 20, 11, wall) +
+					rect(-10, -11, 20, 11, material('face')) +
+					line(
+						wooden ? 'M-10-8H10M-10-5.4H10M-10-2.8H10' : 'M-7 0V-11M-3.4 0V-11M3.6 0V-11M7 0V-11',
+						dark(wall, 0.25),
+						0.4
+					) +
+					path('M-2.6 0V-8H2.6V0z', '#3a2b20') +
+					path('M-13-9.4L-3-21H5L15-10z', roof) +
+					path('M-13-9.4L-3-21H5L15-10z', material(wooden ? 'slate' : 'thatch')) +
+					path('M5-21L15-10 10-9.8 2-21z', dark(roof, 0.3), 'opacity=".6"') +
+					line('M-3-21H5', lit(roof, 0.5), 0.7)
+	);
+}
+
+function greatHouse(stage: number, torn: boolean): string {
+	const scale = stage < 4 ? 0.8 : stage < 7 ? 1 : 1.18;
+	const stone = stage >= 4;
+	const wall = stone ? '#f1e7d0' : '#c9b48c';
+	return at(
+		332,
+		162,
+		scale,
+		shell({
+			x: -20,
+			y: 0,
+			w: 38,
+			h: 20,
+			roof: torn ? 1.4 : 11,
+			side: 9,
+			wall,
+			tiles: torn ? '#5b4a3c' : '#9b6048',
+			texture: stone ? 'stone' : undefined,
+			covering: 'slate'
+		}) +
+			(torn
+				? line('M-19-20L-10-28M-8-20L0-29M4-20L10-28M-14-24L8-25', '#6b5138', 1.2) +
+					path('M-19-21l8-6 5 6zM12-21l7-4 6 5z', '#9b6048')
+				: '') +
+			windows(
+				[
+					...row(-17, 9.4, 4, -16.4, 4.4, 5.6, torn ? '#232329' : undefined),
+					...(stage >= 4 ? [...row(-17, 9.4, 1, -7.6, 4.4, 5.6), ...row(11, 9, 1, -7.6, 4.4, 5.6)] : [])
+				],
+				{ bars: torn ? undefined : '#fbf6e8', sill: '#fff9ea' }
+			) +
+			rect(-3, -8.6, 5, 8.6, '#5b4030') +
+			(stage >= 11 && !torn
+				? path('M-25-9.6H23L25.6-7.8H-27z', '#7d5a48') +
+					path(
+						range(8)
+							.map((k) => box(-25 + k * 6.6, -8, 1.3, 8))
+							.join(''),
+						'#fffaf0'
+					) +
+					line('M-25-2.6H22', '#fffaf0', 0.6)
+				: '')
+	);
+}
+
+/* The estate's fields: left, top, width, height. */
+const FIELDS = [
+	[110, 142, 96, 26],
+	[138, 174, 86, 34],
+	[250, 180, 56, 40],
+	[322, 166, 78, 28],
+	[308, 198, 92, 40],
+	[20, 142, 74, 20]
+];
+/** A block of cane, about twice head height by August. */
+function cane([x, y, w, h]: number[], colour: string, tall: number): string {
+	const random = seeded(`cane ${x}`);
+	const slant = h * 0.16;
+	const tones = [colour, lit(colour, 0.28), dark(colour, 0.24)];
+	const blades = tones.map(() => '');
+	const rows = Math.ceil(h / 7);
+	for (let r = 0; r < rows; r++)
+		for (let k = 0; k < w / 3.2; k++) {
+			const px = x + slant * (1 - r / rows) + k * 3.2 + random() * 1.6;
+			const py = y + 5 + (r * h) / rows;
+			blades[Math.floor(random() * 3)] +=
+				`M${n(px)} ${n(py)}q${n(random() - 0.5)} ${n(-tall * 0.6)} ${n(random() * 5 - 1.4)} ${n(-tall)}`;
+		}
+	return (
+		poly([x + slant, y, x + w + slant, y, x + w, y + h, x, y + h], dark(colour, 0.35)) +
+		poly(
+			[x + w + slant, y - tall * 0.5, x + w, y + h - tall * 0.5, x + w, y + h, x + w + slant, y],
+			dark(colour, 0.55),
+			'opacity=".5"'
+		) +
+		blades.map((d, k) => line(d, tones[k], 0.9)).join('')
+	);
+}
+/** Bare soil dug into a grid of square holes, one for each plant. */
+function caneHoles([x, y, w, h]: number[]): string {
+	const holes = range(4).flatMap((r) => range(9).map((k) => [x + 5 + k * 9 - r * 0.6, y + 3 + r * 8]));
+	return (
+		poly([x + 6, y, x + w + 6, y, x + w, y + h, x, y + h], '#a9824f') +
+		path(holes.map(([a, b]) => box(a, b, 6.4, 5)).join(''), '#6b4c30') +
+		path(holes.map(([a, b]) => box(a, b + 4.2, 6.4, 1.2)).join(''), '#cfa873') +
+		line(holes.map(([a, b]) => `M${n(a + 3.2)} ${n(b + 3.4)}v-3`).join(''), '#8fb85a', 0.8)
+	);
+}
+const flattenedCane = ([x, y, w, h]: number[]): string => {
+	const random = seeded(`flat ${x}`);
+	return (
+		poly([x + 5, y, x + w + 5, y, x + w, y + h, x, y + h], '#98904f') +
+		line(
+			range(Math.round((w * h) / 34))
+				.map(
+					() =>
+						`M${n(x + random() * w)} ${n(y + 3 + random() * (h - 4))}l${n(5 + random() * 5)} ${n(random() * 3 - 1)}`
+				)
+				.join(''),
+			'#d0c274',
+			0.8
+		) +
+		line(
+			range(Math.round((w * h) / 50))
+				.map(
+					() =>
+						`M${n(x + random() * w)} ${n(y + 3 + random() * (h - 4))}l${n(5 + random() * 5)} ${n(random() * 3 - 1)}`
+				)
+				.join(''),
+			'#5f5a30',
+			0.8
+		)
+	);
+};
+
+const scaffold = (x: number, y: number): string =>
+	line(
+		`M${x} ${y}l4-26M${x + 8} ${y}l4-26M${x + 1} ${y - 6}h8M${x + 2} ${y - 13}h8M${x + 3} ${y - 20}h8`,
+		'#9a744a',
+		1.1
+	);
+
+export function barbados(stage: number): Picture {
+	const p = new Picture();
+	const hurricane = stage === 12;
+	const storm = hurricane || stage === 16;
+	const rebellion = stage === 14;
+	const estate = stage >= 3;
+	const grassland =
+		stage < 2 ? '#5f9a52' : storm ? '#a3ac68' : stage === 8 || stage === 9 ? '#9fb560' : '#93bd5f';
+
+	p.sky();
+	p.land(
+		'sea',
+		rect(-500, 74, 1400, 50, '#2f93ab') +
+			rect(-500, 74, 1400, 1.2, '#cfe9ea', 'opacity=".7"') +
+			path('M0 92Q100 88 200 92T400 88V124H0z', '#49b3bd') +
+			path('M0 106Q80 98 170 101T400 92V128H0z', '#8bd3cb') +
+			line(
+				'M20 82h26M90 79h18M150 86h30M330 80h24M210 81h20M370 84h22M40 95h22M120 96h26',
+				'#e6f6f2',
+				0.7,
+				'opacity=".7"'
+			) +
+			line('M0 112Q80 103 170 106T400 97', '#fbfffb', 1.2, 'opacity=".85"')
+	);
+	ships(p, stage, hurricane);
+	p.land(
+		'beach',
+		path('M0 116Q80 106 170 109T400 100V130H0z', '#f0e0b2') +
+			line('M0 117Q80 107 170 110T400 101', '#d9c48e', 0.8)
+	);
+	p.land(
+		'island',
+		path('M0 124Q80 112 170 116T400 106V262H0z', grassland) +
+			path('M0 124Q80 112 170 116T400 106V262H0z', material('ground')) +
+			grass(0, 400, 134, 90, dark(grassland, 0.08), 112)
+	);
+
+	forest(p, stage);
+	if (stage === 0) {
+		p.stand(
+			'village',
+			98,
+			132,
 			[
-				[74, 128],
-				[98, 124],
-				[122, 126]
+				[74, 129],
+				[98, 125],
+				[122, 127]
 			]
 				.map(
-					(p) =>
-						path(`M${p[0] - 13} ${p[1]}L${p[0]} ${p[1] - 17} ${p[0] + 13} ${p[1]}z`, '#b59a5a') +
-						rect(p[0] - 3, p[1] - 6, 6, 6, '#5b452f')
+					([x, y]) =>
+						cast(x - 10, y, 22, 7) +
+						poly([x - 14, y, x, y - 19, x + 14, y], '#c0a562') +
+						poly([x - 14, y, x, y - 19, x + 14, y], material('thatch')) +
+						poly([x, y - 19, x + 14, y, x + 4, y], '#6f5c36', 'opacity=".55"') +
+						path(`M${x - 3} ${y}v-5q3-4 6 0v5z`, '#3a2b20')
 				)
-				.join('') +
-			smoke(98, 106, 0.7, 0.35) +
-			person(110, 132, '#7a5236', 0.8, INDIGENOUS_SKIN) +
-			person(86, 134, '#7a5236', 0.8, INDIGENOUS_SKIN) +
-			canoe(215, 94, 0.95) +
-			canoe(268, 88, 0.7);
-	if (stage == 1)
-		art +=
-			`<ellipse cx="184" cy="230" rx="38" ry="10" fill="#7fa35a"/>` +
-			[
-				[168, 228],
-				[184, 232],
-				[198, 226]
-			]
-				.map((p) => beast(p[0], p[1], '#4a3a34', 0.7))
-				.join('') +
-			ship(262, 92, 0.55);
-	if (stage == 2) {
-		for (let k = 0; k < 16; k++) {
-			const x = 142 + (k % 6) * 17,
-				y = 158 + Math.floor(k / 6) * 26;
-			art += rect(x, y, 7, 5, '#8a6a48') + circle(x + 3.5, y, 3.5, '#c2a176');
-			art += circle(x + 11, y + 8, 4, '#6ea04a');
-		}
-		art +=
-			hut(136, 130, 0.7) +
-			hut(158, 128, 0.7) +
-			hut(230, 170, 1) +
-			hut(206, 146, 0.9) +
-			[0, 1, 2, 3]
-				.map((k) => {
-					skin = k < 3 ? LIGHT_SKIN : DARK_SKIN;
-					return figure(160 + k * 18, 212, k < 3 ? '#8c8a76' : '#4a3f4c', 1);
-				})
-				.join('') +
-			ship(256, 92, 0.6) +
-			ship(300, 86, 0.45);
+				.join('')
+		);
+		p.smoke('hearths', smoke(100, 106, 0.55, 0.4), 98);
+		p.land(
+			'villagers',
+			person(110, 134, '#8a5a3c', 0.8, INDIGENOUS_SKIN, { skirt: true }) +
+				person(86, 135, '#7a4a34', 0.8, INDIGENOUS_SKIN, { skirt: false }) +
+				person(134, 133, '#8a5a3c', 0.55, INDIGENOUS_SKIN),
+			100
+		);
+		p.land('canoes', canoe(215, 94, 0.95) + canoe(268, 87, 0.65), 230);
 	}
-	if (stage >= 3) {
-		// cane blocks
-		const cane = [
-			[110, 140, 96, 26],
-			[138, 172, 86, 34],
-			[250, 178, 60, 40],
-			[322, 160, 78, 30],
-			[318, 196, 82, 50],
-			[20, 140, 74, 20]
-		];
-		cane.forEach((c, b) => {
-			if (stage == 3 && b > 3) return;
-			const col = storm
-				? '#8f8a4e'
-				: stage == 9 || (stage >= 10 && b == 1)
-					? '#a98a5c'
-					: rebellion && b == 3
-						? '#5b3a22'
-						: b % 2
-							? '#7fbf4c'
-							: '#94c955';
-			art += `<g transform="skewX(-8) translate(${c[1] * 0.14} 0)">` + rect(c[0], c[1], c[2], c[3], col);
-			if (!storm) {
-				if ((stage == 9 || stage >= 10) && b == 1) {
-					for (let r = 0; r < 3; r++)
-						for (let k = 0; k < 8; k++)
-							art += rect(c[0] + 3 + k * 10.4, c[1] + 3 + r * 10.6, 7.5, 7, '#7d6040');
-				} else
-					for (let k = 0; k < c[2] / 5; k++)
-						art += rect(
-							c[0] + 2 + k * 5,
-							c[1] - (b == 1 ? 15 : 8),
-							1.7,
-							c[3] + (b == 1 ? 14 : 7),
-							b % 2 ? '#5f9f3a' : '#75ad42'
-						);
-			}
-			art += '</g>';
-		});
-		if (stage == 6 || stage == 7)
-			art += path('M287 178Q293 196 289 214 296 228 294 250H289Q285 228 284 213 289 196 284 180z', '#b98f62');
-		if (stage >= 8 && stage < 12)
-			art += path('M286 176Q298 196 290 214 304 226 300 250H288Q290 226 278 212 288 196 280 178z', '#b98f62');
-		// road
-		art += path('M160 120Q214 150 212 190T196 250H214Q232 214 230 186T172 119z', '#e6d3a6');
-		// town and fort
-		const tn = stage < 4 ? 2 : stage < 8 ? 4 : stage < 11 ? 6 : 8;
-		for (let k = 0; k < tn; k++)
-			if (!hurricane || k % 3 == 0)
-				art +=
-					rect(132 + k * 8, 108 - (k % 2) * 2, 7, 7, stage >= 11 ? '#d9b59a' : '#c9b48c') +
-					path(`M${131 + k * 8} ${108 - (k % 2) * 2}l4.5-4 4.5 4z`, '#7b4a3c');
-		if (stage >= 6)
-			art +=
-				rect(354, 98, 28, 9, '#b9ac94') +
-				[354, 361, 368, 375].map((x) => rect(x, 95, 4, 3, '#b9ac94')).join('') +
-				(hurricane ? '' : rect(367, 82, 1.2, 14, '#2f241c') + rect(368, 82, 8, 5, '#b3202c'));
-		if (stage >= 13) art += rect(338, 108, 54, 8, '#c98d72') + path('M336 108H394L388 103H342z', '#7b4a3c');
-		if (stage >= 7)
-			art +=
-				rect(52, 128, 22, 12, '#e2d8c2') +
-				(hurricane
-					? rect(74, 126, 9, 14, '#e2d8c2')
-					: path('M50 128L63 119 76 128z', '#77685a') +
-						rect(74, 114, 9, 26, '#e2d8c2') +
-						[74, 77.5, 81].map((x) => rect(x, 111, 2, 4, '#e2d8c2')).join(''));
-		if (stage >= 4)
-			art +=
-				windmill(118, 136, 0.42, storm) +
-				windmill(310, 128, 0.4, storm) +
-				(stage >= 11
-					? windmill(384, 140, 0.45, storm) + windmill(178, 128, 0.35, storm) + windmill(30, 136, 0.4, storm)
-					: '');
-		// works
-		art +=
-			windmill(232, 164, 1, storm) +
-			rect(254, 152, 28, 14, '#d9cba8') +
-			(storm ? path('M252 152L262 146 284 152z', '#6b5a48') : path('M251 152L268 141 285 152z', '#6b5a48')) +
-			rect(276, 132, 5, 20, '#a9593f') +
-			(storm || stage == 17 ? '' : smoke(278, 132, 0.9, 0.45));
-		if (stage >= 8)
-			art +=
-				rect(288, 158, 17, 13, '#c9b48c') +
-				(storm ? '' : path('M286 158L296 150 307 158z', '#6b5a48')) +
-				rect(291, 162, 4, 9, '#4a3a2e') +
-				rect(299, 146, 3.4, 12, '#a9593f') +
-				(storm || stage == 17 ? '' : smoke(300, 146, 0.5, 0.4));
-		// great house
-		const gh = stage < 4 ? 0.8 : stage < 7 ? 1 : 1.18;
-		art +=
-			`<g transform="translate(332 160) scale(${gh})">` +
-			rect(-20, -20, 40, 20, '#efe6d0') +
-			(storm
-				? path('M-22-20L-8-27 -2-20zM8-20l10-3 4 3z', '#8b5d45')
-				: path('M-23-20L-13-32H13L23-20z', '#8b5d45')) +
-			[-16, -8, 4, 12].map((x) => rect(x, -15, 4.5, 6, '#4c5a62')).join('') +
-			rect(-2.5, -10, 5, 10, '#5b4030') +
-			(stage >= 11
-				? rect(-25, -9, 50, 1.6, '#fff') +
-					[-24, -16, -8, 7, 15, 23].map((x) => rect(x, -9, 1.3, 9, '#fff')).join('')
-				: '') +
-			'</g>';
-		if (stage >= 4)
-			art += palm(368, 172, 0.8, storm || stage == 9) + palm(384, 176, 0.9, storm || stage == 9);
-		// village
-		const hn = [0, 0, 0, 3, 7, 7, 7, 8, 9, 10, 11, 14, 11, 12, 13, 13, 14, 14][stage],
-			wd = stage >= 15;
-		for (let k = 0; k < hn; k++) {
-			const x = 24 + (k % 5) * 25 + Math.floor(k / 5) * 8,
-				y = 202 + Math.floor(k / 5) * 18;
-			art += hut(x, y, 0.9, wd, hurricane ? k % 3 != 1 : storm && k % 3 == 0);
-		}
-		if (stage == 13 || stage == 14)
-			art +=
-				rect(164, 226, 26, 14, '#e2d8c2') +
-				path('M161 226L177 216 193 226z', '#77685a') +
-				rect(174, 231, 6, 9, '#4a3a2e') +
-				rect(176, 211, 1.4, 7, '#4a3a2e') +
-				rect(174, 213, 5.4, 1.3, '#4a3a2e');
-		if (stage >= 10) for (let k = 0; k < 8; k++) art += circle(20 + k * 12, 244, 3, '#4f8a48');
-		if (stage == 15)
-			art +=
-				'<g transform="translate(42 64)">' +
-				rect(118, 168, 28, 4, '#8f7650') +
-				rect(120, 162, 6, 6, '#a98f66') +
-				rect(136, 164, 7, 4, '#a98f66') +
-				path('M116 170l14-7 16 8z', '#8f7650') +
-				'</g>' +
-				[0, 1, 2, 3, 4]
-					.map((k) =>
-						figure(
-							140 + k * 7,
-							126 + (k % 2) * 3,
-							['#fff', '#7a3f55', '#e2c04a', '#3b6a8a', '#6b6a72'][k],
-							0.8
+	if (stage === 1)
+		p.land(
+			'pigs',
+			ellipse(184, 230, 40, 11, '#8fb566') +
+				[
+					[168, 229],
+					[186, 234],
+					[200, 227]
+				]
+					.map(([x, y]) =>
+						at(
+							x,
+							y,
+							0.8,
+							ellipse(3, 1, 9, 1.4, SHADE, 'opacity=".25"') +
+								path('M-7 0V-3M-4 0V-3M3 0V-3M6 0V-3', '#2f2421', 'stroke="#2f2421" stroke-width="1.6"') +
+								ellipse(0, -5, 8, 4, '#5a463d') +
+								ellipse(-1, -6.4, 6, 2, '#8a6f60') +
+								path('M6-7L12-4.6 11-2.6 6-3z', '#4a3a34') +
+								path('M6-8l2-2.4.6 3z', '#3a2c28')
 						)
 					)
-					.join('');
-		if (stage == 16)
-			art += [
-				[318, 160],
-				[346, 160],
-				[222, 164],
-				[60, 208],
-				[112, 212]
+					.join(''),
+			184
+		);
+	if (stage === 2) clearing(p);
+	if (estate) {
+		fields(p, stage, storm, rebellion);
+		coast(p, stage, hurricane, storm);
+		works(p, stage, storm);
+		homes(p, stage, hurricane, storm);
+		people(p, stage);
+	}
+	foreground(p, stage);
+	return p;
+}
+
+function ships(p: Picture, stage: number, hurricane: boolean): void {
+	if (stage === 1) p.land('ships', ship(262, 92, 0.6), 262);
+	if (stage === 2) p.land('ships', ship(256, 93, 0.62) + ship(300, 86, 0.45), 270);
+	if (stage < 3) return;
+	if (hurricane)
+		return p.land(
+			'wrecks',
+			[
+				[150, 113],
+				[196, 111],
+				[104, 114]
 			]
-				.map(
-					(a) =>
-						path(
-							`M${a[0]} ${a[1]}l5-24M${a[0] + 5} ${a[1]}l5-24M${a[0] + 1.4} ${a[1] - 6}h5M${a[0] + 2.6} ${a[1] - 12}h5M${a[0] + 3.8} ${a[1] - 18}h5`,
-							'none',
-							'stroke="#5b452f" stroke-width="1.2"'
-						) + figure(a[0] - 5, a[1] + 2, '#6b6a72', 0.8)
-				)
-				.join('');
-		// people working
-		const cloth = '#3b3340';
-		if ([3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15].includes(stage) && stage != 10)
-			for (let k = 0; k < (stage == 3 ? 5 : 9); k++) {
-				skin = stage == 3 && k % 2 ? LIGHT_SKIN : DARK_SKIN;
-				art +=
-					figure(142 + k * 8, 188 + (k % 2), ['#6b6a72', cloth, '#75685c'][k % 3], 0.85) +
-					path(`M${144 + k * 8} ${181 + (k % 2)}l5 6`, 'none', 'stroke="#3a2a20" stroke-width="1"');
-			}
-		skin = LIGHT_SKIN;
-		if (stage >= 4 && stage < 14 && stage != 10 && stage != 12)
-			art += figure(216, 184, '#e8dcc0', 1) + rect(212, 176, 8, 1.4, '#7b5a3a');
-		if (stage == 5) for (let k = 0; k < 7; k++) art += figure(196 + k * 4, 164 + k * 11, '#9a947c', 1);
-		skin = DARK_SKIN;
-		if (stage == 9)
-			for (let k = 0; k < 5; k++)
-				art +=
-					figure(204 + k * 4, 196 + k * 10, '#6b6a72', 1) +
-					path(`M${199 + k * 4} ${182 + k * 10}h10l-2 4h-6z`, '#7d6040');
-		if (stage == 10 || stage == 17) {
-			const q = stage == 17;
-			for (let k = 0; k < (q ? 16 : 8); k++) {
-				const x = (q ? 200 : 204) + (k % 2) * 11 + Math.sin(k) * 3,
-					y = 150 + k * (q ? 6 : 11);
-				art +=
-					figure(
+				.map(([x, y], k) =>
+					at(
 						x,
 						y,
-						q
-							? ['#fff', '#e9d26a', '#fff', '#d98fa0', '#9fc7dc'][k % 5]
-							: ['#7a3f55', '#6b6a72', '#3b6a6a'][k % 3],
-						0.8 + k * 0.03
-					) + (q ? '' : circle(x, y - 13 - k * 0.4, 3.2, '#c79a4e'));
-			}
-		}
-		if (stage == 13)
-			for (let k = 0; k < 7; k++)
-				art += figure(40 + k * 13, 226 + (k % 2) * 4, ['#7a3f55', '#6b6a72'][k % 2], 0.55);
-		if (stage == 14) {
-			for (let k = 0; k < 12; k++)
-				art += figure(
-					146 + (k % 6) * 9,
-					206 + Math.floor(k / 6) * 10,
-					['#75685c', '#6b6a72', cloth][k % 3],
-					1
-				);
-			art += rect(170, 172, 1.4, 30, '#3a2a20') + rect(171, 172, 16, 10, '#d8c9ac');
-			skin = LIGHT_SKIN;
-			for (let k = 0; k < 6; k++) art += figure(206 + k * 4, 158 + k * 9, '#b3202c', 0.9);
-			[
-				[334, 162],
-				[356, 166],
-				[380, 160],
-				[60, 146],
-				[300, 186]
-			].forEach(
-				(p) =>
-					(art +=
-						path(`M${p[0] - 9} ${p[1] + 12}q3-18 9-22 2 7 5-3 7 11 6 25z`, '#f0762b') +
-						path(`M${p[0] - 3} ${p[1] + 12}q1-10 5-12 4 5 4 12z`, '#ffd34d') +
-						smoke(p[0] + 2, p[1] - 8, 1.5, 0.6))
-			);
-		}
-		// ships
-		if (!hurricane)
-			art +=
-				ship(256, 94, 0.6) +
-				ship(300, 86, 0.42) +
-				(stage == 8 || stage == 13 ? ship(212, 90, 0.55) + ship(338, 90, 0.5, stage == 13) : '') +
-				(stage >= 11 && stage != 14 ? ship(96, 90, 0.5) : '');
-		else
-			art += [
-				[150, 112],
-				[196, 110],
-				[104, 113]
-			]
-				.map(
-					(p) =>
-						`<g transform="rotate(28 ${p[0]} ${p[1]})">${path(`M${p[0] - 12} ${p[1]}h24l-4 6h-16z`, '#5b4030')}${rect(p[0], p[1] - 12, 1.4, 12, '#2f241c')}</g>`
+						1,
+						path('M-13-3Q0 0 13-4L9 4H-9z', '#6b4a34') +
+							path('M-12 0Q0 2 11-1L9 4H-9z', '#3f2c20') +
+							line('M0-3V-15M-6-10L6-13', '#3a2c20', 1),
+						k % 2 ? -24 : 26
+					)
 				)
-				.join('');
-	}
-	if (hurricane)
-		for (let k = 0; k < 24; k++)
-			art += path(
-				`M${k * 17} ${(k * 41) % 90}l-13 7`,
-				'none',
-				'stroke="#e8eef0" stroke-width="1.1" opacity=".75"'
+				.join(''),
+			150
+		);
+	const bay = [
+		[300, 85, 0.42],
+		[256, 93, 0.62]
+	];
+	if (stage === 8 || stage === 13) bay.push([212, 90, 0.55], [338, 89, 0.5]);
+	if (stage >= 11 && stage !== 14) bay.push([96, 92, 0.5]);
+	p.land('ships', bay.map(([x, y, scale]) => ship(x, y, scale, stage === 13)).join(''), 270);
+}
+
+function forest(p: Picture, stage: number): void {
+	if (stage > 3) return;
+	const random = seeded('forest');
+	const crowns = range(330)
+		.map(() => [random() * 410 - 5, 128 + random() * 124, 6.5 + random() * 5])
+		.filter(([x, y]) => {
+			if (stage === 3) return x > 306 && y > 176;
+			if (stage === 2)
+				return !((x > 118 && x < 262 && y > 138 && y < 232) || (x > 112 && x < 180 && y < 142));
+			if (stage === 1) return Math.hypot((x - 184) / 44, (y - 228) / 14) > 1;
+			return !(x < 152 && y < 142);
+		})
+		.sort((a, b) => a[1] - b[1]);
+	const nearer = (from: number, to: number): number[][] => crowns.filter(([, y]) => y >= from && y < to);
+	p.stand('forest-far', 200, 170, canopy(nearer(120, 160), '#5a9150'));
+	p.stand('forest-middle', 200, 210, canopy(nearer(160, 202), '#4b8449'));
+	p.stand('forest-near', 200, 256, canopy(nearer(202, 256), '#3f7743'));
+	if (stage < 3)
+		p.stand(
+			'shore-palms',
+			200,
+			132,
+			range(8)
+				.filter((k) => stage !== 2 || k > 3 || k < 2)
+				.map((k) => palm(20 + k * 52, 128 - k * 1.8, 0.8 + (k % 3) * 0.08))
+				.join('')
+		);
+}
+
+function clearing(p: Picture): void {
+	p.land(
+		'clearing',
+		path('M120 144Q190 132 262 146L268 226Q190 240 116 228z', '#b69a62') +
+			path('M120 144Q190 132 262 146L268 226Q190 240 116 228z', material('ground')),
+		190
+	);
+	p.land(
+		'stumps',
+		range(16)
+			.map((k) =>
+				at(142 + (k % 6) * 19 + (Math.floor(k / 6) % 2) * 6, 166 + Math.floor(k / 6) * 24, 0.42, stump(0, 0))
+			)
+			.join(''),
+		176
+	);
+	const plants = range(18).map((k) => [
+		150 + (k % 6) * 19 + (Math.floor(k / 6) % 2) * 6,
+		172 + Math.floor(k / 6) * 24
+	]);
+	p.stand(
+		'tobacco',
+		190,
+		230,
+		path(
+			plants.map(([x, y]) => `M${x} ${y}q-7-1-8-5 5-1 8 3 0-6 3-8 3 4 0 8 4-4 8-2-2 4-8 4z`).join(''),
+			'#5f9a45'
+		) + path(plants.map(([x, y]) => `M${x} ${y}q-7-1-8-5 5 0 8 5z`).join(''), '#a5cc74')
+	);
+	p.stand('holetown', 147, 134, hut(136, 131, 0.7, true) + hut(160, 129, 0.7, true));
+	p.stand('settlers', 218, 174, hut(214, 150, 0.9, true) + hut(240, 172, 1, true));
+	p.land(
+		'labourers',
+		range(4)
+			.map(
+				(k) =>
+					person(158 + k * 18, 214, k < 3 ? '#8c8a76' : '#75685c', 0.95, k < 3 ? LIGHT_SKIN : DARK_SKIN, {
+						skirt: false,
+						hat: k < 3 ? 'brim' : 'none'
+					}) + line(`M${161 + k * 18} 206l5 8`, '#6b5138', 1)
+			)
+			.join(''),
+		185
+	);
+}
+
+function fields(p: Picture, stage: number, storm: boolean, rebellion: boolean): void {
+	FIELDS.forEach((plot, k) => {
+		if (stage === 3 && k > 2) return;
+		const [x, y, w, h] = plot;
+		const ground = y + h + 2;
+		const dug = k === 1 && stage >= 9;
+		if (storm) p.land(`field-${k}`, flattenedCane(plot), x + w / 2);
+		else if (dug) p.land(`field-${k}`, caneHoles(plot), x + w / 2);
+		else if (rebellion && k === 3)
+			p.land(
+				`field-${k}`,
+				poly([x + 5, y, x + w + 5, y, x + w, y + h, x, y + h], '#4a382a') +
+					line(
+						range(26)
+							.map((i) => `M${x + 3 + i * 3} ${y + 6 + ((i * 7) % 20)}v-5`)
+							.join(''),
+						'#1f1813',
+						1
+					),
+				x
 			);
-	return art;
+		else
+			p.stand(
+				`field-${k}`,
+				x + w / 2,
+				ground,
+				cane(plot, k % 2 ? '#7fb54a' : '#8fc256', k === 1 ? 14 : k === 4 ? 13 : 9)
+			);
+	});
+	if (stage >= 6 && stage < 12) {
+		const wide = stage >= 8;
+		const d = wide
+			? 'M286 178Q299 198 290 214T301 252H286Q290 228 278 214T279 180z'
+			: 'M287 180Q293 198 289 214T294 252H288Q286 228 284 214T284 181z';
+		p.land(
+			'gully',
+			path(d, '#c29263') +
+				line(
+					wide ? 'M282 182Q289 200 283 214T291 250' : 'M285 184Q288 200 286 214T290 250',
+					'#7a5236',
+					wide ? 2.2 : 1.2
+				) +
+				(wide ? line('M279 186l-7-3M291 206l8-3M282 222l-9-2M297 238l8-1', '#c29263', 2) : ''),
+			290
+		);
+	}
+	p.land(
+		'road',
+		path('M160 122Q214 152 212 192T194 262H216Q232 216 230 188T172 121z', '#ead8ae') +
+			line(
+				'M166 122Q221 152 219 192T202 256M169 122Q226 152 225 190T210 256',
+				'#c4ab7c',
+				0.9,
+				'opacity=".8"'
+			),
+		205
+	);
+}
+
+function coast(p: Picture, stage: number, hurricane: boolean, storm: boolean): void {
+	const count = stage < 4 ? 2 : stage < 8 ? 4 : stage < 11 ? 6 : 9;
+	range(count).forEach((k) => {
+		if (hurricane && k % 3) return;
+		const x = 130 + k * 8;
+		const y = 119 - (k % 2) * 2.4;
+		p.stand(
+			`bridgetown-${k}`,
+			x,
+			y,
+			shell({
+				x,
+				y,
+				w: 6.6,
+				h: 6.4,
+				roof: 3,
+				side: 2,
+				wall: stage >= 11 ? ['#e6b9a0', '#f0dfb8', '#d9cdb0'][k % 3] : '#cdb88e',
+				tiles: '#8d5945'
+			}) +
+				windows([
+					{ x: x + 1.2, y: y - 4.6, w: 1.4, h: 2 },
+					{ x: x + 4, y: y - 4.6, w: 1.4, h: 2 }
+				])
+		);
+	});
+	if (stage >= 6)
+		p.stand(
+			'fort',
+			368,
+			109,
+			block(354, 108, 26, 10, 5, '#c2b59b') +
+				path(
+					range(5)
+						.map((k) => box(354.6 + k * 5.4, 95.6, 3, 2.8))
+						.join(''),
+					'#d9cdb4'
+				) +
+				path(
+					range(4)
+						.map((k) => box(357 + k * 5.6, 101, 2, 1.8))
+						.join(''),
+					'#23242b'
+				) +
+				(hurricane
+					? ''
+					: line('M367 97V82', '#3a2c20', 1) + path('M367 82q3-1 5 0t5 0v5q-3 1-5 0t-5 0z', '#b3202c'))
+		);
+	if (stage >= 13)
+		p.stand(
+			'barracks',
+			364,
+			119,
+			shell({
+				x: 338,
+				y: 118,
+				w: 52,
+				h: 9,
+				roof: 4,
+				side: 5,
+				wall: '#c98468',
+				tiles: '#7d5a4c',
+				texture: 'brick',
+				covering: 'slate'
+			}) + windows(row(341, 5, 10, 111, 2, 3.4), { round: true, sill: '#efe6d3' })
+		);
+	if (stage >= 7) {
+		const stone = '#e8dec6';
+		p.stand(
+			`church${hurricane ? '-ruined' : ''}`,
+			66,
+			142,
+			hurricane
+				? path('M52 141V131l4-2 3 3 5-4 4 4 6-2V141z', stone) + block(74, 141, 9, 15, 3, stone)
+				: shell({
+						x: 52,
+						y: 141,
+						w: 22,
+						h: 12,
+						roof: 8,
+						side: 4,
+						wall: stone,
+						tiles: '#85766a',
+						texture: 'stone',
+						covering: 'slate'
+					}) +
+						windows(row(55, 6, 3, 131, 2.8, 6.4), { round: true, sill: '#fff9ea' }) +
+						block(74, 141, 9, 27, 4, stone) +
+						path(
+							range(3)
+								.map((k) => box(74 + k * 3.6, 111.6, 1.8, 2.8))
+								.join(''),
+							stone
+						) +
+						windows([{ x: 77, y: 118, w: 3, h: 5 }], { round: true })
+		);
+	}
+	if (stage >= 4) {
+		p.stand('mills-far', 118, 142, windmill(118, 140, 0.45, storm) + windmill(306, 130, 0.42, storm));
+		if (stage >= 11)
+			p.stand(
+				'mills-new',
+				200,
+				146,
+				windmill(388, 142, 0.45, storm) + windmill(196, 131, 0.36, storm) + windmill(30, 140, 0.42, storm)
+			);
+	}
+}
+
+function works(p: Picture, stage: number, storm: boolean): void {
+	const working = !storm && stage !== 17;
+	p.stand(
+		'boiling-house',
+		268,
+		169,
+		stack(280, 160, 27) +
+			shell({
+				x: 251,
+				y: 168,
+				w: 30,
+				h: 14,
+				roof: storm ? 1.4 : 10,
+				side: 8,
+				wall: '#dfd0ab',
+				tiles: storm ? '#5b4a3c' : '#7d6a55',
+				texture: 'stone',
+				covering: 'slate'
+			}) +
+			(storm ? line('M254 154L262 146M266 154L274 145M279 154L285 147', '#6b5138', 1.2) : '') +
+			path(
+				range(3)
+					.map((k) => `M${254.6 + k * 9} 168v-7q3-4 6 0v7z`)
+					.join(''),
+				'#3a2c22'
+			)
+	);
+	if (stage >= 8)
+		p.stand(
+			'still-house',
+			296,
+			174,
+			chimney(300, 152, 8, '#a9593f', 3) +
+				shell({
+					x: 288,
+					y: 173,
+					w: 16,
+					h: 13,
+					roof: storm ? 1.2 : 7,
+					side: 5,
+					wall: '#cfbc92',
+					tiles: storm ? '#5b4a3c' : '#7d6a55',
+					texture: 'stone',
+					covering: 'slate'
+				}) +
+				rect(293, 164, 5, 9, '#46372b') +
+				path(
+					range(4)
+						.map((k) => disc(309 + (k % 2) * 4, 172.6 - Math.floor(k / 2) * 3, 1.9))
+						.join(''),
+					'#8a5a3a'
+				)
+		);
+	p.stand('great-house', 332, 164, greatHouse(stage, storm));
+	p.stand('mill', 232, 168, windmill(232, 166, 1.02, storm));
+	if (working)
+		p.smoke('boiling', smoke(280, 132, 0.95, 0.55) + (stage >= 8 ? smoke(301, 142, 0.4, 0.45) : ''), 280);
+	if (stage >= 4) {
+		const blown = storm || stage === 9;
+		p.stand(
+			`palms${blown ? '-blown' : ''}`,
+			376,
+			180,
+			palm(366, 172, 0.95, blown) + palm(386, 178, 1.1, blown)
+		);
+	}
+}
+
+function homes(p: Picture, stage: number, hurricane: boolean, storm: boolean): void {
+	const count = [0, 0, 0, 3, 7, 7, 7, 8, 9, 10, 11, 14, 14, 13, 13, 14, 14, 14][stage];
+	const wooden = stage >= 15;
+	const flat = (k: number): boolean => (hurricane ? k % 4 !== 1 : storm && k % 3 === 0);
+	p.land('yards', ellipse(76, 224, 84, 29, '#c4a873', 'opacity=".5"'), 70);
+	for (const k of range(count)) {
+		const x = 22 + (k % 5) * 25 + Math.floor(k / 5) * 8;
+		const y = 204 + Math.floor(k / 5) * 17;
+		if (flat(k)) p.land(`home-${k}`, hut(x, y, 0.9, wooden, true), x);
+		else p.stand(`home-${k}${wooden ? '-wooden' : ''}`, x, y + 1, hut(x, y, 0.9, wooden));
+	}
+	if (stage >= 10)
+		p.near(
+			'gardens',
+			path('M4 243H120L124 256H0z', '#8a6440') +
+				path(
+					range(20)
+						.map((k) => disc(8 + (k % 10) * 11.6, 246 + Math.floor(k / 10) * 5, 2.5))
+						.join(''),
+					'#3f7a3c'
+				) +
+				path(
+					range(20)
+						.map((k) => disc(7.4 + (k % 10) * 11.6, 245 + Math.floor(k / 10) * 5, 1.5))
+						.join(''),
+					'#8fc060'
+				),
+			62
+		);
+	if (stage === 13 || stage === 14)
+		p.stand(
+			'chapel',
+			177,
+			242,
+			shell({
+				x: 163,
+				y: 241,
+				w: 24,
+				h: 13,
+				roof: 9,
+				side: 6,
+				wall: '#eadfc6',
+				tiles: '#85766a',
+				covering: 'slate'
+			}) +
+				windows(row(166, 14.6, 2, 231, 3.6, 6), { round: true, sill: '#fff9ea' }) +
+				rect(172.4, 232, 5.4, 9, '#4a3a2e') +
+				path(box(176, 211, 1.4, 8) + box(173.8, 213, 5.8, 1.3), '#4a3a2e')
+		);
+	if (stage === 15)
+		p.land(
+			'chapel-rubble',
+			ellipse(177, 240, 20, 3, SHADE, 'opacity=".2"') +
+				path('M158 240l5-6 6 3 4-7 7 5 6-4 5 5 4 4z', '#d6c9ac') +
+				path('M173 230l7 5 6-4 5 5 4 4H180z', '#a59a80') +
+				line('M160 238L176 228M178 239L194 231M168 241L186 236', '#6b5138', 1.4),
+			176
+		);
+	if (stage === 16)
+		p.land(
+			'rebuilding',
+			[
+				[316, 164],
+				[346, 164],
+				[222, 168],
+				[60, 210],
+				[112, 214]
+			]
+				.map(([x, y]) => scaffold(x, y) + person(x - 5, y + 2, '#6b6a72', 0.8, DARK_SKIN, { skirt: false }))
+				.join('')
+		);
+}
+
+function people(p: Picture, stage: number): void {
+	const work = ['#8a8790', '#6d5a68', '#94826f'];
+	/* Most people on the estate are African, or the children of Africans. */
+	if ([3, 4, 5, 6, 7, 8, 9, 11, 13, 15].includes(stage))
+		p.land(
+			'field-gang',
+			range(stage === 3 ? 5 : 9)
+				.map((k) => {
+					const y = (stage >= 9 ? 206 : 211) + (k % 2) * 2;
+					return (
+						person(140 + k * 8, y, work[k % 3], 0.88, stage === 3 && k % 2 ? LIGHT_SKIN : DARK_SKIN) +
+						line(`M${143 + k * 8} ${y - 7}l5 7`, '#6b5138', 1)
+					);
+				})
+				.join(''),
+			165
+		);
+	if (stage >= 4 && stage < 14 && stage !== 10 && stage !== 12)
+		p.land(
+			'overseer',
+			person(217, 188, '#efe5cd', 1, LIGHT_SKIN, { skirt: false, hat: 'brim' }) +
+				line('M219 181l5 4', '#4a3626', 0.8),
+			216
+		);
+	if (stage === 5)
+		p.land(
+			'rebels',
+			range(7)
+				.map((k) =>
+					person(196 + k * 4, 168 + k * 11, '#b0a88c', 0.92, LIGHT_SKIN, { skirt: false, hat: 'none' })
+				)
+				.join(''),
+			206
+		);
+	if (stage === 9)
+		p.land(
+			'carriers',
+			range(5)
+				.map(
+					(k) =>
+						person(204 + k * 4, 200 + k * 10, work[k % 3], 0.98, DARK_SKIN, { skirt: true }) +
+						path(`M${199 + k * 4} ${184 + k * 10}h10l-2 4.4h-6z`, '#8a6440') +
+						ellipse(204 + k * 4, 184 + k * 10, 5, 1.4, '#4a3524')
+				)
+				.join(''),
+			212
+		);
+	if (stage === 10)
+		p.land(
+			'to-market',
+			range(8)
+				.map((k) => {
+					const x = 203 + (k % 2) * 11 + Math.sin(k) * 3;
+					const y = 156 + k * 11;
+					const size = 0.78 + k * 0.03;
+					return (
+						person(x, y, ['#a5465a', '#5f7f9a', '#3b7a6a'][k % 3], size, DARK_SKIN, { skirt: true }) +
+						ellipse(x, y - 14.4 * size, 4, 1.8, '#c79a4e') +
+						path(
+							disc(x - 1.6, y - 15.6 * size, 1.4) + disc(x + 1.4, y - 15.8 * size, 1.5),
+							['#d9622e', '#6f9a3c', '#e2c04a'][k % 3]
+						)
+					);
+				})
+				.join(''),
+			207
+		);
+	if (stage === 17)
+		p.land(
+			'to-church',
+			range(16)
+				.map((k) =>
+					person(
+						203 + (k % 2) * 11 + Math.sin(k) * 3,
+						154 + k * 6,
+						['#fbf7ea', '#e9d26a', '#fbf7ea', '#d98fa0', '#9fc7dc'][k % 5],
+						0.78 + k * 0.02,
+						DARK_SKIN,
+						k % 3 === 0 ? { skirt: false, hat: 'tall' } : { skirt: true, hat: 'brim' }
+					)
+				)
+				.join(''),
+			210
+		);
+	if (stage === 13)
+		p.land(
+			'children',
+			range(7)
+				.map((k) =>
+					person(38 + k * 13, 229 + (k % 2) * 4, ['#a5465a', '#8a8790', '#c8a63e'][k % 3], 0.58, DARK_SKIN)
+				)
+				.join(''),
+			84
+		);
+	if (stage === 15)
+		p.land(
+			'townspeople',
+			range(5)
+				.map((k) =>
+					person(
+						140 + k * 8,
+						129 + (k % 2) * 3,
+						['#fbf7ea', '#a5465a', '#e2c04a', '#3b6a8a', '#4a4f58'][k],
+						0.8,
+						k === 2 ? '#8a5a3e' : DARK_SKIN,
+						k % 2 ? { skirt: true } : { skirt: false, hat: 'tall' }
+					)
+				)
+				.join(''),
+			150
+		);
+	if (stage === 14) {
+		p.land(
+			'rebellion',
+			range(12)
+				.map(
+					(k) =>
+						person(142 + (k % 6) * 10, 212 + Math.floor(k / 6) * 10, work[k % 3], 0.98, DARK_SKIN) +
+						(k % 2 ? line(`M${145 + (k % 6) * 10} ${206 + Math.floor(k / 6) * 10}l4-13`, '#6b5138', 1) : '')
+				)
+				.join('') + flag(168, 208, '#e6dabd'),
+			168
+		);
+		p.land(
+			'garrison-troops',
+			range(6)
+				.map((k) => soldier(205 + k * 4, 162 + k * 9, '#b3202c', 0.86, true))
+				.join(''),
+			218
+		);
+		const fires = [
+			[336, 180, 0.9],
+			[358, 184, 1.1],
+			[384, 180, 1],
+			[56, 158, 0.8]
+		];
+		p.land('fires', fires.map(([x, y, scale]) => flames(x, y, scale * 1.15)).join(''), 360);
+		p.smoke(
+			'fire-smoke',
+			fires.map(([x, y, scale]) => smoke(x + 2, y - 18, 1.3 * scale, 0.75)).join(''),
+			360
+		);
+	}
+}
+
+/** What is growing where the reader stands: forest, then a cleared bank, then an estate wall. */
+function foreground(p: Picture, stage: number): void {
+	const leaf = (x: number, y: number, turn: number, size: number, colour: string): string =>
+		at(
+			x,
+			y,
+			size,
+			path('M0 0Q-9-16 0-34Q9-16 0 0z', colour) +
+				path('M0 0Q9-16 0-34z', dark(colour, 0.28)) +
+				line('M0 0V-32M0-8L-4-13M0-14L-4.6-20M0-20L-3.4-25', lit(colour, 0.4), 0.6),
+			turn
+		);
+	if (stage < 3)
+		p.near(
+			'undergrowth',
+			[
+				[250, -34, 0.8],
+				[262, 8, 0.95],
+				[276, 38, 0.8],
+				[330, -30, 1],
+				[346, 2, 1.25],
+				[362, 32, 1.05],
+				[384, -14, 1.2],
+				[398, 20, 1.1]
+			]
+				.map(([x, turn, size], k) => leaf(x, 256, turn, size, ['#3f7a3f', '#5a9648', '#4a8a4a'][k % 3]))
+				.join('') +
+				(stage < 2
+					? [
+							[16, -24, 1],
+							[30, 8, 1.2],
+							[46, 36, 0.9]
+						]
+							.map(([x, turn, size], k) => leaf(x, 257, turn, size, ['#4a8a4a', '#3f7a3f', '#5a9648'][k]))
+							.join('')
+					: ''),
+			320,
+			258
+		);
+	else if (stage === 3)
+		p.near(
+			'undergrowth',
+			stump(352, 252, 0.9) +
+				stump(384, 247, 0.7) +
+				stump(326, 249, 0.6) +
+				grass(300, 400, 244, 50, '#7fa84c', 12),
+			350
+		);
+	else
+		p.near(
+			'estate-wall',
+			grass(300, 400, 240, 30, '#7fa84c', 6) + dryWall(310, 257, 92, '#d3c6a8'),
+			350,
+			259
+		);
+	if (stage === 3) p.land('ox', beast(318, 188, '#8a4b32', 0.75), 318);
 }

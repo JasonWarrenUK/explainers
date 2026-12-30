@@ -11,6 +11,7 @@
 	import BigQuestions from './components/BigQuestions.svelte';
 	import DateSheet, { type Choice } from './components/DateSheet.svelte';
 	import FourUp from './components/FourUp.svelte';
+	import Materials from './components/Materials.svelte';
 	import Scene from './components/Scene.svelte';
 	import TimeStrip from './components/TimeStrip.svelte';
 	import TitleCard from './components/TitleCard.svelte';
@@ -275,6 +276,7 @@
 	style:--header-height="{headerHeight}px"
 	bind:this={root}
 >
+	<Materials />
 	{#if onTitle}
 		<TitleCard
 			{year}
