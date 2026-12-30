@@ -299,7 +299,7 @@ export const barbados: Stop[] = [
 			{ status: 'changed', x: 232, y: 142, text: 'The mill. The hurricane has torn off its sails.' },
 			{ status: 'changed', x: 332, y: 142, text: 'The great house. The roof has gone.' },
 			{ status: 'changed', x: 84, y: 204, text: 'The enslaved people’s village, flattened.' },
-			{ status: 'new', x: 172, y: 112, text: 'Wrecked ships along the shore.' }
+			{ status: 'new', x: 206, y: 107, text: 'Wrecked ships along the shore.' }
 		],
 		view: [
 			'On the night of 10 October 1780 the wind takes the roof off, then the walls and then the cannon off the fort. In the morning there is hardly a leaf on the island. More than 4,300 people are dead here and about 22,000 across the Caribbean.',
