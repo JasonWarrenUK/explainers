@@ -15,6 +15,7 @@
 		stop,
 		before,
 		zoomed,
+		numbered,
 		still,
 		onzoom,
 		onswipe,
@@ -26,6 +27,8 @@
 		before: Stop | null;
 		/** Which mark is zoomed in on. */
 		zoomed: number | null;
+		/** Whether the pins show. One that is zoomed in on always does. */
+		numbered: boolean;
 		/** Change picture without any movement, while the timeline is being dragged. */
 		still: boolean;
 		onzoom: (mark: number | null) => void;
@@ -99,6 +102,7 @@
 		if (Math.abs(across) > 36 && Math.abs(across) > Math.abs(down)) return onswipe(across < 0 ? 1 : -1);
 		if (before || Math.hypot(across, down) > 12) return;
 		if (zoomed !== null) return onzoom(null);
+		if (!numbered) return;
 		const mark = nearestMark(event.clientX, event.clientY);
 		if (mark !== null) onzoom(mark);
 	}
@@ -127,7 +131,7 @@
 			{#key stop.id}
 				<div class="pins" class:arriving={!still}>
 					{#each stop.marks as mark, index (index)}
-						{#if zoomed === null || zoomed === index}
+						{#if zoomed === null ? numbered : zoomed === index}
 							<button
 								type="button"
 								class:below={mark.below}

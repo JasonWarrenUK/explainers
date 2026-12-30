@@ -30,6 +30,8 @@
 	let tab = $state<WordsTab>('view');
 	let zoomed: number | null = $state(null);
 	let comparing = $state(false);
+	/** Off leaves the picture on its own. It stays off from date to date and place to place. */
+	let numbered = $state(true);
 	let cameFrom: { place: PlaceId; year: number } | null = $state(null);
 	let dragging = $state(false);
 	let playing = $state(false);
@@ -188,6 +190,12 @@
 		if (mark === null) return;
 		tab = 'view';
 		void uncover(`[data-mark="${mark}"]`);
+	}
+
+	/** Playing carries on: watching the picture change is what this is for. */
+	function toggleNumbers(): void {
+		numbered = !numbered;
+		if (!numbered) zoomed = null;
 	}
 
 	function chooseDate(choice: Choice): void {
@@ -353,6 +361,7 @@
 						{stop}
 						{before}
 						{zoomed}
+						{numbered}
 						still={dragging}
 						onzoom={zoom}
 						onswipe={(direction) => {
@@ -361,6 +370,23 @@
 						}}
 					>
 						{@render plate()}
+						<!-- Comparing hides the numbers anyway. -->
+						{#if !before}
+							<button
+								type="button"
+								class="numbers"
+								data-over-picture
+								aria-label="{numbered ? 'Hide' : 'Show'} numbers on the picture"
+								onclick={toggleNumbers}
+							>
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<circle cx="12" cy="12" r="9.5" />
+									<path d="M9.6 9.4L12.6 7.4V16.6" />
+									{#if numbered}<path class="gap" d="M3 21L21 3" /><path d="M3 21L21 3" />{/if}
+								</svg>
+								<span aria-hidden="true">{numbered ? 'Hide' : 'Show'} numbers</span>
+							</button>
+						{/if}
 					</Scene>
 					<TimeStrip
 						{view}
@@ -550,7 +576,7 @@
 		left: 16px;
 		top: 8px;
 		z-index: 3;
-		max-width: calc(100% - 92px);
+		max-width: calc(100% - 140px);
 		min-height: 44px;
 		padding: 6px 11px 7px;
 		border-radius: 3px;
@@ -599,6 +625,36 @@
 		width: 18px;
 		height: 18px;
 		fill: currentColor;
+	}
+
+	.numbers {
+		position: absolute;
+		right: 68px;
+		top: 8px;
+		z-index: 3;
+		min-width: 44px;
+		height: 44px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border-radius: 3px;
+		background: var(--same-spot-white);
+		color: var(--same-spot-black);
+	}
+	.numbers svg {
+		width: 24px;
+		height: 24px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+	}
+	.numbers .gap {
+		stroke: var(--same-spot-white);
+		stroke-width: 5;
+	}
+	.numbers span {
+		display: none;
 	}
 
 	.four {
@@ -653,8 +709,11 @@
 		nav button {
 			font-size: 14px;
 		}
+		h1 {
+			padding-left: 12px;
+		}
 		h1 button {
-			font-size: 15px;
+			font-size: 14px;
 		}
 	}
 
@@ -705,6 +764,12 @@
 		h1 button {
 			font-size: 21px;
 		}
+		.numbers {
+			padding: 0 14px 0 11px;
+		}
+		.numbers span {
+			display: inline;
+		}
 		.plate b {
 			font-size: 26px;
 		}
@@ -746,6 +811,10 @@
 		.play {
 			top: 4px;
 			right: 8px;
+		}
+		.numbers {
+			top: 4px;
+			right: 60px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
