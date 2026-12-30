@@ -9,7 +9,7 @@
 <section class="questions" id="big-questions" aria-labelledby="big-questions-title">
 	<div class="measure">
 		<h2 id="big-questions-title" tabindex="-1">Big Questions</h2>
-		<details id="better-off" open>
+		<details id="better-off">
 			<summary><h3>Were They Better Off?</h3></summary>
 			<p>For England this is a real argument between historians, and both sides have good evidence.</p>
 			<h4>The Case for Yes</h4>

@@ -213,6 +213,14 @@
 		question.querySelector('summary')?.focus({ preventScroll: true });
 	}
 
+	/** To the whole list, with nothing opened: only a link that asks a question opens its answer. */
+	function goToQuestions(): void {
+		stopPlaying();
+		const title = root?.querySelector<HTMLElement>('#big-questions-title');
+		title?.closest('section')?.scrollIntoView({ behavior: prefersReducedMotion.current ? 'auto' : 'smooth' });
+		title?.focus({ preventScroll: true });
+	}
+
 	/* Playing: a stop every few seconds until the end, or until anything else is touched. */
 	$effect(() => {
 		if (!playing) return;
@@ -282,7 +290,7 @@
 						Same Spot, Different World
 					</button>
 				</h1>
-				<button type="button" class="to-questions" onclick={() => openQuestion('better-off')}>
+				<button type="button" class="to-questions" onclick={goToQuestions}>
 					Big questions
 				</button>
 				<nav aria-label="Place">
