@@ -13,6 +13,14 @@ describe('getExplainer', () => {
 	});
 });
 
+describe('straplines', () => {
+	it.each(explainers.map((e) => [e.id, e.strapline]))('%s has one plain line for its closed card', (_id, line) => {
+		expect(line.length).toBeGreaterThan(0);
+		expect(line.length).toBeLessThanOrEqual(60);
+		expect(line).not.toMatch(/[.?!]$/);
+	});
+});
+
 describe('getExplainersByTag', () => {
 	it('returns every explainer carrying a given tag', () => {
 		const history = getExplainersByTag('history');

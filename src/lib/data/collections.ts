@@ -4,7 +4,7 @@ export const collections: Collection[] = [
 	{
 		id: 'what-nobody-meant',
 		title: 'What Nobody Meant',
-		description: 'Six things I find it very hard to shut up about.',
+		description: 'Language families, national origin stories, the Bronze Age collapse, sacred texts, story generators and forms.',
 		explainerIds: [
 			'inherited-property',
 			'the-other-face',
@@ -18,7 +18,7 @@ export const collections: Collection[] = [
 		id: 'decided-in-advance',
 		title: 'Decided in Advance',
 		description:
-			'Five choices somebody made about what counts, before you turned up. Each page makes you commit before it shows you anything, which is the same trick played back.',
+			'Forms, file formats, staff surveys, review processes and story generators, and what each of them stops you saying.',
 		explainerIds: [
 			'what-exists',
 			'norway-is-not-a-boolean',
@@ -30,7 +30,7 @@ export const collections: Collection[] = [
 	{
 		id: 'copied-out',
 		title: 'Copied Out',
-		description: 'What survives being handed on, and what quietly falls off on the way.',
+		description: 'What goes missing when something is passed on: a medical letter, Bronze Age writing, sacred texts, one English sentence and a language family.',
 		explainerIds: [
 			'last-verified',
 			'the-break',
@@ -42,7 +42,7 @@ export const collections: Collection[] = [
 	{
 		id: 'wrong-in-the-right-places',
 		title: 'Wrong in the Right Places',
-		description: 'Three places where the mistake is the only honest witness.',
+		description: 'Flaws and leftovers that give the game away: what colours a diamond, what the editors of a sacred text missed and what a language kept from its ancestor.',
 		explainerIds: ['colour-is-a-defect', 'the-older-layer', 'inherited-property']
 	}
 ];
