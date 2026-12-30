@@ -305,7 +305,7 @@ export function boston(stage: number): Picture {
 			`<clipPath id="same-spot-peninsula-${hills}"><path d="${HILLS[hills]}"/></clipPath><g clip-path="url(#same-spot-peninsula-${hills})">${
 				stage < 15
 					? path(
-							'M280 89Q292 90 303 106 318 107 332 115 354 132 374 158L400 164V184H346Q340 150 318 130T280 89zM104 132Q120 138 128 157L146 168V184H128Q128 150 104 132zM46 136Q60 140 68 156L78 170V184H70Q68 154 46 136z',
+							'M280 89Q292 90 303 106 318 107 332 115 354 132 374 158L400 164V184H346Q340 150 318 130T280 89zM104 132Q122 138 128 157Q132 170 131 184Q127 152 104 132zM46 136Q62 140 68 156Q71 170 71 184Q66 154 46 136z',
 							dark(green, 0.4),
 							'opacity=".22"'
 						)
@@ -325,13 +325,10 @@ export function boston(stage: number): Picture {
 	if (stage >= 5 && stage < 9)
 		p.base(
 			'stumps',
-			path(
-				[1, 3, 5, 6, 7, 10, 11, 12]
-					.map((k) => FOREST[k])
-					.map(([x, y]) => box(x - 1, y - 2, 2.4, 2.4))
-					.join(''),
-				'#7d6244'
-			)
+			[1, 3, 5, 6, 7, 10, 11, 12]
+				.map((k) => FOREST[k])
+				.map(([x, y]) => at(x, y + 1, 0.22, stump(0, 0)))
+				.join('')
 		);
 
 	if (stage < 2) {
@@ -420,7 +417,7 @@ function town(p: Picture, stage: number): void {
 			[338, 156]
 		].forEach(([x, y], k) => p.stand(`terrace-${k}`, x, y, brickHouse(x, y, 11.6, 19, 0, `terrace ${k}`)));
 	if (stage >= 15) {
-		const ground = [108, 125, 125, 138][stage - 15];
+		const ground = [111, 125, 125, 138][stage - 15];
 		p.stand('state-house', 271, ground, stateHouse(ground));
 	}
 	if (stage < 14) p.stand('beacon', 272, 88, beacon());
@@ -625,13 +622,13 @@ function town(p: Picture, stage: number): void {
 	if (stage >= 4)
 		p.near(
 			'warehouses',
-			186,
+			183,
 			range(stage < 8 ? 3 : 5)
 				/* Faneuil Hall and then Quincy Market face the water between them. */
 				.filter((k) => stage < 17 || k !== 2)
 				.map((k) => {
 					const x = k === 1 && stage >= 12 ? 178 : 154 + k * 36 - (k > 2 ? 4 : 0);
-					return colonial(x, 186, 0.86, stage >= 13 && k % 2 === 0, '#8f7d62');
+					return colonial(x, 183, 0.86, stage >= 13 && k % 2 === 0, '#8f7d62');
 				})
 				.join('')
 		);
@@ -639,19 +636,19 @@ function town(p: Picture, stage: number): void {
 		p.near(
 			'long-wharf',
 			183,
-			poly([222, 182, 231, 182, 236, 236, 219, 236], planks) +
+			poly([222, 182, 231, 182, 235, 221, 220, 221], planks) +
 				line(
-					range(9)
+					range(6)
 						.map((k) => `M${n(221.6 - k * 0.3)} ${187 + k * 5.6}H${n(231.4 + k * 0.5)}`)
 						.join(''),
 					dark(planks, 0.3),
 					0.4
 				) +
-				rect(219, 236, 17, 2.4, dark(planks, 0.45)) +
-				line('M220 238v4M227 238v4M235 238v4', '#4a3a2c', 1.4) +
+				rect(220, 221, 15, 2.2, dark(planks, 0.45)) +
+				line('M221 223v3.4M227.5 223v3.4M234 223v3.4', '#4a3a2c', 1.4) +
 				path(
 					range(4)
-						.map((k) => disc(231 + (k % 2) * 2, 214 + k * 5, 1.2))
+						.map((k) => disc(230.6 + (k % 2) * 1.8, 202 + k * 4.6, 1.2))
 						.join(''),
 					'#8a5a3a'
 				)
@@ -661,10 +658,10 @@ function town(p: Picture, stage: number): void {
 			'long-wharf-sheds',
 			227,
 			range(stage === 9 ? 3 : 5).map((k) => [
-				192 + k * 8,
+				190 + k * 6.6,
 				shell({
 					x: 221 - k * 0.3,
-					y: 192 + k * 8,
+					y: 190 + k * 6.6,
 					w: 5.4 + k * 0.2,
 					h: 5,
 					roof: 2.4,
@@ -675,7 +672,11 @@ function town(p: Picture, stage: number): void {
 			]),
 			{ near: true }
 		);
-	if (stage === 4 || stage === 8 || stage === 11) p.near('shipyard', 192, shipyard(), 68, 194);
+	if (stage === 4 || stage === 8 || stage === 11) {
+		/* By 1727 Griffin's wharf has the first yard's place. */
+		const along = stage === 11 ? 38 : 0;
+		p.near('shipyard', 192, at(along, 0, 1, shipyard()), 68 + along, 194);
+	}
 	if (stage >= 9 && stage < 15)
 		p.near(
 			'griffins-wharf',
@@ -691,36 +692,36 @@ function common(p: Picture, stage: number): void {
 	p.land(
 		'common',
 		157,
-		path('M298 179Q300 157 332 157T398 171V183Q340 183 298 179z', stage === 14 ? '#94a565' : '#92bb68') +
-			path('M298 179Q300 157 332 157T398 171V183Q340 183 298 179z', material('ground')) +
-			(stage >= 15 ? line('M302 176Q340 160 394 174', '#d9caa0', 1.2) : ''),
+		path('M298 179Q300 157 332 157T404 171V183Q340 183 298 179z', stage === 14 ? '#94a565' : '#92bb68') +
+			path('M298 179Q300 157 332 157T404 171V183Q340 183 298 179z', material('ground')) +
+			(stage >= 15 ? line('M302 176Q340 160 402 175', '#d9caa0', 1.2) : ''),
 		340
 	);
-	if (stage < 12)
-		p.scatter('cows', 316, [
-			[170, beast(306, 170, '#8a4b32', 0.7)],
-			[174, beast(326, 174, '#5b4030', 0.7)],
-			...(stage > 3 ? [[169, beast(348, 169, '#d8cbb0', 0.6)] satisfies Placed] : [])
+	if (stage < 12 && stage !== 6)
+		p.scatter('cows', 336, [
+			[172, beast(328, 172, '#8a4b32', 0.7)],
+			[177, beast(346, 177, '#5b4030', 0.7)],
+			...(stage > 3 ? [[171, beast(366, 171, '#d8cbb0', 0.6)] satisfies Placed] : [])
 		]);
 	if (stage === 6)
 		p.scatter('refugees', 335, [
 			...range(3).map((k): Placed => [
 				176,
-				poly([312 + k * 17, 176, 319 + k * 17, 164, 326 + k * 17, 176], '#dccfb4') +
-					poly([319 + k * 17, 164, 326 + k * 17, 176, 330 + k * 17, 174], '#8f8570') +
-					poly([317 + k * 17, 176, 319 + k * 17, 169, 321 + k * 17, 176], '#4a4034')
+				poly([320 + k * 17, 176, 327 + k * 17, 164, 334 + k * 17, 176], '#dccfb4') +
+					poly([327 + k * 17, 164, 334 + k * 17, 176, 338 + k * 17, 174], '#8f8570') +
+					poly([325 + k * 17, 176, 327 + k * 17, 169, 329 + k * 17, 176], '#4a4034')
 			]),
 			...range(8).map((k): Placed => {
 				const y = 181 - (k % 2) * 1.4;
-				return [y, person(312 + k * 7, y, ['#5a5133', '#7a3f55', '#6a4a3a'][k % 3], 0.78)];
+				return [y, person(320 + k * 7, y, ['#5a5133', '#7a3f55', '#6a4a3a'][k % 3], 0.78)];
 			})
 		]);
 	if (stage === 12)
 		p.scatter('whitefield', 336, [
 			[
 				160,
-				person(338, 155, '#23242b', 0.8, undefined, { skirt: false, hat: 'none' }) +
-					rect(333, 155, 10, 5, '#8a5a3a')
+				person(349, 155, '#23242b', 0.8, undefined, { skirt: false, hat: 'none' }) +
+					rect(344, 155, 10, 5, '#8a5a3a')
 			],
 			/* About one Bostonian in ten is Black by now. */
 			...range(26).map((k): Placed => {
@@ -728,7 +729,7 @@ function common(p: Picture, stage: number): void {
 				return [
 					y,
 					person(
-						306 + (k % 9) * 7.6 + (k > 8 ? 3 : 0),
+						319 + (k % 9) * 7.2 + (k > 8 ? 3 : 0),
 						y,
 						['#3b3f52', '#6a4a3a', '#7a3f55'][k % 3],
 						0.68,
@@ -740,7 +741,7 @@ function common(p: Picture, stage: number): void {
 	if (stage === 13)
 		p.scatter('camp', 340, [
 			...range(7).map((k): Placed => {
-				const x = 306 + k * 11;
+				const x = 318 + k * 10;
 				const y = 174 + (k % 2) * 4;
 				return [
 					y,
@@ -749,15 +750,15 @@ function common(p: Picture, stage: number): void {
 						poly([x + 4.4, y, x + 5.6, y - 5, x + 7, y], '#4a4438')
 				];
 			}),
-			...range(6).map((k): Placed => [182, soldier(309 + k * 12, 182, '#b3202c', 0.6, true)])
+			...range(6).map((k): Placed => [182, soldier(322 + k * 11, 182, '#b3202c', 0.6, true)])
 		]);
 	if (stage === 14)
 		p.land(
 			'trenches',
 			167,
-			line('M302 172l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#7a5f40', 5) +
-				line('M302 174.4l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#3f3122', 1.8) +
-				line('M302 169.6l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#b39668', 1),
+			line('M315 172l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#7a5f40', 5) +
+				line('M315 174.4l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#3f3122', 1.8) +
+				line('M315 169.6l12-6 11 6 12-6 11 6 12-6 12 6 12-4', '#b39668', 1),
 			340
 		);
 	if (stage === 15) {
@@ -773,9 +774,9 @@ function common(p: Picture, stage: number): void {
 	if (stage === 7)
 		p.near(
 			'guard',
-			187,
+			184.5,
 			range(6)
-				.map((k) => soldier(197 + k * 7, 187, '#b3202c', 0.82, true))
+				.map((k) => soldier(197 + k * 7, 184.4, '#b3202c', 0.82, true))
 				.join(''),
 			205
 		);
@@ -878,7 +879,9 @@ function afloat(p: Picture, stage: number): void {
 		p.near(
 			'seahorse',
 			212,
-			ship(326, 212, 1.15, true) + path('M325 160q4-1.6 7.4 0t7.4 0v6q-4 1.6-7.4 0t-7.4 0z', '#e8b92e'),
+			ship(326, 212, 1.15, true) +
+				line('M315.6 177V166', '#3a2c20', 1) +
+				path('M315.6 166q4-1.6 7.4 0t7.4 0v6q-4 1.6-7.4 0t-7.4 0z', '#e8b92e'),
 			326
 		);
 	if (stage === 13 || stage === 14)
@@ -980,14 +983,8 @@ function charlestown(p: Picture, stage: number, burned: boolean): void {
 			'bridge',
 			229,
 			line(
-				[
-					[60, 228],
-					[65, 214],
-					[69, 201],
-					[73, 190]
-				]
-					.map(([x, y]) => `M${x} ${y}v12M${x + 10} ${y}v12`)
-					.join(''),
+				/* Posts under the side that shows. */
+				[190, 199, 209, 220, 232].map((y) => `M${n(65.2 + (246 - y) * 0.24)} ${y}v${n(y / 24)}`).join(''),
 				'#5b4a3c',
 				2
 			) +
