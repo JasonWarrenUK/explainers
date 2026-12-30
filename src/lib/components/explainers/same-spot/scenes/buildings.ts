@@ -14,6 +14,7 @@ import {
 	poly,
 	range,
 	rect,
+	rise,
 	seeded,
 	SHADE
 } from './primitives';
@@ -38,11 +39,25 @@ interface Shell {
 	tiles: string;
 	texture?: Texture;
 	covering?: Texture;
+	/** False when something bigger casts the shadow for it. */
+	shadow?: boolean;
 }
 
 /** A plain building with its ridge along the front: a lit face, a shaded end and a roof. */
-export function shell({ x, y, w, h, roof, side = 5, wall, tiles, texture, covering }: Shell): string {
-	const up = side * 0.28;
+export function shell({
+	x,
+	y,
+	w,
+	h,
+	roof,
+	side = 5,
+	wall,
+	tiles,
+	texture,
+	covering,
+	shadow = true
+}: Shell): string {
+	const up = rise(side);
 	const end = outline([
 		x + w,
 		y,
@@ -66,7 +81,7 @@ export function shell({ x, y, w, h, roof, side = 5, wall, tiles, texture, coveri
 		y - h - roof
 	]);
 	return (
-		cast(x + 2, y, w + side, h * 0.5) +
+		(shadow ? cast({ x, y, w, side, length: h * 0.5 }) : '') +
 		textured(end, dark(wall, 0.45), texture) +
 		textured(box(x, y - h, w, h), wall, texture) +
 		rect(x, y - h, w, h, material('face')) +
@@ -217,8 +232,8 @@ export function timberHouse(
 		top + 1.6
 	]);
 	const art =
-		cast(x + 2, y, w + 9, h * 0.6) +
-		poly([right, y, right + 9, y - 2.4, right + 9, top - 2.4, right + 1.1, top], dark(wall, 0.5)) +
+		cast({ x, y, w, side: 9, length: h * 0.6 }) +
+		poly([right, y, right + 9, y - rise(9), right + 9, top - 2.4, right + 1.1, top], dark(wall, 0.5)) +
 		textured(roofSide, dark(tiles, 0.32), 'thatch') +
 		rect(x, jetty, w, y - jetty, dark(wall, 0.07)) +
 		poly([x - 1.1, jetty, right + 1.1, jetty, right + 1.1, top, middle, apex, x - 1.1, top], wall) +
@@ -270,9 +285,9 @@ export function cottage(x: number, y: number, scale = 1, brick = false, chimneye
 		x,
 		y,
 		scale,
-		cast(-12, 0, 30, 9) +
+		cast({ x: -14, y: 0, w: 28, side: 5, length: 9 }) +
 			(chimneyed ? chimney(5.4, -22, 7, brick ? '#8d4433' : '#a5644c', 4.4) : '') +
-			path('M14 0L19-1.6V-14L16-20L14-13z', dark(wall, 0.45)) +
+			path('M14 0L19-1.4V-14L16-20L14-13z', dark(wall, 0.45)) +
 			textured(box(-14, -13, 28, 13), wall, brick ? 'brick' : undefined) +
 			rect(-14, -13, 28, 13, material('face')) +
 			rect(-14, -11.6, 28, 1.6, SHADE, 'opacity=".28"') +
@@ -322,7 +337,7 @@ export function mill({ x, y, w, floors }: MillPlan, age = 0.3, far = 0): string 
 		}
 		for (const back of [2.6, 7.6]) {
 			const left = x + w + back;
-			const up = back * 0.28;
+			const up = rise(back);
 			sidePanes += outline([
 				left,
 				top + 0.6 - up,
@@ -393,7 +408,7 @@ export const pinnacles = (points: number[][], stone: string): string =>
 	path(points.map(([x, y, h]) => outline([x - 0.9, y, x + 0.9, y, x, y - h])).join(''), stone) +
 	path(points.map(([x, y, h]) => outline([x, y, x + 0.9, y, x, y - h])).join(''), dark(stone, 0.4));
 
-/** A stone block with a lit front and shaded end, for towers and the like. */
+/** A stone block with a lit front and shaded end, for towers and the like. It may be up on a roof, so it casts nothing. */
 export function block(
 	x: number,
 	y: number,
@@ -407,9 +422,9 @@ export function block(
 		x + w,
 		y,
 		x + w + side,
-		y - side * 0.28,
+		y - rise(side),
 		x + w + side,
-		y - h - side * 0.28,
+		y - h - rise(side),
 		x + w,
 		y - h
 	]);
@@ -427,9 +442,9 @@ export function colonial(x: number, y: number, scale = 1, brick = false, wood = 
 		x,
 		y,
 		scale,
-		cast(-8, 0, 20, 6) +
+		cast({ x: -9, y: 0, w: 18, side: 4, length: 6 }) +
 			chimney(-2, -20, 7, '#8d4f3c', 4) +
-			path('M9 0L13-1.2V-14L11-19 9-13z', dark(wall, 0.45)) +
+			path('M9 0L13-1.1V-14L11-19 9-13z', dark(wall, 0.45)) +
 			textured(box(-9, -13, 18, 13), wall, brick ? 'brick' : undefined) +
 			(brick ? '' : line('M-9-10.4H9M-9-7.8H9M-9-5.2H9M-9-2.6H9', dark(wall, 0.3), 0.35)) +
 			rect(-9, -13, 18, 13, material('face')) +

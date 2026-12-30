@@ -36,7 +36,7 @@ function windmill(x: number, y: number, scale: number, torn: boolean): string {
 		x,
 		y,
 		scale,
-		cast(-7, 0, 18, 16) +
+		cast({ x: -9, y: 0, w: 18, length: 16 }) +
 			path('M-9 0L-6-30H6L9 0z', '#e6dbc2') +
 			path('M-9 0L-6-30H6L9 0z', material('stone')) +
 			path('M-9 0L-6-30H6L9 0z', material('column')) +
@@ -65,8 +65,8 @@ function hut(x: number, y: number, scale: number, wooden: boolean, flat = false)
 					path('M-14-1L-3-8 12-3 14 0-10 1z', '#a8915e') +
 					path('M-14-1L-3-8 12-3 14 0-10 1z', material('thatch')) +
 					line('M-12 0L4-7M-4 1L10-8M6 0L14-6M-9-4L-14-8', '#6b5138', 1)
-			: cast(-8, 0, 22, 8) +
-					path('M10 0L14-1.4V-12L10-11z', dark(wall, 0.45)) +
+			: cast({ x: -10, y: 0, w: 20, side: 4, length: 8 }) +
+					path('M10 0L14-1.1V-12L10-11z', dark(wall, 0.45)) +
 					rect(-10, -11, 20, 11, wall) +
 					rect(-10, -11, 20, 11, material('face')) +
 					line(
@@ -253,7 +253,7 @@ export function barbados(stage: number): Picture {
 				[122, 127]
 			].map(([x, y]) => [
 				y,
-				cast(x - 10, y, 22, 7) +
+				cast({ x: x - 14, y, w: 28, length: 7 }) +
 					poly([x - 14, y, x, y - 19, x + 14, y], '#c0a562') +
 					poly([x - 14, y, x, y - 19, x + 14, y], material('thatch')) +
 					poly([x, y - 19, x + 14, y, x + 4, y], '#6f5c36', 'opacity=".55"') +
@@ -548,7 +548,8 @@ function coast(p: Picture, stage: number, hurricane: boolean, storm: boolean): v
 			'fort',
 			368,
 			109,
-			block(354, 108, 26, 10, 5, '#c2b59b') +
+			cast({ x: 354, y: 108, w: 26, side: 5, length: 5 }) +
+				block(354, 108, 26, 10, 5, '#c2b59b') +
 				path(
 					range(5)
 						.map((k) => box(354.6 + k * 5.4, 95.6, 3, 2.8))
@@ -590,19 +591,23 @@ function coast(p: Picture, stage: number, hurricane: boolean, storm: boolean): v
 			66,
 			141,
 			hurricane
-				? path('M52 141V131l4-2 3 3 5-4 4 4 6-2V141z', stone) + block(74, 141, 9, 15, 3, stone)
-				: shell({
-						x: 52,
-						y: 141,
-						w: 22,
-						h: 12,
-						roof: 8,
-						side: 4,
-						wall: stone,
-						tiles: '#85766a',
-						texture: 'stone',
-						covering: 'slate'
-					}) +
+				? cast({ x: 52, y: 141, w: 31, side: 3, length: 6 }) +
+						path('M52 141V131l4-2 3 3 5-4 4 4 6-2V141z', stone) +
+						block(74, 141, 9, 15, 3, stone)
+				: cast({ x: 52, y: 141, w: 31, side: 4, length: 10 }) +
+						shell({
+							shadow: false,
+							x: 52,
+							y: 141,
+							w: 22,
+							h: 12,
+							roof: 8,
+							side: 4,
+							wall: stone,
+							tiles: '#85766a',
+							texture: 'stone',
+							covering: 'slate'
+						}) +
 						windows(row(55, 6, 3, 131, 2.8, 6.4), { round: true, sill: '#fff9ea' }) +
 						block(74, 141, 9, 27, 4, stone) +
 						path(

@@ -38,7 +38,7 @@ const wetu = (x: number, y: number, scale: number, empty: boolean): string =>
 					'#8a7254',
 					1.1
 				) + path('M4-14.6Q12-12 13 0H8Q9-9 4-14.6z', '#8f7a58', 'opacity=".7"')
-			: cast(-10, 0, 24, 8) +
+			: cast({ x: -13, y: 0, w: 26, length: 8 }) +
 					path('M-13 0Q-13-16.6 0-16.6T13 0z', '#b0956a') +
 					path('M2-16.6Q13-15 13 0H6Q8-12 2-16.6z', '#6d5a42') +
 					line(
@@ -50,6 +50,8 @@ const wetu = (x: number, y: number, scale: number, empty: boolean): string =>
 					path('M-3 0v-5q3-4.6 6 0v5z', '#2f241b')
 	);
 
+const steepleShadow = (x: number, y: number, height: number): string =>
+	cast({ x: x - 4.4, y, w: 8, side: 3, length: height * 0.35 });
 const steeple = (x: number, y: number, height: number, tower = '#f1ebdd', brick = false): string => {
 	const base = height * 0.55;
 	return (
@@ -241,6 +243,7 @@ const stateHouse = (ground: number): string =>
 	line(`M271 ${ground - 29}v-6`, '#c79a2e', 1);
 
 const windmillOnTheHill = (): string =>
+	cast({ x: 84, y: 131, w: 7, side: 3, length: 2 }) +
 	block(84, 131, 7, 14, 3, '#a8906c') +
 	poly([83, 117, 88, 112, 95, 116.4], '#6b584a') +
 	line('M79 107L97 127M97 107L79 127', '#5b452f', 1) +
@@ -266,6 +269,7 @@ const shipyard = (): string =>
 	rect(88, 181.6, 9, 2.4, '#b48a5a');
 
 const fort = (): string =>
+	cast({ x: 24, y: 141, w: 24, side: 6, length: 2 }) +
 	block(24, 141, 24, 9, 6, '#9c958a') +
 	path(
 		range(5)
@@ -420,8 +424,8 @@ function town(p: Picture, stage: number): void {
 		p.stand('state-house', 271, ground, stateHouse(ground));
 	}
 	if (stage < 14) p.stand('beacon', 272, 88, beacon());
-	if (stage === 3) p.stand('windmill', 88, 132, windmillOnTheHill());
-	if (stage >= 7 && stage < 15) p.stand('fort', 36, 138, fort());
+	if (stage === 3) p.stand('windmill', 98, 134, at(10, 3, 1, windmillOnTheHill()));
+	if (stage >= 7 && stage < 15) p.stand('fort', 34, 144, at(-2, 3.4, 1, fort()));
 
 	if (stage >= 6)
 		[
@@ -442,18 +446,20 @@ function town(p: Picture, stage: number): void {
 			'old-north',
 			104,
 			162,
-			shell({
-				x: 88,
-				y: 162,
-				w: 15,
-				h: 14,
-				roof: 6,
-				side: 4,
-				wall: '#b0533d',
-				tiles: '#666a72',
-				texture: 'brick',
-				covering: 'slate'
-			}) +
+			cast({ x: 102.6, y: 163, w: 8, side: 3, length: 17.5 }, { x: 88, y: 162, w: 15, side: 4, length: 7 }) +
+				shell({
+					shadow: false,
+					x: 88,
+					y: 162,
+					w: 15,
+					h: 14,
+					roof: 6,
+					side: 4,
+					wall: '#b0533d',
+					tiles: '#666a72',
+					texture: 'brick',
+					covering: 'slate'
+				}) +
 				windows(row(90, 4.6, 3, 151, 2.6, 7), { round: true, sill: '#e3d8c2' }) +
 				steeple(107, 163, 50, '#b0533d', true)
 		);
@@ -500,8 +506,14 @@ function town(p: Picture, stage: number): void {
 			'new-steeples',
 			186,
 			[
-				[160, steeple(192, 160, 40) + steeple(218, 160, 34)],
-				[158, steeple(168, 158, 32, '#b0533d', true)]
+				[
+					160,
+					steepleShadow(192, 160, 40) +
+						steepleShadow(218, 160, 34) +
+						steeple(192, 160, 40) +
+						steeple(218, 160, 34)
+				],
+				[158, steepleShadow(168, 158, 32) + steeple(168, 158, 32, '#b0533d', true)]
 			],
 			{ planted: true }
 		);
@@ -511,18 +523,21 @@ function town(p: Picture, stage: number): void {
 			'kings-chapel',
 			242,
 			172,
-			shell({
-				x: 246,
-				y: 172,
-				w: 12,
-				h: 11,
-				roof: 6,
-				side: 4,
-				wall: '#cfc6b2',
-				tiles: '#6d7177',
-				texture: 'stone',
-				covering: 'slate'
-			}) + steeple(242, 172, 34, '#cfc6b2')
+			cast({ x: 237.6, y: 172.8, w: 8, side: 3, length: 11 }, { x: 246, y: 172, w: 12, side: 4, length: 6 }) +
+				shell({
+					shadow: false,
+					x: 246,
+					y: 172,
+					w: 12,
+					h: 11,
+					roof: 6,
+					side: 4,
+					wall: '#cfc6b2',
+					tiles: '#6d7177',
+					texture: 'stone',
+					covering: 'slate'
+				}) +
+				steeple(242, 172.8, 34.8, '#cfc6b2')
 		);
 	if (burnt)
 		p.land(
@@ -548,7 +563,8 @@ function town(p: Picture, stage: number): void {
 			'jail',
 			208,
 			181,
-			block(201, 180, 14, 13, 5, '#8b8780') +
+			cast({ x: 201, y: 180, w: 14, side: 5, length: 7 }) +
+				block(201, 180, 14, 13, 5, '#8b8780') +
 				windows(row(203.6, 5.4, 2, 170, 2.6, 4.6, '#14171c'), { bars: '#5b5f66' }) +
 				rect(200.4, 166, 15.4, 1.6, '#a5a199')
 		);

@@ -5,6 +5,7 @@ import { placeIds, places } from './data/places';
 import { gloss } from './gloss';
 import { formatHash, parseHash } from './hash-state';
 import { drawCutOut, drawParts, drawScene, SKY } from './scenes';
+import { colonial, cottage, shell, timberHouse } from './scenes/buildings';
 import { search } from './search';
 import { eraBands, FIRST_YEAR, LAST_YEAR, stopAt, yearsFor } from './timeline';
 
@@ -80,6 +81,22 @@ describe('the four places', () => {
 					expect([place, id, Math.max(...feet) - Math.min(...feet) < 4]).toEqual([place, id, true]);
 			}
 		expect(people).toBeGreaterThan(500);
+	});
+
+	it('starts a shadow along the foot of the shaded wall, so that no building floats', () => {
+		const plain = { x: 0, y: 0, w: 20, h: 20, roof: 6, side: 9, wall: '#aa9988', tiles: '#776655' };
+		const backFoot: [string, string][] = [
+			[shell(plain), 'L29 -2.5'],
+			[timberHouse(0, 0, 20), 'L29 -2.5'],
+			[cottage(0, 0), 'L19 -1.4'],
+			[colonial(0, 0), 'L13 -1.1']
+		];
+		for (const [art, corner] of backFoot) {
+			const shadow = art.match(/<path d="([^"]+)" fill="#1d2438" opacity=".26"/)?.[1];
+			expect(shadow).toContain(corner);
+			/* The wall comes down to the same corner, so it is in the drawing twice. */
+			expect(art.replaceAll(' -', '-').split(corner.replace(' -', '-')).length).toBeGreaterThan(2);
+		}
 	});
 
 	it('leaves the sky out of the title page’s cut-outs', () => {

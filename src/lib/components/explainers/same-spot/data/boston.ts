@@ -83,7 +83,7 @@ export const boston: Stop[] = [
 		since: 'English settlers arrived in 1630 and built Boston on Massachusett land. The picture shows it in about 1640.',
 		marks: [
 			{ status: 'new', x: 151, y: 152, text: 'The meeting house, used for worship and for government.' },
-			{ status: 'new', x: 88, y: 120, text: 'A windmill, moved here in 1632.' },
+			{ status: 'new', x: 98, y: 123, text: 'A windmill, moved here in 1632.' },
 			{ status: 'new', x: 272, y: 74, text: 'The beacon that gives Beacon Hill its name.' },
 			{ status: 'new', x: 316, y: 170, text: 'Cows on the Common.' }
 		],
@@ -184,7 +184,7 @@ export const boston: Stop[] = [
 		since: 'A royal governor has arrived with soldiers, a fort and an Anglican church.',
 		marks: [
 			{ status: 'new', x: 205, y: 176, text: 'The governor’s soldiers on the quay.' },
-			{ status: 'new', x: 36, y: 130, text: 'A fort on Fort Hill.' },
+			{ status: 'new', x: 34, y: 133, text: 'A fort on Fort Hill.' },
 			{ status: 'new', x: 246, y: 160, text: 'King’s Chapel, the first Church of England building here.' }
 		],
 		view: [

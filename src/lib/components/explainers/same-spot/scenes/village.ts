@@ -167,8 +167,9 @@ function church(stage: number): string {
 	const stone = '#d6cfbc';
 	const glass = stage <= -9 ? '#8a3f58' : '#46505f';
 	return (
-		cast(192, 154, 60, 16) +
+		cast({ x: 190, y: 155.7, w: 22, side: 6, length: 20 }, { x: 212, y: 154, w: 38, side: 7, length: 12 }) +
 		shell({
+			shadow: false,
 			x: 210,
 			y: 154,
 			w: 40,
@@ -185,14 +186,14 @@ function church(stage: number): string {
 			[214, 224, 233.6, 243].map((x) => `M${x} 154L${x + 0.3} 135H${x + 1.7}L${x + 2} 154z`).join(''),
 			lit(stone, 0.25)
 		) +
-		block(190, 154, 22, 48, 6, stone) +
+		block(190, 155.7, 22, 49.7, 6, stone) +
 		path(
-			box(189, 126, 2.4, 28) + box(189.4, 106, 1.8, 20) + box(190, 123, 22, 0.9) + box(190, 137, 22, 0.9),
+			box(189, 126, 2.4, 29.7) + box(189.4, 106, 1.8, 20) + box(190, 123, 22, 0.9) + box(190, 137, 22, 0.9),
 			lit(stone, 0.4)
 		) +
 		windows([{ x: 198, y: 110, w: 5.6, h: 9.6, glass: '#3a3f4a' }], { round: true, sill: lit(stone, 0.4) }) +
 		windows([{ x: 198.6, y: 126.6, w: 4.6, h: 8.4, glass }], { round: true, bars: stone }) +
-		path(arch(197.6, 143, 7, 11), '#54402e') +
+		path(arch(197.6, 144.7, 7, 11), '#54402e') +
 		battlements(190, 22, 106, 5, stone) +
 		line('M201 104V94', '#5b452f', 0.7) +
 		path('M201 94l5 1.4-5 1.4z', '#c79a2e')
@@ -267,7 +268,9 @@ function greatHouse(refaced: boolean): string {
 const abbey = (): string => {
 	const stone = '#d2c4a6';
 	return (
+		cast({ x: 126, y: 86, w: 41, side: 4, length: 8 }) +
 		shell({
+			shadow: false,
 			x: 126,
 			y: 86,
 			w: 32,
@@ -323,7 +326,7 @@ const threshing = (wrecked: boolean): string => {
 		circle(134, 175, 3.4, '#3a3734') +
 		circle(134, 175, 1.4, '#b9ae98');
 	return (
-		cast(122, 184, 26, 8) +
+		cast({ x: 122, y: 184, w: 26, length: 8 }) +
 		(wrecked ? `<g transform="rotate(13 135 178)">${machine}</g>` : machine) +
 		wheel(127, 182, 3.6) +
 		(wrecked

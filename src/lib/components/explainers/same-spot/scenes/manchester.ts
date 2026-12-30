@@ -37,6 +37,7 @@ import {
 	poly,
 	range,
 	rect,
+	rise,
 	SHADE
 } from './primitives';
 
@@ -97,8 +98,8 @@ function church(soot: number, clock: boolean): string {
 	const glass = '#2f3a50';
 	const buttress = (x: number): string => box(x, 161, 1.6, 17);
 	return (
-		cast(80, 178, 94, 24, 0.3) +
-		block(106, 157, 58, 14, 8, stone) +
+		cast({ x: 82, y: 179.7, w: 22, side: 6, length: 28 }, { x: 104, y: 178, w: 64, side: 8, length: 24 }) +
+		block(106, 164, 58, 21, 8, stone) +
 		windows(row(109, 7.9, 7, 146, 4.6, 8, glass), { round: true, bars: stone }) +
 		battlements(106, 58, 143, 13, stone) +
 		pinnacles(
@@ -122,9 +123,9 @@ function church(soot: number, clock: boolean): string {
 			dark(stone, 0.4)
 		) +
 		pinnacles([[168, 160, 6]], stone) +
-		block(82, 178, 22, 57, 6, stone) +
-		path(box(80.6, 150, 3, 28) + box(80.9, 121, 2.4, 29), lit(stone, 0.18)) +
-		rect(102, 121, 2.4, 57, dark(stone, 0.18)) +
+		block(82, 179.7, 22, 58.7, 6, stone) +
+		path(box(80.6, 150, 3, 29.7) + box(80.9, 121, 2.4, 29), lit(stone, 0.18)) +
+		rect(102, 121, 2.4, 58.7, dark(stone, 0.18)) +
 		path(box(82, 139, 22, 0.9) + box(82, 158, 22, 0.9), lit(stone, 0.3)) +
 		windows(row(88, 6, 2, 125, 4.4, 10.5, '#262b38'), { round: true }) +
 		line('M88 129h4.4M88 131.6h4.4M94 129h4.4M94 131.6h4.4', stone, 0.5) +
@@ -133,7 +134,7 @@ function church(soot: number, clock: boolean): string {
 		(clock
 			? circle(93, 163.6, 2.6, '#e9ddbd') + line('M93 163.6V162M93 163.6L91.4 163.6', '#2b2320', 0.4)
 			: '') +
-		path('M89.6 178V171Q93 167.4 96.4 171V178z', '#4a3323') +
+		path('M89.6 179.7V172Q93 168.4 96.4 172V179.7z', '#4a3323') +
 		battlements(82, 22, 121, 6, stone) +
 		pinnacles(
 			[
@@ -223,10 +224,10 @@ const tenterFrames = (): string =>
 const plagueHuts = (places: number[][]): Placed[] =>
 	places.map(([x, y]) => [
 		y,
-		cast(x - 9, y, 20, 6) +
+		cast({ x: x - 11, y, w: 22, side: 4, length: 6 }) +
 			poly([x - 11, y, x, y - 13, x + 11, y], '#a58f62') +
 			poly([x - 11, y, x, y - 13, x + 11, y], material('thatch')) +
-			poly([x, y - 13, x + 11, y, x + 15, y - 2, x + 5, y - 14], '#665a42') +
+			poly([x, y - 13, x + 11, y, x + 15, y - rise(4), x + 5, y - 14], '#665a42') +
 			path(arch(x - 2.4, y - 6, 4.8, 6), '#2f261e')
 	]);
 
@@ -234,10 +235,11 @@ const plagueHuts = (places: number[][]): Placed[] =>
 const stAnns = (cupola: boolean, soot: number): string => {
 	const stone = mix('#d29a7c', '#5a4a42', soot);
 	return (
+		cast({ x: 243, y: 165.4, w: 15, side: 5, length: 20 }, { x: 258, y: 164, w: 28, side: 8, length: 13 }) +
 		block(258, 164, 28, 26, 8, stone) +
 		windows(row(261, 8, 3, 142, 4.6, 11), { round: true, bars: '#efe4d2', sill: lit(stone, 0.4) }) +
 		rect(257, 137, 30, 1.6, lit(stone, 0.4)) +
-		block(243, 164, 15, 52, 5, stone) +
+		block(243, 165.4, 15, 53.4, 5, stone) +
 		windows([{ x: 248, y: 118, w: 5, h: 9 }], { round: true, sill: lit(stone, 0.4) }) +
 		path(box(242, 111, 17.4, 2) + box(242.6, 132, 16, 1.2), lit(stone, 0.45)) +
 		(cupola
@@ -360,7 +362,8 @@ const warehouse = (): string =>
 	line('M356.4 146V143H362M362 143V156', '#33261c', 0.7) +
 	rect(360, 156, 4, 3.4, '#e8dcc0');
 const sheds = (): string =>
-	cast(280, 162, 58, 10) +
+	cast({ x: 280, y: 163, w: 58, side: 6, length: 10 }) +
+	poly([338, 163, 344, 163 - rise(6), 344, 153, 338, 154], dark('#94503c', 0.45)) +
 	range(4)
 		.map(
 			(k) =>
