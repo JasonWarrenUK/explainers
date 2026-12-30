@@ -276,7 +276,8 @@ export function cottage(x: number, y: number, scale = 1, brick = false, chimneye
 	const thatch = mix('#b9975a', '#8f7a52', random());
 	const pane = chimneyed ? '#5f7f93' : '#3a2f28';
 	const roof = brick
-		? textured('M-16-12L-12-23H13L17-12z', '#6b6a70', 'slate') + line('M-12-23H13', '#a9a8a8', 0.7)
+		? textured('M-15.2-12.4L-11.5-23H16.5L14.8-12.4z', '#6b6a70', 'slate') +
+			line('M-11.5-23H16.5', '#a9a8a8', 0.7)
 		: textured('M-17-10.5Q-15-24-9-25H12Q16-24 18-10.5Q8-12.6 0-11.4T-17-10.5z', thatch, 'thatch') +
 			path('M-9-25H12L12.6-22.6Q2-20.8-10-22.6z', dark(thatch, 0.22)) +
 			line('M-9-25H12', lit(thatch, 0.45), 0.8) +
@@ -287,7 +288,7 @@ export function cottage(x: number, y: number, scale = 1, brick = false, chimneye
 		scale,
 		cast({ x: -14, y: 0, w: 28, side: 5, length: 9 }) +
 			(chimneyed ? chimney(5.4, -22, 7, brick ? '#8d4433' : '#a5644c', 4.4) : '') +
-			path('M14 0L19-1.4V-14L16-20L14-13z', dark(wall, 0.45)) +
+			path(brick ? 'M14 0L19-1.4V-14.4L16.5-23L14-13z' : 'M14 0L19-1.4V-14L16-20L14-13z', dark(wall, 0.45)) +
 			textured(box(-14, -13, 28, 13), wall, brick ? 'brick' : undefined) +
 			rect(-14, -13, 28, 13, material('face')) +
 			rect(-14, -11.6, 28, 1.6, SHADE, 'opacity=".28"') +
