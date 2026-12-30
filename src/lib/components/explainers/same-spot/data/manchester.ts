@@ -11,7 +11,7 @@ export const manchester: Stop[] = [
 		title: 'A Market Town You Can Cross in Ten Minutes',
 		since: 'A town of perhaps 2,000 people: a few streets, one very large church and fields behind.',
 		marks: [
-			{ status: 'still', x: 107, y: 120, text: 'The Collegiate Church, being rebuilt. It is now Manchester Cathedral.' },
+			{ status: 'still', x: 94, y: 122, text: 'The Collegiate Church, being rebuilt. It is now Manchester Cathedral.' },
 			{ status: 'still', x: 200, y: 168, text: 'Timber-framed houses.' },
 			{ status: 'still', x: 330, y: 128, text: 'Fields. They start where the gardens end.' },
 			{ status: 'still', x: 32, y: 188, text: 'The stone bridge to Salford.' }
@@ -36,7 +36,7 @@ export const manchester: Stop[] = [
 		marks: [
 			{ status: 'new', x: 149, y: 174, text: 'The grammar school. It charges no fees.' },
 			{ status: 'new', x: 356, y: 132, text: 'Woollen cloth hung out to dry.' },
-			{ status: 'changed', x: 107, y: 120, text: 'The church. The rebuilding is finished.' }
+			{ status: 'changed', x: 94, y: 122, text: 'The church. The rebuilding is finished.' }
 		],
 		view: [
 			'The scaffolding is down, and the church is one of the finest in the north. Beside it is a new building: a grammar school, endowed in 1515 by Hugh Oldham, a local man who had become Bishop of Exeter. It teaches boys Latin and charges no fees.',
@@ -81,8 +81,8 @@ export const manchester: Stop[] = [
 		title: 'The College Is Closed',
 		since: 'The priests who ran the church have been turned out, and carts are taking their goods away.',
 		marks: [
-			{ status: 'changed', x: 76, y: 158, text: 'The college next to the church. The priests who lived there have been turned out.' },
-			{ status: 'changed', x: 107, y: 120, text: 'The church. Its silver and its statues have been taken.' },
+			{ status: 'changed', x: 65, y: 160, text: 'The college next to the church. The priests who lived there have been turned out.' },
+			{ status: 'changed', x: 94, y: 122, text: 'The church. Its silver and its statues have been taken.' },
 			{ status: 'new', x: 279, y: 158, text: 'A tall timber house by the market. It still exists, as a pub called the Old Wellington.' }
 		],
 		view: [
@@ -103,9 +103,9 @@ export const manchester: Stop[] = [
 		title: 'The Priests Come Back',
 		since: 'The priests are back and Catholic processions have started again. In 1557 a fever begins killing people.',
 		marks: [
-			{ status: 'changed', x: 76, y: 158, text: 'The college. The priests are back.' },
+			{ status: 'changed', x: 65, y: 160, text: 'The college. The priests are back.' },
 			{ status: 'new', x: 108, y: 178, text: 'A Catholic procession.' },
-			{ status: 'new', x: 44, y: 162, text: 'Graves from the fevers of 1557 to 1559.' }
+			{ status: 'new', x: 38, y: 165, text: 'Graves from the fevers of 1557 to 1559.' }
 		],
 		view: [
 			'Mary restores the college, and some of the old priests return to their old seats. Lancashire is pleased. This is one of the most Catholic counties in England and will go on being so, stubbornly, for generations.',
@@ -127,7 +127,7 @@ export const manchester: Stop[] = [
 		marks: [
 			{ status: 'new', x: 223, y: 184, text: 'An official measuring cloth and stamping it.' },
 			{ status: 'changed', x: 300, y: 168, text: 'The main street, longer again as trade grows.' },
-			{ status: 'changed', x: 107, y: 120, text: 'The church. The queen refounds its college in 1578.' }
+			{ status: 'changed', x: 94, y: 122, text: 'The church. The queen refounds its college in 1578.' }
 		],
 		view: [
 			'Manchester is making enough cloth for the government to worry about its quality. An Act of 1566 puts an official in the town to measure each piece and stamp it. The local reputation is for cloth that has been stretched until it looks longer than it is.',
@@ -147,7 +147,7 @@ export const manchester: Stop[] = [
 		title: 'A Famine, and Dr Dee',
 		since: 'The town is short of food, and hungry soldiers keep marching through on their way to Ireland.',
 		marks: [
-			{ status: 'changed', x: 76, y: 158, text: 'The college. It is in debt, and Dr John Dee is in charge of it.' },
+			{ status: 'changed', x: 65, y: 160, text: 'The college. It is in debt, and Dr John Dee is in charge of it.' },
 			{ status: 'new', x: 110, y: 174, text: 'Recruits marching to the war in Ireland.' }
 		],
 		view: [
@@ -172,7 +172,7 @@ export const manchester: Stop[] = [
 		title: 'Plague, Then a New Kind of Cloth',
 		since: 'Plague kills about a quarter of the town in 1605. Afterwards the weavers start using cotton.',
 		marks: [
-			{ status: 'new', x: 345, y: 130, text: 'Huts for people with plague, outside the town.' },
+			{ status: 'new', x: 340, y: 132, text: 'Huts for people with plague, outside the town.' },
 			{ status: 'new', x: 222, y: 184, text: 'Packhorses bringing bales of cotton.' }
 		],
 		view: [
@@ -194,7 +194,7 @@ export const manchester: Stop[] = [
 		since: 'The plague huts have gone, and merchants who buy and sell cloth have built bigger houses.',
 		marks: [
 			{ status: 'new', x: 331, y: 158, text: 'Merchants’ houses, larger and with more glass.' },
-			{ status: 'changed', x: 107, y: 120, text: 'The church. The king refounds its college in 1635.' },
+			{ status: 'changed', x: 94, y: 122, text: 'The church. The king refounds its college in 1635.' },
 			{ status: 'new', x: 216, y: 186, text: 'Packhorses leaving for London with finished cloth.' }
 		],
 		view: [
@@ -218,7 +218,7 @@ export const manchester: Stop[] = [
 		marks: [
 			{ status: 'new', x: 58, y: 174, text: 'A barricade across the bridge.' },
 			{ status: 'new', x: 166, y: 234, text: 'Royalist guns on the Salford bank, where you are standing.' },
-			{ status: 'new', x: 334, y: 138, text: 'Huts for people with plague again, in 1645.' }
+			{ status: 'new', x: 336, y: 136, text: 'Huts for people with plague again, in 1645.' }
 		],
 		view: [
 			'In July 1642, before the war has officially begun, a Royalist nobleman comes to seize the town’s gunpowder. In the scuffle a linen weaver called Richard Percival is shot dead. He is usually counted as the first casualty of the Civil War.',
@@ -243,7 +243,7 @@ export const manchester: Stop[] = [
 		title: 'A Free Library and a Member of Parliament',
 		since: 'The siege is long over. The old college is now a school and a free library.',
 		marks: [
-			{ status: 'changed', x: 76, y: 158, text: 'The old college. It is now Chetham’s: a school for poor boys and a free library.' },
+			{ status: 'changed', x: 65, y: 160, text: 'The old college. It is now Chetham’s: a school for poor boys and a free library.' },
 			{ status: 'new', x: 122, y: 182, text: 'Chetham’s schoolboys in their blue coats.' },
 			{ status: 'changed', x: 300, y: 168, text: 'The street, with the damage from the siege repaired.' }
 		],
@@ -266,7 +266,7 @@ export const manchester: Stop[] = [
 		since: 'The town is celebrating the king’s return. It has lost its MP, because Cromwell’s changes have been cancelled.',
 		marks: [
 			{ status: 'new', x: 210, y: 186, text: 'The town’s water supply, running with wine for the coronation.', below: true },
-			{ status: 'changed', x: 107, y: 120, text: 'The church. It has its bishops back.' },
+			{ status: 'changed', x: 94, y: 122, text: 'The church. It has its bishops back.' },
 			{ status: 'changed', x: 300, y: 168, text: 'The houses. They now fill the whole street.' }
 		],
 		view: [
@@ -355,8 +355,8 @@ export const manchester: Stop[] = [
 		since: 'A mob has wrecked the Dissenters’ chapel. New streets are spreading behind it.',
 		marks: [
 			{ status: 'changed', x: 358, y: 170, text: 'The Dissenters’ chapel, wrecked by a mob in June 1715.' },
-			{ status: 'new', x: 164, y: 150, text: 'A second row of brick houses.' },
-			{ status: 'still', x: 380, y: 137, text: 'Cloth stretched out to dry and bleach.' }
+			{ status: 'new', x: 200, y: 150, text: 'A second row of brick houses.' },
+			{ status: 'still', x: 343, y: 128, text: 'Cloth stretched out to dry and bleach.' }
 		],
 		view: [
 			'In June 1715 a crowd shouting for the exiled Stuarts wrecks the Dissenters’ chapel. The government responds with the Riot Act, which lets magistrates use force on any crowd that hasn’t gone home within an hour of being told to.',
@@ -377,8 +377,8 @@ export const manchester: Stop[] = [
 		since: 'Boats can now reach the town from the sea, so there is a quay.',
 		marks: [
 			{ status: 'new', x: 340, y: 197, text: 'The quay. Boats now come up the river from Liverpool.' },
-			{ status: 'new', x: 223, y: 166, text: 'The Exchange, where cloth is bought and sold.' },
-			{ status: 'changed', x: 264, y: 166, text: 'The main street. It is now mostly brick.' }
+			{ status: 'new', x: 232, y: 166, text: 'The Exchange, where cloth is bought and sold.' },
+			{ status: 'changed', x: 250, y: 168, text: 'The main street. It is now mostly brick.' }
 		],
 		view: [
 			'By 1736 the rivers have been deepened and straightened so that boats can come all the way up from Liverpool. Until now nearly everything arrived by packhorse.',
@@ -427,7 +427,7 @@ export const manchester: Stop[] = [
 		marks: [
 			{ status: 'new', x: 389, y: 190, text: 'A canal, with boats bringing coal.' },
 			{ status: 'new', x: 352, y: 166, text: 'Warehouses beside the water.' },
-			{ status: 'new', x: 172, y: 120, text: 'Smoke. Coal is now cheap enough for ordinary houses to burn.' }
+			{ status: 'new', x: 226, y: 130, text: 'Smoke. Coal is now cheap enough for ordinary houses to burn.' }
 		],
 		view: [
 			'The Duke of Bridgewater owns coal mines at Worsley, a few miles west. In 1761 he opens a canal to bring the coal towards Manchester, and by 1765 it reaches the edge of the town. One horse can pull a boatload that would have needed a long train of pack animals. The price of coal falls by about half.',
@@ -470,7 +470,7 @@ export const manchester: Stop[] = [
 		from: 1793,
 		reign: 'George III, at war with France',
 		title: 'Mills and Smoke',
-		since: 'Dozens of mills are working. The sky is brown with smoke and hardly any fields are left.',
+		since: 'Dozens of mills are working. The sky is full of smoke and hardly any fields are left.',
 		marks: [
 			{ status: 'new', x: 165, y: 108, text: 'Steam-powered cotton mills at Ancoats.' },
 			{ status: 'changed', x: 180, y: 50, text: 'The sky, permanently full of smoke.', below: true },
@@ -570,10 +570,10 @@ export const manchester: Stop[] = [
 		from: 1834,
 		reign: 'William IV and the young Victoria',
 		title: 'A City in Everything but Name',
-		since: 'It is evening, and the mills are still working.',
+		since: 'Mills and smoke fill the skyline, and the town finally has a council of its own.',
 		marks: [
-			{ status: 'still', x: 107, y: 120, text: 'The Collegiate Church, here since before 1485.' },
-			{ status: 'changed', x: 165, y: 108, text: 'The mills. They are lit up and still working in the evening.' },
+			{ status: 'still', x: 94, y: 122, text: 'The Collegiate Church, here since before 1485.' },
+			{ status: 'changed', x: 165, y: 108, text: 'The mills. A bell tells the people inside when to start and when to stop.' },
 			{ status: 'changed', x: 200, y: 222, text: 'The river. It is black with waste from the mills and dye works.' }
 		],
 		view: [

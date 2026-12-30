@@ -223,7 +223,7 @@ export const village: Stop[] = [
 		marks: [
 			{ status: 'new', x: 190, y: 200, text: 'Soldiers living in the villagers’ houses.' },
 			{ status: 'gone', x: 150, y: 186, text: 'The maypole. Parliament has banned it.' },
-			{ status: 'changed', x: 306, y: 132, text: 'A plough team down to two oxen. The army took the horses.' }
+			{ status: 'changed', x: 170, y: 130, text: 'A plough team down to two oxen. The army took the horses.' }
 		],
 		view: [
 			'Soldiers are camped in the village, and this month they belong to Parliament. Last winter it was the king’s men. Both sides sleep in people’s houses, take the horses and pay with a piece of paper. Naseby, where the king loses the war in June 1645, is less than a day’s ride north.',

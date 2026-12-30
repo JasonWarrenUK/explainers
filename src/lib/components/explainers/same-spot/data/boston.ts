@@ -34,7 +34,7 @@ export const boston: Stop[] = [
 		title: 'A Sail on the Horizon',
 		since: 'European ships now pass each summer and stop to trade. On land little has changed.',
 		marks: [
-			{ status: 'new', x: 372, y: 182, text: 'A European ship, seen for a few days each summer.' },
+			{ status: 'new', x: 262, y: 188, text: 'A European ship, seen for a few days each summer.' },
 			{ status: 'still', x: 108, y: 158, text: 'The houses and fields.' }
 		],
 		view: [
@@ -157,7 +157,7 @@ export const boston: Stop[] = [
 		marks: [
 			{ status: 'new', x: 104, y: 212, text: 'Boats taking Native Christians to Deer Island.' },
 			{ status: 'new', x: 330, y: 166, text: 'Refugees from burned towns, camped on the Common.' },
-			{ status: 'new', x: 322, y: 204, text: 'A ship taking captives to be sold in the Caribbean.' }
+			{ status: 'new', x: 272, y: 210, text: 'A ship taking captives to be sold in the Caribbean.' }
 		],
 		view: [
 			'In June 1675 the Wampanoag leader Metacom goes to war to stop the English taking his people’s land. Refugees from burned towns are camping in Boston. The boats are carrying Native people who are on Boston’s side: Christians from the praying towns. In October 1675 the colony rounds up about 500 of them and leaves them on Deer Island in the harbour for the winter, with almost no food or shelter. Hundreds die.',
@@ -320,7 +320,7 @@ export const boston: Stop[] = [
 		title: 'Warships in the Harbour',
 		since: 'The king’s warships are in the harbour and his soldiers are camped on the Common.',
 		marks: [
-			{ status: 'new', x: 288, y: 210, text: 'Royal Navy warships.' },
+			{ status: 'new', x: 281, y: 218, text: 'Royal Navy warships.' },
 			{ status: 'still', x: 57, y: 188, text: 'Griffin’s Wharf, scene of the Boston Tea Party in December 1773.' },
 			{ status: 'new', x: 326, y: 166, text: 'Soldiers’ tents on the Common.' },
 			{ status: 'still', x: 179, y: 148, text: 'The Town House. The Boston Massacre of 1770 happens just outside.' }
@@ -345,7 +345,7 @@ export const boston: Stop[] = [
 		since: 'The British burned Charlestown in June 1775. In March 1776 they give up Boston and sail away.',
 		marks: [
 			{ status: 'changed', x: 56, y: 232, text: 'Charlestown, where you are standing. The British burned it in June 1775.' },
-			{ status: 'changed', x: 320, y: 204, text: 'The British fleet. It is leaving, in March 1776.' },
+			{ status: 'changed', x: 332, y: 213, text: 'The British fleet. It is leaving, in March 1776.' },
 			{ status: 'changed', x: 336, y: 168, text: 'The Common, dug up for trenches.' }
 		],
 		view: [
