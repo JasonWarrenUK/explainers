@@ -16,22 +16,31 @@
 	let { d, back, season, persona, onUnpin }: Props = $props();
 
 	let sph = $derived(d.sphere);
+	let isHome = $derived(d.id === "surrentum");
 </script>
 
 <div class="reading">
 	<div class="reading-head">
 		<p class="reading-kicker">{sph === null ? "Unreachable as set" : `Sphere ${sph} · ${SPHERES[sph].name}`}</p>
-		{#if onUnpin && d.id !== "surrentum"}
+		{#if onUnpin && !isHome}
 			<button type="button" class="unpin" onclick={onUnpin}>Unpin</button>
 		{/if}
 	</div>
 	<h3>{d.name}</h3>
-	<p class="reading-modern">{d.modern}{#if d.port}<span> · landing at {d.port.label}</span>{/if}</p>
-	<dl class="facts">
-		<div><dt>Straight line</dt><dd>{formatKm(d.km)}</dd></div>
-		<div><dt>{back ? "Return" : "One way"}</dt><dd>{formatDays(d.days)}</dd></div>
-		<div><dt>By route</dt><dd>{d.routeKm ? formatKm(d.routeKm) : "—"}</dd></div>
-	</dl>
+	<p class="reading-modern">
+		{#if isHome}
+			Now {d.modern}. Every distance on the chart is measured from here.
+		{:else}
+			{d.modern}{#if d.port}{" · "}landing at {d.port.label}{/if}
+		{/if}
+	</p>
+	{#if !isHome}
+		<dl class="facts">
+			<div><dt>Straight line</dt><dd>{formatKm(d.km)}</dd></div>
+			<div><dt>{back ? "Return" : "One way"}</dt><dd>{formatDays(d.days)}</dd></div>
+			<div><dt>By route</dt><dd>{d.routeKm ? formatKm(d.routeKm) : "—"}</dd></div>
+		</dl>
+	{/if}
 	{#if d.shut}
 		<p class="flag flag-shut">
 			No route open. {season === "winter"
