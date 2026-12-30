@@ -209,7 +209,7 @@ export function stones(
 	return rect(x, y, w, rows * height, dark(colour, 0.42)) + laid.map((d, k) => path(d, tones[k])).join('');
 }
 export const dryWall = (x: number, y: number, w: number, colour = '#b5a382'): string =>
-	cast(x + 4, y, w - 4, 14) +
+	cast({ x, y, w, length: 14 }) +
 	stones(x, y - 16, w, 4, 4, colour) +
 	stones(x, y - 20.4, w, 1, 4.4, lit(colour, 0.15), 6);
 

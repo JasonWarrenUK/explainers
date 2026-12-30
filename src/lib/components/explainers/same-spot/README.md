@@ -41,6 +41,20 @@ Changed in the rebuild:
   (`depth` in `scenes/picture.ts`) and is painted in that order, whatever order
   it is written in. A crowd, a wood or anything else that things can stand in the
   middle of goes in with `scatter`, which splits it by distance.
+- Anything standing on the ground has a shadow from `cast`, given its footprint, so
+  the shadow starts along the foot of the front and of the shaded side. Things that
+  touch share one `cast`. A tower on the front of a church stands forward of it, or
+  its side wall hangs in the air.
+- Nothing on a slope is placed by eye. In the village, `along`, `slope` and `contour`
+  give the height of the land at any `x`, field boundaries are `Edge`s that the
+  strips, hedges and lanes share, and the turnpike's `verge` places its gate. On
+  Barbados, `onRoad` puts walkers on the road.
+- Check the feet of anything added or moved: on dry land in Boston (the water starts
+  at about 184), above 193 on Manchester's quay, and in the grass there, never in the
+  corn or a hedge. A roofless building has nothing for a chimney to stand on, so the
+  chimney goes down to the ground.
+- Cottages get bigger as they get nearer: about 0.84 at
+  the back of the green, 1 at the toll gate and 1.5 at the front.
 - The people drawn match who the text says was there. From 1740 about one in
   ten of the people drawn in Boston is Black; the original drew everybody white.
 - The numbers can be hidden, from date to date and place to place, so the picture

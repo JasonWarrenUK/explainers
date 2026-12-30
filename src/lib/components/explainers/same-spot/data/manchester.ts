@@ -35,7 +35,7 @@ export const manchester: Stop[] = [
 		since: 'The church is finished, and there is a free school beside it.',
 		marks: [
 			{ status: 'new', x: 149, y: 174, text: 'The grammar school. It charges no fees.' },
-			{ status: 'new', x: 356, y: 132, text: 'Woollen cloth hung out to dry.' },
+			{ status: 'new', x: 362, y: 125, text: 'Woollen cloth hung out to dry.' },
 			{ status: 'changed', x: 94, y: 122, text: 'The church. The rebuilding is finished.' }
 		],
 		view: [
@@ -104,7 +104,7 @@ export const manchester: Stop[] = [
 		since: 'The priests are back and Catholic processions have started again. In 1557 a fever begins killing people.',
 		marks: [
 			{ status: 'changed', x: 65, y: 160, text: 'The college. The priests are back.' },
-			{ status: 'new', x: 108, y: 178, text: 'A Catholic procession.' },
+			{ status: 'new', x: 136, y: 176, text: 'A Catholic procession.' },
 			{ status: 'new', x: 38, y: 165, text: 'Graves from the fevers of 1557 to 1559.' }
 		],
 		view: [
@@ -172,7 +172,7 @@ export const manchester: Stop[] = [
 		title: 'Plague, Then a New Kind of Cloth',
 		since: 'Plague kills about a quarter of the town in 1605. Afterwards the weavers start using cotton.',
 		marks: [
-			{ status: 'new', x: 340, y: 132, text: 'Huts for people with plague, outside the town.' },
+			{ status: 'new', x: 373, y: 124, text: 'Huts for people with plague, outside the town.' },
 			{ status: 'new', x: 222, y: 184, text: 'Packhorses bringing bales of cotton.' }
 		],
 		view: [
@@ -216,9 +216,9 @@ export const manchester: Stop[] = [
 		title: 'The First Man Killed',
 		since: 'The town is under siege. The king’s guns are on your side of the river.',
 		marks: [
-			{ status: 'new', x: 58, y: 174, text: 'A barricade across the bridge.' },
+			{ status: 'new', x: 58, y: 169, text: 'A barricade across the bridge.' },
 			{ status: 'new', x: 166, y: 234, text: 'Royalist guns on the Salford bank, where you are standing.' },
-			{ status: 'new', x: 336, y: 136, text: 'Huts for people with plague again, in 1645.' }
+			{ status: 'new', x: 373, y: 124, text: 'Huts for people with plague again, in 1645.' }
 		],
 		view: [
 			'In July 1642, before the war has officially begun, a Royalist nobleman comes to seize the town’s gunpowder. In the scuffle a linen weaver called Richard Percival is shot dead. He is usually counted as the first casualty of the Civil War.',
@@ -356,7 +356,7 @@ export const manchester: Stop[] = [
 		marks: [
 			{ status: 'changed', x: 358, y: 170, text: 'The Dissenters’ chapel, wrecked by a mob in June 1715.' },
 			{ status: 'new', x: 200, y: 150, text: 'A second row of brick houses.' },
-			{ status: 'still', x: 343, y: 128, text: 'Cloth stretched out to dry and bleach.' }
+			{ status: 'still', x: 362, y: 125, text: 'Cloth stretched out to dry and bleach.' }
 		],
 		view: [
 			'In June 1715 a crowd shouting for the exiled Stuarts wrecks the Dissenters’ chapel. The government responds with the Riot Act, which lets magistrates use force on any crowd that hasn’t gone home within an hour of being told to.',

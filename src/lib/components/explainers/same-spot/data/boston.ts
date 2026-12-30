@@ -83,9 +83,9 @@ export const boston: Stop[] = [
 		since: 'English settlers arrived in 1630 and built Boston on Massachusett land. The picture shows it in about 1640.',
 		marks: [
 			{ status: 'new', x: 151, y: 152, text: 'The meeting house, used for worship and for government.' },
-			{ status: 'new', x: 88, y: 120, text: 'A windmill, moved here in 1632.' },
+			{ status: 'new', x: 98, y: 123, text: 'A windmill, moved here in 1632.' },
 			{ status: 'new', x: 272, y: 74, text: 'The beacon that gives Beacon Hill its name.' },
-			{ status: 'new', x: 316, y: 170, text: 'Cows on the Common.' }
+			{ status: 'new', x: 330, y: 168, text: 'Cows on the Common.' }
 		],
 		view: [
 			'A clergyman called William Blackstone moves here alone in about 1625, with his books and an orchard. In 1630 he invites a group of sick, thirsty settlers from across the river to share his spring. They thank him, name the place Boston after a town in Lincolnshire and leave him only fifty acres of it. He sells up and leaves within five years.',
@@ -156,7 +156,7 @@ export const boston: Stop[] = [
 		since: 'It is wartime. Refugees are coming in and Native prisoners are being taken out.',
 		marks: [
 			{ status: 'new', x: 104, y: 212, text: 'Boats taking Native Christians to Deer Island.' },
-			{ status: 'new', x: 330, y: 166, text: 'Refugees from burned towns, camped on the Common.' },
+			{ status: 'new', x: 344, y: 166, text: 'Refugees from burned towns, camped on the Common.' },
 			{ status: 'new', x: 272, y: 210, text: 'A ship taking captives to be sold in the Caribbean.' }
 		],
 		view: [
@@ -184,7 +184,7 @@ export const boston: Stop[] = [
 		since: 'A royal governor has arrived with soldiers, a fort and an Anglican church.',
 		marks: [
 			{ status: 'new', x: 205, y: 176, text: 'The governor’s soldiers on the quay.' },
-			{ status: 'new', x: 36, y: 130, text: 'A fort on Fort Hill.' },
+			{ status: 'new', x: 34, y: 133, text: 'A fort on Fort Hill.' },
 			{ status: 'new', x: 246, y: 160, text: 'King’s Chapel, the first Church of England building here.' }
 		],
 		view: [
@@ -273,7 +273,7 @@ export const boston: Stop[] = [
 		since: 'The skyline has filled up with steeples. This is the biggest town in British America.',
 		marks: [
 			{ status: 'changed', x: 186, y: 136, text: 'The skyline. More than a dozen churches now have steeples or towers. A few are shown.' },
-			{ status: 'changed', x: 66, y: 176, text: 'The shipyards. Boston builds more ships than anywhere else in the colonies.' },
+			{ status: 'changed', x: 105, y: 176, text: 'The shipyards. Boston builds more ships than anywhere else in the colonies.' },
 			{ status: 'new', x: 294, y: 174, text: 'A distillery, turning Caribbean molasses into rum.' }
 		],
 		view: [

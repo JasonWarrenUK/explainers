@@ -68,6 +68,25 @@ export function outline(points: number[]): string {
 	for (let i = 0; i < points.length; i += 2) d += `${i ? 'L' : 'M'}${n(points[i])} ${n(points[i + 1])}`;
 	return `${d}z`;
 }
+/**
+ * How high a curve is at `x`. The curve is start, control, end, control, end… and
+ * runs left to right, so anything on a slope can be stood on it.
+ */
+export function along(curve: number[], x: number): number {
+	let i = 0;
+	while (i + 6 < curve.length && x > curve[i + 4]) i += 4;
+	const [fromX, fromY, viaX, viaY, toX, toY] = curve.slice(i, i + 6);
+	const bend = fromX - 2 * viaX + toX;
+	const run = viaX - fromX;
+	const t =
+		Math.abs(bend) < 1e-6
+			? (x - fromX) / (2 * run)
+			: (Math.sqrt(Math.max(0, run * run + bend * (x - fromX))) - run) / bend;
+	return fromY * (1 - t) ** 2 + 2 * viaY * t * (1 - t) + toY * t * t;
+}
+
+/** The same, left open, for a line. */
+export const trail = (points: number[]): string => outline(points).slice(0, -1);
 export const box = (x: number, y: number, w: number, h: number): string =>
 	`M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
 export const disc = (x: number, y: number, r: number): string =>
@@ -82,10 +101,48 @@ export const poly = (points: number[], fill: string, attributes = ''): string =>
 export const at = (x: number, y: number, scale: number, body: string, turn = 0): string =>
 	`<g transform="translate(${n(x)} ${n(y)})${turn ? ` rotate(${n(turn)})` : ''} scale(${Math.round(scale * 100) / 100})">${body}</g>`;
 
-/** The shadow of something standing on the ground. */
-export const cast = (x: number, y: number, w: number, length: number, opacity = 0.26): string =>
-	poly(
-		[x, y, x + w, y, x + w + length, y + length * 0.16, x + length * 0.5, y + length * 0.16],
+/** How far the foot of a side wall climbs the picture as it runs back. */
+export const rise = (side: number): number => side * 0.28;
+
+/** Where something meets the ground, and how far its shadow reaches. */
+export interface Footprint {
+	/** Front left corner, then the width of the front. */
+	x: number;
+	y: number;
+	w: number;
+	/** How far the shaded side runs back. */
+	side?: number;
+	length: number;
+}
+/**
+ * The shadow of something standing on the ground. It starts along the foot of the
+ * front and of the shaded side, so no lit ground shows between a wall and its shadow.
+ * Things that touch go in together, or their shadows would darken each other.
+ */
+export const cast = (...standing: Footprint[]): string =>
+	path(
+		standing
+			.map(({ x, y, w, side = 0, length }) => {
+				const front = x + w;
+				const back = front + side;
+				const top = y - rise(side);
+				const drop = length * 0.16;
+				return outline([
+					x,
+					y,
+					front,
+					y,
+					back,
+					top,
+					back + length,
+					top + drop,
+					front + length,
+					y + drop,
+					x + length,
+					y + drop
+				]);
+			})
+			.join(''),
 		SHADE,
-		`opacity="${opacity}"`
+		'opacity=".26"'
 	);
