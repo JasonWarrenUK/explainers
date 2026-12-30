@@ -68,6 +68,25 @@ export function outline(points: number[]): string {
 	for (let i = 0; i < points.length; i += 2) d += `${i ? 'L' : 'M'}${n(points[i])} ${n(points[i + 1])}`;
 	return `${d}z`;
 }
+/**
+ * How high a curve is at `x`. The curve is start, control, end, control, end… and
+ * runs left to right, so anything on a slope can be stood on it.
+ */
+export function along(curve: number[], x: number): number {
+	let i = 0;
+	while (i + 6 < curve.length && x > curve[i + 4]) i += 4;
+	const [fromX, fromY, viaX, viaY, toX, toY] = curve.slice(i, i + 6);
+	const bend = fromX - 2 * viaX + toX;
+	const run = viaX - fromX;
+	const t =
+		Math.abs(bend) < 1e-6
+			? (x - fromX) / (2 * run)
+			: (Math.sqrt(Math.max(0, run * run + bend * (x - fromX))) - run) / bend;
+	return fromY * (1 - t) ** 2 + 2 * viaY * t * (1 - t) + toY * t * t;
+}
+
+/** The same, left open, for a line. */
+export const trail = (points: number[]): string => outline(points).slice(0, -1);
 export const box = (x: number, y: number, w: number, h: number): string =>
 	`M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
 export const disc = (x: number, y: number, r: number): string =>

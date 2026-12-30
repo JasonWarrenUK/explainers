@@ -150,7 +150,7 @@ export const village: Stop[] = [
 		title: 'The Armada, Then Four Failed Harvests',
 		since: 'The Spanish Armada has come and gone. After it, four harvests in a row have failed.',
 		marks: [
-			{ status: 'new', x: 60, y: 68, text: 'The beacon. It was lit in July 1588 to warn that the Armada had been sighted.', below: true },
+			{ status: 'new', x: 60, y: 58, text: 'The beacon. It was lit in July 1588 to warn that the Armada had been sighted.', below: true },
 			{ status: 'changed', x: 318, y: 128, text: 'The corn, ruined by rain.' },
 			{ status: 'new', x: 228, y: 190, text: 'Beggars on the road, looking for food or work.' }
 		],
@@ -177,7 +177,7 @@ export const village: Stop[] = [
 		title: 'Breaking Down the Hedges',
 		since: 'Villagers are tearing down the hedge that the squire planted a century ago.',
 		marks: [
-			{ status: 'new', x: 62, y: 122, text: 'Villagers digging up the squire’s hedge.' },
+			{ status: 'new', x: 62, y: 110, text: 'Villagers digging up the squire’s hedge.' },
 			{ status: 'new', x: 22, y: 180, text: 'A cottage built on the edge of the common by people with no land.' }
 		],
 		view: [
@@ -432,7 +432,7 @@ export const village: Stop[] = [
 		title: 'A Man With a Measuring Chain',
 		since: 'A surveyor is measuring the shared fields, because the landowners want to divide them up.',
 		marks: [
-			{ status: 'new', x: 162, y: 128, text: 'A surveyor measuring the open fields.' },
+			{ status: 'new', x: 168, y: 128, text: 'A surveyor measuring the open fields.' },
 			{ status: 'changed', x: 248, y: 222, text: 'Heavy waggons on the toll road, taking corn to bigger towns.' },
 			{ status: 'still', x: 58, y: 206, text: 'The common. Everyone can still use it.' }
 		],
@@ -534,7 +534,7 @@ export const village: Stop[] = [
 		since: 'A threshing machine is doing the winter work that used to keep families fed.',
 		marks: [
 			{ status: 'new', x: 140, y: 176, text: 'A threshing machine, driven by two horses walking in a circle.' },
-			{ status: 'new', x: 291, y: 176, text: 'The Methodist chapel.' },
+			{ status: 'new', x: 311, y: 178, text: 'The Methodist chapel.' },
 			{ status: 'changed', x: 40, y: 180, text: 'The cottages. Each is now split between two or more families.' }
 		],
 		view: [
@@ -582,7 +582,7 @@ export const village: Stop[] = [
 		title: 'The Big Building Up the Road',
 		since: 'A workhouse has been built a few miles off, and people are leaving the village.',
 		marks: [
-			{ status: 'new', x: 52, y: 78, text: 'The union workhouse, a few miles away on the far hill.', below: true },
+			{ status: 'new', x: 98, y: 66, text: 'The union workhouse, a few miles away on the far hill.', below: true },
 			{ status: 'changed', x: 150, y: 122, text: 'The hedges. After sixty years they have full-grown trees in them.' },
 			{ status: 'new', x: 250, y: 214, text: 'A family leaving with their belongings.' }
 		],

@@ -10,6 +10,7 @@ import { beast, cart, person, soldier, wheel } from './figures';
 import { grass, hedge, oak, sheep, tree } from './nature';
 import { farHills, flames, Picture, smoke, type Placed } from './picture';
 import {
+	along,
 	arch,
 	at,
 	box,
@@ -23,37 +24,92 @@ import {
 	material,
 	mix,
 	n,
+	outline,
 	path,
 	poly,
 	range,
 	rect,
 	seeded,
-	SHADE
+	SHADE,
+	trail
 } from './primitives';
 
 const RIPE = '#e3c25f';
 const RUINED = '#a99a68';
 const PASTURE = '#93b765';
 
-/* The hill the fields lie on: its skyline and the lane along its foot. */
+/* The lie of the land, so that things on a slope can be stood on it: the far
+   hill's skyline, the skyline of the hill the fields are on, and its foot. */
+const FAR_HILL = [0, 96, 80, 62, 190, 80, 300, 98, 400, 66];
+const SKYLINE = [0, 108, 110, 82, 230, 100, 350, 118, 400, 94];
+const FOOT = [0, 158, 200, 146, 400, 156];
 const HILL = 'M0 108Q110 82 230 100T400 94V168H0z';
-/** Strips of the open fields: long, thin and slightly curved, each somebody's. */
-function strips(
-	x: number,
-	w: number,
-	top: number,
-	bottom: number,
-	lean: number,
-	colours: string[],
-	count: number
-): string {
+/** A height on the fields' hill: 0 on the skyline, 1 at the foot. */
+const slope = (x: number, down: number): number => along(SKYLINE, x) * (1 - down) + along(FOOT, x) * down;
+
+/** A boundary running down the hill: where it leaves the skyline and where it lands. */
+type Edge = readonly [top: number, bottom: number];
+const across = ([top, bottom]: Edge, down: number): number => top + (bottom - top) * down;
+/** The boundary's points, for a hedge or a lane. */
+const downhill = (edge: Edge, from: number, to: number, aside = 0): number[] =>
+	range(9).flatMap((k) => {
+		const down = from + ((to - from) * k) / 8;
+		const x = across(edge, down) + aside;
+		return [x, slope(x, down)];
+	});
+/** Points along the hill at one height. */
+const contour = (fromX: number, toX: number, down: number): number[] =>
+	range(9).flatMap((k) => {
+		const x = fromX + ((toX - fromX) * k) / 8;
+		return [x, slope(x, down)];
+	});
+
+/** A piece of the hill between two boundaries, from one height down to another. */
+interface Plot {
+	left: Edge;
+	right: Edge;
+	from: number;
+	to: number;
+}
+const between = ({ left, right }: Plot, share: number): Edge => [
+	left[0] + (right[0] - left[0]) * share,
+	left[1] + (right[1] - left[1]) * share
+];
+function plotOutline({ left, right, from, to }: Plot): string {
+	const reversed = (points: number[]): number[] =>
+		range(points.length / 2)
+			.reverse()
+			.flatMap((k) => points.slice(k * 2, k * 2 + 2));
+	return outline([
+		...contour(across(left, from), across(right, from), from),
+		...downhill(right, from, to),
+		...reversed(contour(across(left, to), across(right, to), to)),
+		...reversed(downhill(left, from, to))
+	]);
+}
+
+/* Boundaries lean away from the middle as they come down, as they would from here. */
+const WEST_END: Edge = [-20, -40];
+const WEST_HEDGE: Edge = [148, 140];
+const EAST_HEDGE: Edge = [282, 292];
+const EAST_END: Edge = [420, 450];
+const WEST_FIELD: Plot = { left: WEST_END, right: WEST_HEDGE, from: 0, to: 1.15 };
+const MIDDLE_FIELD: Plot = { left: WEST_HEDGE, right: EAST_HEDGE, from: 0, to: 1.15 };
+const EAST_FIELD: Plot = { left: EAST_HEDGE, right: EAST_END, from: 0, to: 1.15 };
+/* The squire's sheep pasture, at the top of the west field. */
+const SHEEPFOLD: Plot = { left: WEST_END, right: [78, 76], from: 0, to: 0.32 };
+
+/** Strips of the open fields: long and thin, each somebody's. */
+function strips(field: Plot, colours: string[], count: number): string {
 	const art = new Map<string, string>();
-	const step = w / count;
 	for (const k of range(count)) {
 		const colour = colours[k % colours.length];
-		const left = x + k * step;
-		const d = `M${n(left + lean)} ${top}h${n(step * 0.82)}Q${n(left + lean * 0.2 + step)} ${n((top + bottom) / 2)} ${n(left + step * 0.94)} ${bottom}h${n(-step * 0.94)}Q${n(left + lean * 0.2)} ${n((top + bottom) / 2)} ${n(left + lean)} ${top}z`;
-		art.set(colour, (art.get(colour) ?? '') + d);
+		const strip = {
+			...field,
+			left: between(field, k / count),
+			right: between(field, (k + 0.86) / count)
+		};
+		art.set(colour, (art.get(colour) ?? '') + plotOutline(strip));
 	}
 	return [...art]
 		.map(
@@ -68,56 +124,60 @@ function openFields(stage: number, ruined: boolean): string {
 	const second = ruined ? '#9c9166' : '#d6b250';
 	const beans = ruined ? '#8f9668' : '#a3b766';
 	const fallow = '#b08d62';
+	const fold = SHEEPFOLD.to;
 	return (
 		path(HILL, '#9fb765') +
-		strips(-10, 150, 78, 170, 24, [corn, second, beans, corn], 20) +
+		strips(WEST_FIELD, [corn, second, beans, corn], 20) +
 		/* One great field in three lies unsown. */
 		range(9)
 			.map((k) =>
 				path(
-					`M146 ${94 + k * 8.4}Q210 ${88 + k * 8.4} 282 ${99 + k * 8.4}v6.4Q210 ${94 + k * 8.4} 146 ${100 + k * 8.4}z`,
+					plotOutline({ ...MIDDLE_FIELD, from: k * 0.13, to: k * 0.13 + 0.1 }),
 					k % 2 ? fallow : lit(fallow, 0.14)
 				)
 			)
 			.join('') +
 		line(
 			range(9)
-				.map((k) => `M146 ${95.4 + k * 8.4}Q210 ${89.4 + k * 8.4} 282 ${100.4 + k * 8.4}`)
+				.map((k) =>
+					trail(contour(across(WEST_HEDGE, k * 0.13), across(EAST_HEDGE, k * 0.13), k * 0.13 + 0.03))
+				)
 				.join(''),
 			dark(fallow, 0.25),
 			0.5,
 			'opacity=".6"'
 		) +
-		strips(284, 130, 78, 170, 10, [second, corn, corn, beans], 16) +
-		hedge([143, 90, 150, 168], 0.9, 0.2) +
-		hedge([283, 97, 288, 168], 0.9, 0.2) +
+		strips(EAST_FIELD, [second, corn, corn, beans], 18) +
+		hedge(downhill(WEST_HEDGE, 0, 1.1), 0.9, 0.2) +
+		hedge(downhill(EAST_HEDGE, 0, 1.1), 0.9, 0.2) +
 		(stage >= -10
-			? path('M0 90H74V120H0z', '#8fb55f') +
-				path('M0 90H74V120H0z', material('ground')) +
-				hedge(stage === -4 ? [0, 120, 20, 120] : [0, 120, 74, 119, 74, 92], 1.7, 0.1) +
-				(stage === -4 ? hedge([54, 119, 74, 119, 74, 92], 1.7, 0.1) : '')
+			? path(plotOutline(SHEEPFOLD), '#8fb55f') +
+				path(plotOutline(SHEEPFOLD), material('ground')) +
+				(stage === -4
+					? hedge(contour(0, 20, fold), 1.7, 0.1) + hedge(contour(56, 76, fold), 1.7, 0.1)
+					: hedge(contour(0, 76, fold), 1.7, 0.1)) +
+				hedge(downhill(SHEEPFOLD.right, 0, fold), 1.7, 0.1)
 			: '')
 	);
 }
 
-/** After enclosure: ten hedged rectangles, each with one owner. */
-const CLOSES = [
-	[0, 70, 74, 62],
-	[76, 70, 84, 44],
-	[76, 114, 84, 56],
-	[0, 132, 74, 40],
-	[162, 70, 72, 42],
-	[162, 112, 72, 58],
-	[236, 70, 80, 56],
-	[236, 126, 80, 44],
-	[318, 70, 82, 44],
-	[318, 114, 82, 56]
-];
+/** After enclosure: a dozen hedged closes, each with one owner. */
+const CLOSE_HEDGES: Edge[] = [[82, 74], WEST_HEDGE, [222, 222], EAST_HEDGE, [345, 360]];
+const CLOSES: Plot[] = [0.5, 0.4, 0.42, 0.5, 0.4, 0.55].flatMap((split, k) => {
+	const left = CLOSE_HEDGES[k - 1] ?? WEST_END;
+	const right = CLOSE_HEDGES[k] ?? EAST_END;
+	return [
+		{ left, right, from: 0, to: split },
+		{ left, right, from: split, to: 1.15 }
+	];
+});
+const croppedCloses = (stage: number): number[] =>
+	stage === 9 ? [0, 1, 2, 4, 5, 7, 8, 11] : stage === 10 ? [0, 3, 4, 6, 8, 11] : [2, 5, 8, 11];
 function enclosedFields(stage: number): string {
-	const wheat = stage === 9 ? [0, 1, 3, 4, 5, 7, 8] : stage === 10 ? [0, 2, 4, 6, 8] : [1, 5, 8];
+	const wheat = croppedCloses(stage);
 	return (
 		path(HILL, PASTURE) +
-		CLOSES.map(([x, y, w, h], k) => {
+		CLOSES.map((close, k) => {
 			const cropped = wheat.includes(k);
 			const colour = cropped
 				? stage === 10
@@ -126,42 +186,57 @@ function enclosedFields(stage: number): string {
 						? RIPE
 						: '#e9cd6e'
 				: [PASTURE, '#a5c274', '#86ab5a'][k % 3];
-			const furrows = range(Math.floor(w / 6))
-				.map((i) => `M${x + i * 6 + 3} ${y}L${x + i * 6} ${y + h}`)
-				.join('');
+			const shape = plotOutline(close);
 			return (
-				rect(x, y, w, h, colour) +
+				path(shape, colour) +
 				(cropped
-					? rect(x, y, w, h, stage === 10 ? 'none' : material('corn')) +
-						line(furrows, dark(colour, 0.25), 0.4, 'opacity=".4"')
+					? path(shape, stage === 10 ? 'none' : material('corn')) +
+						line(
+							range(12)
+								.map((i) => trail(downhill(between(close, (i + 0.5) / 12), close.from, close.to)))
+								.join(''),
+							dark(colour, 0.25),
+							0.4,
+							'opacity=".4"'
+						)
 					: '')
 			);
 		}).join('') +
-		hedge([75, 78, 75, 168], 1.5) +
-		hedge([161, 80, 161, 160], 1.5) +
-		hedge([235, 90, 235, 165], 1.5) +
-		hedge([317, 88, 317, 165], 1.5) +
-		hedge([0, 132, 75, 131], 1.5) +
-		hedge([76, 114, 235, 112], 1.5) +
-		hedge([236, 126, 317, 125], 1.5) +
-		hedge([318, 114, 400, 113], 1.5)
+		CLOSES.filter(({ from }) => from > 0)
+			.map(({ left, right, from }) => hedge(contour(across(left, from), across(right, from), from), 1.5))
+			.join('') +
+		CLOSE_HEDGES.map((edge) => hedge(downhill(edge, 0, 1.1), 1.5)).join('')
 	);
 }
 
 /** Where the rain has laid the corn flat, and the water standing in it. */
-const flattened = (areas: number[][]): string => {
+const flattened = (plots: Plot[]): string => {
 	const random = seeded('rain');
 	let laid = '';
 	let pools = '';
-	for (const [x, y, w, h] of areas)
-		for (let k = 0; k < (w * h) / 60; k++) {
-			const px = x + random() * w;
-			const py = y + random() * h;
+	for (const plot of plots) {
+		const w = plot.right[0] - plot.left[0];
+		for (let k = 0; k < w * (Math.min(plot.to, 1) - plot.from); k++) {
+			const down = plot.from + 0.04 + random() * (plot.to - plot.from - 0.08);
+			const px = across(between(plot, 0.02 + random() * (0.96 - 12 / w)), down);
+			const py = slope(px, down);
 			laid += `M${n(px)} ${n(py)}q5-2.4 11 .4M${n(px + 1)} ${n(py + 1.4)}q5-2 10 .6`;
 			if (k % 4 === 0) pools += `M${n(px)} ${n(py + 3)}q5-1.6 10 0t-10 0z`;
 		}
+	}
 	return line(laid, '#75683f', 0.9, 'opacity=".75"') + path(pools, '#a9c7d0', 'opacity=".9"');
 };
+
+/* The edges of the turnpike, as x for a given y. */
+const verge = {
+	left: (y: number): number => along([160, 196, 212, 236, 250, 206], y),
+	right: (y: number): number => along([160, 204, 206, 262, 250, 272], y)
+};
+/** The common once it is fenced: along the hedge line, then down beside the road. */
+const FENCED_COMMON = `M0 201Q90 193 206 205L${range(9)
+	.map((k) => 206 + k * 5.5)
+	.map((y) => `${n(verge.left(y) - 3)} ${n(y)}`)
+	.join('L')}H0z`;
 
 function church(stage: number): string {
 	const stone = '#d6cfbc';
@@ -232,9 +307,11 @@ function manor(bricked: boolean): string {
 	);
 }
 
+/** The lane from the squire's park down to the village, beside the hedge and round behind the old manor. */
+const DRIVE = downhill(EAST_HEDGE, 0, 1.1, 3);
 const park = (): string =>
 	path('M276 103Q306 70 346 69T400 76V104Q340 96 276 103z', '#a4c281') +
-	line('M340 80Q336 90 312 100', '#e2d6b4', 1.4);
+	line(`M337.5 80Q337 91 310 97T${n(DRIVE[0])} ${n(DRIVE[1])}`, '#e2d6b4', 1.4);
 
 /** The squire's new house, half a mile off across its park. */
 function greatHouse(refaced: boolean): string {
@@ -351,11 +428,11 @@ const gorse = (x: number, y: number): string =>
 			.join(''),
 		'#f0cf3f'
 	);
-const geese = (): Placed[] =>
+const geese = (left: number): Placed[] =>
 	[
-		[130, 236],
-		[142, 241],
-		[124, 244]
+		[left + 6, 236],
+		[left + 18, 241],
+		[left, 244]
 	].map(([x, y]) => [
 		y + 3,
 		ellipse(x + 2, y + 3, 4.6, 0.8, SHADE, 'opacity=".25"') +
@@ -381,15 +458,20 @@ export function village(stage: number): Picture {
 		'far-hill',
 		farHills('M0 88Q90 50 200 70T400 54V170H0z', 'M0 96Q80 62 190 80T400 66V170H0z', '#a5c198')
 	);
-	if (wartime)
+	if (wartime) {
+		/* From just under the far skyline down to the fields, stopping short of the park. */
+		const top = range(9).flatMap((k) => [192 + k * 9.5, along(FAR_HILL, 192 + k * 9.5) + 2]);
+		const wheat = outline([...top, 270, 112, 188, 112]);
 		p.land(
 			'high-wheat',
 			84,
-			path('M190 81Q250 92 300 84V108H190z', RIPE) +
-				path('M190 81Q250 92 300 84V108H190z', material('corn')) +
-				hedge([190, 82, 245, 88.6, 300, 84], 0.8, 0.3),
+			path(wheat, RIPE) +
+				path(wheat, material('corn')) +
+				hedge(top, 0.8, 0.3) +
+				hedge([268, along(FAR_HILL, 268) + 2, 270, 112], 0.8, 0.3),
 			240
 		);
+	}
 	if (estate) {
 		p.land('park', 69, park(), 338);
 		p.stand('great-house', 338, 80, greatHouse(stage >= 10));
@@ -404,8 +486,10 @@ export function village(stage: number): Picture {
 			97,
 			line(
 				range(9)
-					.map((k) => `M${362 + k * 5} 97V91`)
-					.join('') + 'M361 93.4L402 90.6',
+					.map((k) => 362 + k * 5)
+					.map((x) => `M${x} ${n(along(SKYLINE, Math.min(x, 400)) - 1)}v-6`)
+					.join('') +
+					trail(range(9).flatMap((k) => [361 + k * 5, along(SKYLINE, Math.min(361 + k * 5, 400)) - 4.6])),
 				'#6b5138',
 				0.9
 			),
@@ -416,31 +500,47 @@ export function village(stage: number): Picture {
 		'wood',
 		366,
 		range(estate ? 6 : 9).map((k) => {
-			const y = 90 - (k % 2) * 3.4;
-			return [y, tree(estate ? 366 + k * 7 : 322 + k * 9.4, y, 0.85, 0.2, '#4f7d3c')];
+			/* Part of the way down from the far skyline, or just inside the park fence. */
+			const x = estate ? 366 + k * 7 : 322 + k * 9.4;
+			const edge = along(SKYLINE, Math.min(x, 400));
+			const y = (estate ? edge - 7 : along(FAR_HILL, x) * 0.6 + edge * 0.4) - (k % 2) * 3.4;
+			return [y, tree(x, y, 0.85, 0.2, '#4f7d3c')];
 		}),
 		{ planted: true }
 	);
 	p.stand('abbey', 146, 90, stage <= -10 ? abbey() : abbeyRuins());
 	if (stage === -5) {
+		/* On the crest, its three feet where the ground is. */
+		const ground = (x: number): number => along(FAR_HILL, x) + 2.4;
+		const top = ground(60) - 14;
 		p.stand(
 			'beacon',
 			60,
-			90,
-			line('M60 90V74M56 90L60 78L64 90', '#5b452f', 1.4) +
-				poly([55, 74, 65, 74, 63, 79, 57, 79], '#3a3f47') +
-				flames(60, 75, 0.55)
+			ground(60),
+			poly(
+				[55, ground(55), 64, ground(64), 80, ground(80) + 1.6, 70, ground(70) + 2.6],
+				SHADE,
+				'opacity=".2"'
+			) +
+				line(
+					`M60 ${n(ground(60) + 0.6)}V${n(top)}M55.4 ${n(ground(55.4))}L60 ${n(top + 2)}L64.6 ${n(ground(64.6))}`,
+					'#5b452f',
+					1.4
+				) +
+				poly([55, top - 2, 65, top - 2, 63, top + 3, 57, top + 3], '#3a3f47') +
+				flames(60, top - 1, 0.55)
 		);
-		p.smoke('beacon-smoke', smoke(61, 62, 0.7, 0.55), 60);
+		p.smoke('beacon-smoke', smoke(61, top - 14, 0.7, 0.55), 60);
 	}
 	if (stage === 13)
 		p.stand(
 			'workhouse',
-			50,
-			92,
+			96,
+			79,
+			/* On the crest, where the ground is level enough to build. */
 			shell({
-				x: 34,
-				y: 90,
+				x: 80,
+				y: 78,
 				w: 34,
 				h: 10,
 				roof: 4,
@@ -450,8 +550,8 @@ export function village(stage: number): Picture {
 				covering: 'slate'
 			}) +
 				shell({
-					x: 47,
-					y: 90,
+					x: 93,
+					y: 78,
 					w: 8,
 					h: 15,
 					roof: 4,
@@ -461,30 +561,25 @@ export function village(stage: number): Picture {
 					covering: 'slate'
 				}) +
 				windows([
-					...row(36, 3.6, 3, 83, 1.8, 3),
-					...row(57, 3.6, 3, 83, 1.8, 3),
-					...row(49, 3.2, 2, 78, 1.6, 3)
+					...row(82, 3.6, 3, 71, 1.8, 3),
+					...row(103, 3.6, 3, 71, 1.8, 3),
+					...row(95, 3.2, 2, 66, 1.6, 3)
 				])
 		);
 
 	p.land(
 		'fields',
 		98,
-		`<clipPath id="same-spot-hill"><path d="${HILL}"/></clipPath><g clip-path="url(#same-spot-hill)">${enclosed ? enclosedFields(stage) : openFields(stage, ruined)}${
+		`<clipPath id="same-spot-hill"><path d="${HILL}"/></clipPath><g clip-path="url(#same-spot-hill)">${enclosed ? enclosedFields(stage) : openFields(stage, ruined)}${estate ? line(trail(DRIVE), '#e2d6b4', 1.8) : ''}${
 			ruined
 				? flattened(
 						stage === 10
-							? [
-									[0, 84, 68, 40],
-									[80, 118, 76, 34],
-									[164, 90, 66, 18],
-									[240, 96, 72, 24],
-									[322, 92, 74, 18]
-								]
+							? croppedCloses(stage).map((k) => CLOSES[k])
 							: [
-									[0, 92, 138, 60],
-									[288, 94, 108, 56]
-								].slice(stage >= -10 ? 0 : 1)
+									{ ...WEST_FIELD, from: SHEEPFOLD.to + 0.05 },
+									{ ...WEST_FIELD, left: [84, 82], to: SHEEPFOLD.to + 0.05 },
+									EAST_FIELD
+								]
 					)
 				: ''
 		}${rect(0, 80, 400, 90, material('ground'))}</g>`
@@ -494,13 +589,13 @@ export function village(stage: number): Picture {
 			'flock',
 			112,
 			[
-				[14, 110],
-				[30, 114],
-				[42, 105],
-				[60, 112],
-				[22, 102]
+				[14, 0.12],
+				[30, 0.21],
+				[42, 0.1],
+				[62, 0.2],
+				[50, 0.26]
 			]
-				.map(([x, y], k) => sheep(x, y, 1.1, k % 2 ? 1 : -1))
+				.map(([x, down], k) => sheep(x, slope(x, down), 1.1, k % 2 ? 1 : -1))
 				.join(''),
 			40
 		);
@@ -508,10 +603,10 @@ export function village(stage: number): Picture {
 		p.land(
 			'plough-team',
 			139,
-			beast(170, 136, '#8a4b32', 0.75) +
-				beast(183, 137, '#d8cbb0', 0.75) +
-				line('M163 131L154 136M156 136l-5 4', '#4a3626', 1.4) +
-				person(150, 140, '#6a4a3a', 0.72, undefined, { skirt: false }),
+			beast(172, 136, '#8a4b32', 0.75) +
+				beast(185, 137, '#d8cbb0', 0.75) +
+				line('M165 131L156 136M158 136l-5 4', '#4a3626', 1.4) +
+				person(152, 140, '#6a4a3a', 0.72, undefined, { skirt: false }),
 			168
 		);
 	if (enclosed) {
@@ -520,16 +615,17 @@ export function village(stage: number): Picture {
 			'hedgerow-trees',
 			200,
 			[
-				[60, 131],
-				[76, 144],
-				[140, 113],
-				[161, 128],
-				[182, 112],
-				[235, 122],
-				[290, 126],
-				[318, 130],
-				[386, 114]
-			].map(([x, y]) => [y, tree(x, y, grown, 0.08)]),
+				[46, 0.5],
+				[across(CLOSE_HEDGES[0], 0.75), 0.75],
+				[128, 0.4],
+				[across(WEST_HEDGE, 0.62), 0.62],
+				[176, 0.42],
+				[across(CLOSE_HEDGES[2], 0.3), 0.3],
+				[across(EAST_HEDGE, 0.3) - 1, 0.3],
+				[318, 0.4],
+				[across(CLOSE_HEDGES[4], 0.7), 0.7],
+				[386, 0.55]
+			].map(([x, down]) => [slope(x, down), tree(x, slope(x, down), grown, 0.08)]),
 			{ planted: true }
 		);
 		p.land(
@@ -693,11 +789,11 @@ export function village(stage: number): Picture {
 	if (stage >= 11)
 		p.stand(
 			'methodist-chapel',
-			291,
-			190,
+			311,
+			193,
 			shell({
-				x: 277,
-				y: 189,
+				x: 297,
+				y: 192,
 				w: 27,
 				h: 20,
 				roof: 9,
@@ -707,9 +803,9 @@ export function village(stage: number): Picture {
 				texture: 'brick',
 				covering: 'slate'
 			}) +
-				windows(row(280, 16.6, 2, 173, 4.6, 9), { round: true, bars: '#efe6d3', sill: '#dccfb4' }) +
-				path(arch(287.6, 177, 6, 12), '#3b2f28') +
-				rect(286, 172.4, 9, 2, '#e7dcc4')
+				windows(row(300, 16.6, 2, 176, 4.6, 9), { round: true, bars: '#efe6d3', sill: '#dccfb4' }) +
+				path(arch(307.6, 180, 6, 12), '#3b2f28') +
+				rect(306, 175.4, 9, 2, '#e7dcc4')
 		);
 
 	const turnpike = stage >= 6;
@@ -734,21 +830,29 @@ export function village(stage: number): Picture {
 		230
 	);
 	if (turnpike) {
-		p.near('toll-house', 208, cottage(276, 207, 0.62, true), 272, 208);
+		p.near('toll-house', 209, cottage(271, 209, 1, true), 271, 209);
+		/* The gate shuts the whole road: a post on each verge. */
+		const left = verge.left(206) - 1.4;
+		const right = verge.right(206) + 1.4;
 		p.near(
 			'toll-gate',
 			207,
-			line('M218 206V191M254 206V191', '#5b452f', 2.4) +
-				path(box(219, 195, 34, 1.8) + box(219, 201, 34, 1.6), '#fbf7ec') +
-				line('M220 202L252 195', '#fbf7ec', 1.2),
+			ellipse(left + 3, 206.4, 4.4, 0.8, SHADE, 'opacity=".25"') +
+				ellipse(right + 3, 206.4, 4.4, 0.8, SHADE, 'opacity=".25"') +
+				line(`M${n(left)} 206V191M${n(right)} 206V191`, '#5b452f', 2.4) +
+				path(
+					box(left + 1, 195, right - left - 2, 1.8) + box(left + 1, 201, right - left - 2, 1.6),
+					'#fbf7ec'
+				) +
+				line(`M${n(left + 2)} 202L${n(right - 2)} 195`, '#fbf7ec', 1.2),
 			234,
 			207
 		);
 	}
 	if (stage >= 6)
 		for (const k of range(stage < 9 ? 2 : stage < 11 ? 3 : 4))
-			p.stand(`common-edge-${k}`, 16 + k * 24, 188, cottage(17 + k * 24, 187, 0.72, stage >= 9, true));
-	else if (stage >= -4) p.stand('squatters', 22, 188, cottage(22, 187, 0.62));
+			p.stand(`common-edge-${k}`, 17 + k * 28, 188, cottage(17 + k * 28, 187, 0.94, stage >= 9, true));
+	else if (stage >= -4) p.stand('squatters', 22, 188, cottage(22, 187, 0.86));
 
 	/* The common, until it is somebody's. */
 	if (!enclosed) {
@@ -756,7 +860,14 @@ export function village(stage: number): Picture {
 		p.scatter(
 			'gorse',
 			100,
-			range(6).map((k) => [237 - (k % 2) * 11, gorse(12 + k * 33, 237 - (k % 2) * 11)]),
+			/* Clear of the animals, which never wade into it. */
+			[
+				[14, 237],
+				[38, 231],
+				[76, 241],
+				[178, 239],
+				[197, 230]
+			].map(([x, y]) => [y, gorse(x, y)]),
 			{ near: true }
 		);
 		p.scatter(
@@ -765,7 +876,8 @@ export function village(stage: number): Picture {
 			[
 				[213, beast(56, 213, '#8a4b32', 1.15)],
 				...(stage === 6 ? [] : [[228, beast(104, 228, '#e4dac6', 1.05)] satisfies Placed]),
-				...geese()
+				/* They make room for the field preacher's crowd. */
+				...geese(stage === 6 ? 92 : 124)
 			],
 			{ near: true }
 		);
@@ -774,14 +886,12 @@ export function village(stage: number): Picture {
 		p.near(
 			'common',
 			193,
-			path('M0 201Q90 193 206 205L226 250H0z', crop) +
-				(wartime
-					? path('M0 201Q90 193 206 205L226 250H0z', material('corn'))
-					: grass(0, 200, 212, 50, '#83a550', 36)) +
+			path(FENCED_COMMON, crop) +
+				(wartime ? path(FENCED_COMMON, material('corn')) : grass(0, 200, 212, 50, '#83a550', 36)) +
 				line(
 					range(11)
 						.map((k) => `M${2 + k * 20} ${n(210 + (k > 5 ? (k - 5) * 1.2 : 0))}v-14`)
-						.join(''),
+						.join('') + 'M210 213v-10',
 					'#6b5138',
 					2
 				) +
@@ -792,7 +902,8 @@ export function village(stage: number): Picture {
 					: [
 							[50, 232],
 							[112, 238],
-							[150, 228],
+							/* Where the labourers gather. */
+							...(stage === 12 ? [] : [[150, 228]]),
 							[24, 243]
 						]
 							.map(([x, y], k) => sheep(x, y, 2.1, k % 2 ? 1 : -1))
@@ -902,7 +1013,7 @@ function events(p: Picture, stage: number): void {
 			'hedge-breakers',
 			48,
 			range(9).map((k) => {
-				const y = 126 + (k % 2) * 2.4;
+				const y = slope(22 + k * 5.4, SHEEPFOLD.to) + 3 + (k % 2) * 2.4;
 				return [
 					y,
 					person(22 + k * 5.4, y, ['#6a4a3a', '#3b3f52', '#5a5133'][k % 3], 0.75) +
@@ -1022,19 +1133,24 @@ function events(p: Picture, stage: number): void {
 		p.land(
 			'surveyors',
 			137,
-			person(148, 134, '#23242b', 1.15, undefined, { skirt: false, hat: 'cocked' }) +
-				person(178, 137, '#6a4a3a', 1.15, undefined, { skirt: false }) +
-				line('M154 134L156.6 125L159 134', '#5b452f', 0.8) +
-				rect(154.6, 122, 4.4, 2.6, '#b98a3c') +
-				line('M159 126L176 129', '#1b1f24', 0.6),
+			person(156, 134, '#23242b', 1.15, undefined, { skirt: false, hat: 'cocked' }) +
+				person(183, 137, '#6a4a3a', 1.15, undefined, { skirt: false }) +
+				line('M161 134L163.6 125L166 134', '#5b452f', 0.8) +
+				rect(161.6, 122, 4.4, 2.6, '#b98a3c') +
+				line('M166 125L181 129', '#1b1f24', 0.6),
 			162
 		);
 		p.near(
 			'waggon',
 			226,
-			cart(246, 226, '#e0c98c') +
-				path('M247 218Q250 206 256 206T266 218z', '#efe5cd') +
-				path('M257 206Q265 207 266 218H260z', '#b9ad92'),
+			at(
+				-4,
+				2,
+				1,
+				cart(246, 226, '#e0c98c') +
+					path('M247 218Q250 206 256 206T266 218z', '#efe5cd') +
+					path('M257 206Q265 207 266 218H260z', '#b9ad92')
+			),
 			248
 		);
 	}
@@ -1053,7 +1169,7 @@ function events(p: Picture, stage: number): void {
 			'road-gang',
 			228,
 			range(4).map((k) => {
-				const x = 212 + k * 11;
+				const x = 219 + k * 10;
 				const y = 228 + (k % 2) * 6;
 				return [
 					y,

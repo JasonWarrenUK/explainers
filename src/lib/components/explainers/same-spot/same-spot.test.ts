@@ -6,6 +6,7 @@ import { gloss } from './gloss';
 import { formatHash, parseHash } from './hash-state';
 import { drawCutOut, drawParts, drawScene, SKY } from './scenes';
 import { colonial, cottage, shell, timberHouse } from './scenes/buildings';
+import { along } from './scenes/primitives';
 import { search } from './search';
 import { eraBands, FIRST_YEAR, LAST_YEAR, stopAt, yearsFor } from './timeline';
 
@@ -97,6 +98,11 @@ describe('the four places', () => {
 			/* The wall comes down to the same corner, so it is in the drawing twice. */
 			expect(art.replaceAll(' -', '-').split(corner.replace(' -', '-')).length).toBeGreaterThan(2);
 		}
+	});
+
+	it('finds the height of a slope, so that things can be stood on it', () => {
+		const hill = [0, 100, 50, 50, 100, 100, 150, 150, 200, 100];
+		expect([0, 50, 100, 150, 200].map((x) => Math.round(along(hill, x)))).toEqual([100, 75, 100, 125, 100]);
 	});
 
 	it('leaves the sky out of the title page’s cut-outs', () => {

@@ -45,6 +45,11 @@ Changed in the rebuild:
   the shadow starts along the foot of the front and of the shaded side. Things that
   touch share one `cast`. A tower on the front of a church stands forward of it, or
   its side wall hangs in the air.
+- Nothing on a slope is placed by eye. In the village, `along`, `slope` and `contour`
+  give the height of the land at any `x`, field boundaries are `Edge`s that the
+  strips, hedges and lanes share, and the turnpike's `verge` places its gate.
+- Cottages get bigger as they get nearer: about 0.84 at
+  the back of the green, 1 at the toll gate and 1.5 at the front.
 - The people drawn match who the text says was there. From 1740 about one in
   ten of the people drawn in Boston is Black; the original drew everybody white.
 - The numbers can be hidden, from date to date and place to place, so the picture
