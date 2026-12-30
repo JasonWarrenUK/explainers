@@ -1,0 +1,103 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { placeIds, places } from './data/places';
+import { gloss } from './gloss';
+import { formatHash, parseHash } from './hash-state';
+import { drawScene } from './scenes';
+import { search } from './search';
+import { eraBands, FIRST_YEAR, LAST_YEAR, stopAt, yearsFor } from './timeline';
+
+const everyStop = placeIds.flatMap((place) => places[place].stops.map((stop) => ({ place, stop })));
+
+describe('the four places', () => {
+	it('has 87 stops, each place running forward from the first year', () => {
+		expect(everyStop).toHaveLength(87);
+		for (const id of placeIds) {
+			const years = yearsFor(id);
+			expect(years[0]).toBe(FIRST_YEAR);
+			expect(years).toEqual([...new Set(years)].sort((a, b) => a - b));
+			expect(years.at(-1)).toBeLessThanOrEqual(LAST_YEAR);
+		}
+	});
+
+	it.each(everyStop.map(({ place, stop }) => [`${place} ${stop.years}`, place, stop] as const))(
+		'%s draws, and keeps its marks inside the picture',
+		(_name, place, stop) => {
+			const art = drawScene(place, stop.stage);
+			expect(art).toMatch(/^</);
+			expect(art).not.toMatch(/undefined|NaN/);
+			expect(stop.marks.length).toBeGreaterThan(0);
+			for (const mark of stop.marks) {
+				expect(mark.x).toBeGreaterThanOrEqual(0);
+				expect(mark.x).toBeLessThanOrEqual(400);
+				expect(mark.y).toBeGreaterThanOrEqual(0);
+				expect(mark.y).toBeLessThanOrEqual(250);
+			}
+		}
+	);
+
+	it('draws something different at every stop', () => {
+		const pictures = everyStop.map(({ place, stop }) => drawScene(place, stop.stage));
+		expect(new Set(pictures).size).toBe(87);
+	});
+
+	it('only crosses to somewhere else', () => {
+		for (const { place, stop } of everyStop) expect(stop.crossing?.to).not.toBe(place);
+	});
+});
+
+describe('timeline', () => {
+	it('holds a stop until the next one starts', () => {
+		const [first, second] = places.boston.stops;
+		expect(stopAt('boston', second.from - 1)).toBe(first);
+		expect(stopAt('boston', second.from)).toBe(second);
+		expect(stopAt('boston', LAST_YEAR)).toBe(places.boston.stops.at(-1));
+	});
+
+	it('covers the whole strip with eras', () => {
+		for (const view of [...placeIds, 'all'] as const) {
+			const total = eraBands(yearsFor(view)).reduce((sum, band) => sum + band.width, 0);
+			expect(total).toBeCloseTo(1);
+		}
+	});
+});
+
+describe('address', () => {
+	it('survives a round trip for every stop', () => {
+		for (const { place, stop } of everyStop) {
+			const state = { view: place, year: stop.from };
+			expect(parseHash(formatHash(state))).toEqual(state);
+		}
+		expect(parseHash('#all-1700')).toEqual({ view: 'all', year: 1700 });
+	});
+
+	it.each(['', '#', '#big-questions', '#paris-1700', '#boston-', '#boston-abc'])('ignores %j', (hash) => {
+		expect(parseHash(hash)).toBeNull();
+	});
+});
+
+describe('words', () => {
+	it('loses nothing when it picks out glossary words', () => {
+		for (const { place, stop } of everyStop) {
+			const joined = gloss(stop.view, place).map((segments) => segments.map(({ text }) => text).join(''));
+			expect(joined).toEqual(stop.view);
+		}
+	});
+
+	it('searches all four places', () => {
+		const found = search('smallpox');
+		expect(new Set(found.map(({ place }) => place))).toEqual(new Set(['boston', 'barbados']));
+		expect(search('zzzz')).toEqual([]);
+	});
+});
+
+describe('tokens.css', () => {
+	it('is scoped to this explainer', () => {
+		/* Read from disk: a ?raw CSS import is empty under Vitest. */
+		const css = readFileSync(join(import.meta.dirname, 'styles/tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+		const selectors = [...css.matchAll(/([^{}]+)\{/g)].map(([, s]) => s.trim()).filter((s) => !s.startsWith('@'));
+		expect(selectors.length).toBeGreaterThan(3);
+		for (const selector of selectors) expect(selector).toContain(':has(.same-spot)');
+	});
+});
