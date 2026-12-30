@@ -110,7 +110,7 @@ export const explainers: ExplainerMeta[] = [
 		title: 'Same Spot, Different World',
 		strapline: 'How four places changed between 1485 and 1838',
 		blurb:
-			'Stand on the same hill in 1485 and in 1838 and nearly everything in front of you has changed. Were the people who lived there any better off? An English village, Manchester, Boston and Barbados, one reign at a time.',
+			'An English village, Manchester, Boston and Barbados, each drawn from one fixed spot at every date that changed it. Mills, wharves and sugar works go up. Who was better off for them?',
 		tags: ['history']
 	}
 ];

@@ -127,12 +127,13 @@
 			</p>
 		{/if}
 		<p>
-			You stand in one spot and watch it change, from the battle of Bosworth in 1485 to Victoria’s
-			coronation in 1838. Were the people who lived there any better off by the end?
+			In 1485 a day’s work bought an English labourer more food than it would for most of the next three
+			hundred years. By 1838 his descendants had chimneys, beds, cotton clothes and tea. Which of them was
+			better off?
 		</p>
 		<p>
-			Manchester, Boston, Barbados and the events are real. The village and the families are invented, from
-			evidence about real ones. Much of the Barbados story is about slavery, and it includes violence.
+			The village and the families are invented, based on evidence about real ones. The Barbados pages are
+			largely about slavery, and they include violence.
 		</p>
 		<button type="button" class="link" onclick={() => onopen('all')}>See all four at once</button>
 	</div>
