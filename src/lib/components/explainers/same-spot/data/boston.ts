@@ -80,7 +80,7 @@ export const boston: Stop[] = [
 		from: 1625,
 		reign: 'Charles I, before the Civil War',
 		title: 'English Settlers Build Boston',
-		since: 'English settlers arrived in 1630 and built Boston where the empty fields were. The picture shows it in about 1640.',
+		since: 'English settlers arrived in 1630 and built Boston on Massachusett land. The picture shows it in about 1640.',
 		marks: [
 			{ status: 'new', x: 151, y: 152, text: 'The meeting house, used for worship and for government.' },
 			{ status: 'new', x: 88, y: 120, text: 'A windmill, moved here in 1632.' },
@@ -92,7 +92,7 @@ export const boston: Stop[] = [
 			'What you can see by 1640 is a village of wooden houses around a plain meeting house, with a windmill, a warning beacon on the tallest hill and cows on the common. It could almost be the south Midlands. It is run by church members, and it does not tolerate disagreement.'
 		],
 		family: 'These are the Tews who left our English village: Nathaniel, Hannah and their children. Their house is timber with a big chimney, and colder than anything they have known. Hannah has eight children and six live to grow up, which would be remarkable in England. The water is cleaner and nobody is crowded together. The family owns the land that it works on.',
-		wider: 'In 1637 the settlers and their allies destroy the Pequot people of Connecticut and burn several hundred men, women and children in one fort. Some of the captives are shipped to the West Indies and sold. The same ship returns to Boston in February 1638 with the first enslaved Africans recorded here.',
+		wider: 'In 1637 the settlers and their Native allies make war on the Pequot people of Connecticut and burn several hundred men, women and children in one fort. Some of the captives are shipped to the West Indies and sold. The same ship returns to Boston in February 1638 with the first enslaved Africans recorded here.',
 		rule: 'A new English king, whose Church drives these people out. In 1625 there is one Englishman on the peninsula. By 1640 it is a town.',
 		turningPoint: {
 			title: '1630: The English Arrive to Stay',
@@ -161,14 +161,14 @@ export const boston: Stop[] = [
 		],
 		view: [
 			'In June 1675 the Wampanoag leader Metacom goes to war to stop the English taking his people’s land. Refugees from burned towns are camping in Boston. The boats are carrying Native people who are on Boston’s side: Christians from the praying towns. In October 1675 the colony rounds up about 500 of them and leaves them on Deer Island in the harbour for the winter, with almost no food or shelter. Hundreds die.',
-			'When the war ends, captives are sold as slaves to the West Indies and further. Metacom’s wife and nine-year-old son are thought to be among them. His head is put on a pole at Plymouth and left there for more than twenty years.'
+			'When the war ends, captives are sold into slavery in the West Indies and further away. Metacom’s wife and nine-year-old son are thought to be among them. His head is put on a pole at Plymouth and left there for more than twenty years.'
 		],
 		family: 'The Tews’ second son is killed at a river crossing in the west, and his mother now hates all Native people. For years she bought baskets from a Massachusett woman called Martha, a Christian who took no part in the war. Martha is sent to Deer Island in October and dies there in February.',
 		wider: 'In 1676 the Barbados assembly bans the import of Native captives from New England. It thinks that they are too dangerous.',
 		rule: 'The same king, and a war that England barely noticed.',
 		turningPoint: {
 			title: '1675: Metacom’s War',
-			text: 'In June 1675 the Wampanoag leader Metacom, whom the English call King Philip, goes to war to stop the loss of his people’s land. In proportion to population it is one of the deadliest wars ever fought in North America. About half the English towns in New England are attacked and a dozen are destroyed. Native losses are far worse. Afterwards there is no Native power left in southern New England that can say no.'
+			text: 'In June 1675 the Wampanoag leader Metacom, whom the English call King Philip, goes to war to stop the loss of his people’s land. In proportion to population it is one of the deadliest wars ever fought in North America. About half the English towns in New England are attacked and a dozen are destroyed. Native losses are far worse. Native people still live in southern New England afterwards, but no nation there can now stop the English taking land.'
 		},
 		crossing: { to: 'barbados', text: 'In Barbados that same year, the planters uncover a plot by enslaved Africans to take the island.' },
 		events: 'King Philip’s War',
@@ -255,7 +255,7 @@ export const boston: Stop[] = [
 		],
 		view: [
 			'HMS Seahorse comes in from Barbados in April 1721 with smallpox aboard. By the following February about half the town has caught it and 844 people are dead.',
-			'There is an answer, and it comes from an enslaved West African called Onesimus. He had told his owner, the minister Cotton Mather, that at home people were deliberately given a mild dose so that they never caught the real thing. A doctor tries it on nearly 300 people. About 2 per cent of them die, compared with about 15 per cent of those who catch it naturally. Somebody throws a bomb through Mather’s window.'
+			'There is an answer, and it comes from an enslaved West African called Onesimus. He had told Cotton Mather, the minister who enslaved him, that at home people were deliberately given a mild dose so that they never caught the real thing. A doctor tries it on nearly 300 people. About 2 per cent of them die, compared with about 15 per cent of those who catch it naturally. Somebody throws a bomb through Mather’s window.'
 		],
 		family: 'John Tew and his wife are asked whether they want their children deliberately given a mild dose of smallpox. They say no. The idea frightens them, and they don’t trust it because it comes from an enslaved African. Two of their four children die. The family next door says yes, is shouted at in the street and loses nobody.',
 		wider: 'New England outside the ports is a country of small farms. Most men own their land, there are no great estates and no lord of the manor to pay rent to.',
@@ -280,7 +280,7 @@ export const boston: Stop[] = [
 			'There are more than a dozen churches and about 13,000 people, more than in Manchester at the same date. Boston builds more ships than any other place in the colonies and distils more rum.',
 			'The rum is made from Caribbean molasses. Some of it is drunk here, in quantities that alarm ministers. Some is sold to fishermen and in the fur trade, and some is carried to West Africa and exchanged for people. Several of the biggest fortunes in the town come partly from the slave trade.'
 		],
-		family: 'John Tew has wallpaper in the parlour, a tall clock and tea in china cups. An enslaved woman called Dinah sleeps in the attic and does the washing for eleven people. Her daughter was sold to a different owner when their last household was broken up, and now lives in Salem. About one Bostonian in ten is Black, and most of those are enslaved.',
+		family: 'John Tew has wallpaper in the parlour, a tall clock and tea in china cups. An enslaved woman called Dinah sleeps in the attic and does the washing for eleven people. Her daughter was sold away from her when their last household was broken up, and now lives in Salem. About one Bostonian in ten is Black, and most of those are enslaved.',
 		wider: 'Smaller ports are catching up. Newport in Rhode Island is becoming the centre of the North American slave trade, and Philadelphia is growing twice as fast as Boston.',
 		rule: 'A new king. In England this is a time of cheap bread. Here it is the high point of the town’s first boom.',
 		population: [{ who: 'People here', count: 'about 13,000 in 1730' }]
@@ -327,10 +327,10 @@ export const boston: Stop[] = [
 		],
 		view: [
 			'The king has sent warships. Britain has won the war against France at vast expense and wants the colonies to help to pay for it. Boston, which has had a bad twenty years, says that nobody can tax it but its own assembly.',
-			'Crowds wreck the lieutenant-governor’s house in 1765. Troops arrive in 1768, in a town with one soldier for every four or five people. In March 1770 they fire into a crowd and kill five: the Boston Massacre. In December 1773, at the Boston Tea Party, men in disguise tip 342 chests of tea into the water, and in 1774 Parliament closes the port.'
+			'Crowds wreck the lieutenant-governor’s house in 1765. Troops arrive in 1768, in a town with one soldier for every four or five people. In March 1770 they fire into a crowd and kill five: the Boston Massacre. In December 1773, at the Boston Tea Party, men dressed up as Mohawks tip 342 chests of tea into the water, and in 1774 Parliament closes the port.'
 		],
 		family: 'Abigail’s son Ned Tew is a shoemaker who can’t find enough work, partly because off-duty soldiers will do it for less. His wife has stopped serving tea and makes a drink from raspberry leaves, which nobody likes. Their son is apprenticed to a printer and throws snowballs at sentries. In 1774 the port is closed and the whole street lives on donated flour.',
-		wider: 'In January 1773 enslaved people in Boston petition the governor for their freedom, in the same language that their owners are using about Parliament. The assembly considers it and does nothing.',
+		wider: 'In January 1773 enslaved people in Boston petition the governor for their freedom, in the same language that the people who enslave them are using about Parliament. The assembly considers it and does nothing.',
 		rule: 'The last British king to rule here. In 1760 people here celebrate his accession.',
 		events: 'Boston Massacre, Boston Tea Party',
 		population: [{ who: 'People here', count: 'about 16,000' }]
@@ -353,7 +353,7 @@ export const boston: Stop[] = [
 			'Across the water most of the people have fled. The soldiers who stay are cold, so they burn fences, the pulpit of a church and about a hundred houses for fuel. On 17 March 1776 they sail away with roughly 1,000 Bostonians who have chosen the king.'
 		],
 		family: 'Ned Tew and his family walk out through the British lines and spend the winter in a barn. When they get home in the spring, their shop has been stripped for firewood and there is horse dung in the parlour. Ned thinks that the war is worth it. His wife, who has buried a baby in Concord, does not.',
-		wider: 'Slavery ends in Massachusetts through the courts. A man called Quock Walker sues, and in 1783 the chief justice says that slavery can’t be squared with the state’s new constitution. The census of 1790 records no slaves here.',
+		wider: 'Slavery ends in Massachusetts through the courts. A man called Quock Walker sues, and in 1783 the chief justice says that slavery can’t be squared with the state’s new constitution. The census of 1790 records no enslaved people here.',
 		rule: 'He is still king in Britain. Here his authority ends in stages, between April 1775 and March 1776.',
 		turningPoint: {
 			title: '1775: The War, and the End of the Crown',
@@ -381,7 +381,7 @@ export const boston: Stop[] = [
 			'A new building looks down on everything: the State House, finished in 1798 on Beacon Hill. Its dome is covered in wood at first and in copper from 1802, and the gold comes much later.',
 			'Behind it men are digging the hill away. Over about twenty years they shift the top of it into the Mill Pond to make new land. There is also a bridge to where you are standing, opened in 1786. For a century and a half you needed the ferry.'
 		],
-		family: 'Ned’s son, Edward Tew, did well out of the war. He owns a brick house and calls himself a citizen. His wife has read a pamphlet on the education of girls and wants it for their daughters. Their cook, Violet, is a free Black woman. Her children are bullied at the public school, so in 1798 she helps other Black families to start their own.',
+		family: 'Ned’s son, Edward Tew, did well out of the war. He owns a brick house and calls himself a citizen. His wife has read a pamphlet on the education of girls and wants it for their daughters. Their cook, Violet, is a free Black woman. Black children are mistreated at the public schools, so in 1798 she helps other Black families to start their own.',
 		wider: 'In 1807 President Jefferson bans all foreign trade, hoping to punish Britain and France. He nearly ruins New England. Ships rot at the wharves you are looking at, and merchants start to wonder what else they could do with their money.',
 		rule: 'There is no king here from now on. George III is still on the throne in Britain. The United States gets its own constitution in 1788 and George Washington as president in 1789.',
 		population: [{ who: 'People here', count: '18,320 in 1790, 24,937 in 1800, 33,787 in 1810' }]
@@ -448,7 +448,7 @@ export const boston: Stop[] = [
 		],
 		view: [
 			'Three railways reach the city in 1835, and the causeways that carry them cut straight across the old bay. Two of the three hills have been levelled, and the shape of the peninsula you first saw has almost disappeared under new land.',
-			'In 1831 William Lloyd Garrison starts printing The Liberator here and demands the immediate end of slavery. In 1835 a crowd of well-dressed gentlemen drags him through the street with a rope round him. They are merchants and brokers, and the city’s mills run on slave-grown cotton.'
+			'In 1831 William Lloyd Garrison starts printing The Liberator here and demands the immediate end of slavery. In 1835 a crowd of well-dressed gentlemen drags him through the street with a rope round him. They are merchants and brokers, and the city’s mills run on cotton grown by enslaved people.'
 		],
 		family: 'The Tews have moved to the suburbs and rent their old house to three Irish families. In August 1834 a Protestant mob burns down a Catholic convent in Charlestown, about a mile behind where you are standing. The nuns and their pupils escape through the garden. After that the men in the house take turns to keep watch outside their church.',
 		wider: 'The Massachusett people are still here. A few families hold on to land at Ponkapoag, south of the city, and others work in Boston as sailors, servants and labourers. The state manages their affairs, badly, and keeps announcing that they have died out. Their descendants still live in Massachusetts today.',

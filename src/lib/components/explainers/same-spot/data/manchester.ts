@@ -294,7 +294,7 @@ export const manchester: Stop[] = [
 			'There is horse racing out on Kersal Moor by 1687, and Henry Newcome is preaching in public again.',
 			'Newcome was the town’s most popular minister until 1662, when the government threw out clergy who wouldn’t conform. For most of the years since then his followers have had to be careful. When James suspends the penalties in 1687, they fit out a barn and fill it.'
 		],
-		family: 'The Hulmes are among Henry Newcome’s followers and can now walk to the barn in daylight. At work nothing has changed. Their cotton still comes from Cyprus and Turkey by way of London. Within fifty years most of it will come from slave plantations in the Caribbean.',
+		family: 'The Hulmes are among Henry Newcome’s followers and can now walk to the barn in daylight. At work nothing has changed. Their cotton still comes from Cyprus and Turkey by way of London. Within fifty years most of it will be grown by enslaved people in the Caribbean.',
 		wider: 'London is filling up with Huguenots, Protestants escaping persecution in France. Tens of thousands settle over the next few decades, many of them silk weavers in Spitalfields.',
 		rule: 'James is Catholic in a mostly Protestant country. In November 1688 his Protestant son-in-law, William of Orange, invades from the Netherlands and James flees to France.',
 		population: [{ who: 'England', count: 'about 4.9 million' }, { who: 'Manchester', count: 'under 10,000' }]
@@ -554,7 +554,7 @@ export const manchester: Stop[] = [
 			'In May 1832 cholera arrives. It spreads through dirty water, which nobody yet knows, and it kills people within hours. Dr James Kay goes into the worst streets to find out why, and reports one privy between about 380 people. In December of the same year Manchester elects its first MPs since the 1650s.'
 		],
 		family: 'The Hulmes live in two rooms, and another family has the cellar underneath. By Dr James Kay’s reckoning, more than half the children of the poor here die before they are five. (He is no relation of the Kay who invented the flying shuttle.) The new vote is for men in houses worth £10 a year or more. The Hulmes’ rooms are worth about £4.',
-		wider: 'Parliament abolishes slavery in most of the empire in 1833. The owners get £20 million in compensation and the enslaved get nothing, plus years of forced “apprenticeship”. Manchester’s cotton now comes mainly from the American South, where slavery is still growing.',
+		wider: 'Parliament abolishes slavery in most of the empire in 1833. The owners get £20 million in compensation. The people they enslaved get nothing, plus years of forced “apprenticeship”. Manchester’s cotton now comes mainly from the American South, where slavery is still growing.',
 		rule: 'A new king, and four extraordinary years of riot, epidemic and reform.',
 		turningPoint: {
 			title: 'The 1830s: Government Starts Reorganising Daily Life',

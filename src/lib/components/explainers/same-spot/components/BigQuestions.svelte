@@ -24,9 +24,9 @@
 			<summary><h3>Did Barbados Pay for Manchester?</h3></summary>
 			<p>The four places here are parts of one economy, so it is fair to ask whether slavery built the mills. This argument has been running since Eric Williams made the case in 1944.</p>
 			<h4>The Case for Yes</h4>
-			<p>The sugar islands were Britain’s richest colonies. The trade around them supplied Manchester’s raw cotton, bought its cloth, filled its ports and built up its credit and insurance. Merchants with slave-trade money put some of it into canals, banks and mills. After 1800 the cotton itself came from enslaved labour in the American South, on a scale that no free workforce was offering.</p>
+			<p>The sugar islands were Britain’s richest colonies. The trade around them supplied Manchester’s raw cotton, bought its cloth, filled its ports and built up its credit and insurance. Merchants with slave-trade money put some of it into canals, banks and mills. After 1800 the cotton itself was grown by enslaved people in the American South, on a scale that depended on forcing them to work.</p>
 			<h4>The Case for No</h4>
-			<p>Profits from the slave trade were a small share of British investment, and most early mills were started with modest sums from local textile families. Portugal and France had slave colonies as well and didn’t industrialise first. Cheap coal, high wages and a long tradition of skilled metalwork explain more of why it happened in Lancashire.</p>
+			<p>Profits from the slave trade were a small share of British investment, and most early mills were started with modest sums from local textile families. Portugal and France had colonies built on slavery as well and didn’t industrialise first. Cheap coal, high wages and a long tradition of skilled metalwork explain more of why it happened in Lancashire.</p>
 			<p>I think the strong version, that slavery caused the Industrial Revolution, is wrong. I also think the weak version, that it was a side issue, can’t survive looking at what Manchester actually made and what it made it from. An industry built on cotton was built on slavery for as long as enslaved people grew the cotton.</p>
 		</details>
 		<details id="when-it-changed">
@@ -37,14 +37,14 @@
 			<h4>Manchester</h4>
 			<p>Around 1600 it starts using cotton. The river and then the canal connect it to the sea and to cheap coal between 1736 and 1765. In the 1780s the first mills go up, and within fifty years the town has grown several times over.</p>
 			<h4>Boston</h4>
-			<p>Disease empties the coast between 1616 and 1619. English families arrive in 1630. War ends Native power in southern New England in 1676, and British power in 1776. From 1814 the merchants’ money moves from ships into mills.</p>
+			<p>Disease kills most of the people on this coast between 1616 and 1619. English families arrive in 1630. War leaves Native nations in southern New England unable to stop the English taking land from 1676, and British power in 1776. From 1814 the merchants’ money moves from ships into mills.</p>
 			<h4>Barbados</h4>
-			<p>Slave raids empty the island before 1541. The English land in 1627. Sugar and mass slavery take over in the 1640s. The slave trade stops in 1807 and slavery itself ends in two stages, in 1834 and 1838.</p>
+			<p>Slaving raids empty the island before 1541. The English land in 1627. Sugar and mass slavery take over in the 1640s. The slave trade stops in 1807 and slavery itself ends in two stages, in 1834 and 1838.</p>
 		</details>
 		<details id="what-is-real">
 			<summary><h3>What Is Real Here and What Isn’t?</h3></summary>
 			<p>Manchester, Boston and Barbados are real, and so are their dated buildings and events. The Barbados estate is a composite of the kind found on the island’s west coast. The village is a composite too: it has the typical history of an open-field village near the Northamptonshire and Buckinghamshire border, with its enclosure placed in the 1770s, when a great many happened.</p>
-			<p>The people in the sections called One Family are invented to be typical, unless they are named with a surname and a source. That matters most for Boston before 1625 and for the slave village in Barbados, where the people themselves left few written records and almost everything on paper was written by somebody with a reason to misdescribe them.</p>
+			<p>The people in the sections called One Family are invented to be typical, unless they are named with a surname and a source. That matters most for Boston before 1625 and for the enslaved people of Barbados, where the people themselves left few written records and almost everything on paper was written by somebody with a reason to misdescribe them.</p>
 			<p>The pictures are diagrams, with landmarks squeezed together to fit one view. Most population figures are estimates.</p>
 		</details>
 		<details id="sources">

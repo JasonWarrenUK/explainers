@@ -185,7 +185,7 @@ export const village: Stop[] = [
 			'At Newton in Northamptonshire the local gentry charge them on horseback and kill forty or fifty. The leaders are hanged and quartered. The king orders another inquiry, and the hedges are replanted by the autumn.'
 		],
 		family: 'There are more people in the village than there is work for. Thomas Tew, the eldest boy, lives at the farmhouse as a servant, hired by the year. Most young people do this between about fifteen and their mid-twenties, and save up to marry. On Sundays he hears the new Bible of 1611, the one we call the King James.',
-		wider: 'In 1607 about a hundred Englishmen are building a fort at Jamestown in Virginia. Most of them die. From about 1617 the survivors have a crop that sells, and by the 1620s there is a clay pipe of tobacco in the alehouse here.',
+		wider: 'In 1607 about a hundred Englishmen are building a fort at Jamestown, on Powhatan land in what they call Virginia. Most of them die. From about 1617 the survivors have a crop that sells, and by the 1620s there is a clay pipe of tobacco in the alehouse here.',
 		rule: 'The Tudors run out and the King of Scotland inherits. In this reign the English also begin to settle in America.',
 		events: 'Midland Rising of 1607',
 		population: [{ who: 'England', count: 'about 4.2 million' }, { who: 'This village', count: 'about 250' }]
