@@ -104,6 +104,14 @@ export const explainers: ExplainerMeta[] = [
 		blurb:
 			'Which is further from Sorrento: Positano, nine kilometres east, or Naples, twenty-six across the water? A chart of how far a first-century Sorrentine could get, measured in wind, season and cargo.',
 		tags: ['history', 'data']
+	},
+	{
+		id: 'same-spot-different-world',
+		title: 'Same Spot, Different World',
+		strapline: 'How four places changed between 1485 and 1838',
+		blurb:
+			'Stand on the same hill in 1485 and in 1838 and nearly everything in front of you has changed. Were the people who lived there any better off? An English village, Manchester, Boston and Barbados, one reign at a time.',
+		tags: ['history']
 	}
 ];
 

@@ -32,8 +32,8 @@ export interface Livery {
 	 * Englishes. The rest match the explainer's own masthead: the asterisk of
 	 * a reconstructed form, the stone's dark second face, the break in the
 	 * clay, the template braces, the form's boxes, the scraped under-text,
-	 * the punched card's clipped corner and the verification stamp, and a
-	 * red frieze band for Reach.
+	 * the punched card's clipped corner and the verification stamp, a red
+	 * frieze band for Reach and the four place colours for Same Spot.
 	 */
 	motif?:
 		| 'graph-paper'
@@ -46,7 +46,8 @@ export interface Livery {
 		| 'ghost'
 		| 'clipped'
 		| 'stamp'
-		| 'frieze';
+		| 'frieze'
+		| 'four-places';
 	/** Highlighter colour behind the card title, where the explainer uses one. */
 	highlight?: string;
 	/** Grid line colour for the graph-paper motif. */
@@ -270,6 +271,26 @@ export const liveries: Record<string, Livery> = {
 		body: "'Newsreader', 'Iowan Old Style', Palatino, Georgia, serif",
 		scheme: 'light',
 		motif: 'frieze'
+	},
+	/*
+	 * The yellow of the title page. same-spot/styles/tokens.css defines the
+	 * --same-spot-livery-* bridge on the explainer's own page, as Reach does,
+	 * so its nav goes white or dark with the page; the card stays yellow.
+	 */
+	'same-spot-different-world': {
+		ground: 'var(--same-spot-livery-ground, #f4c62e)',
+		panel: 'var(--same-spot-livery-panel, #f4c62e)',
+		ink: 'var(--same-spot-livery-ink, #1b1f24)',
+		inkSoft: 'var(--same-spot-livery-ink-soft, #3d3410)',
+		rule: 'var(--same-spot-livery-rule, #1b1f24)',
+		accent: 'var(--same-spot-livery-accent, #1f5135)',
+		display: "'Libre Caslon Text', Georgia, serif",
+		displayWeight: 700,
+		displayTracking: '-0.015em',
+		label: "'Source Sans 3', system-ui, sans-serif",
+		body: "'Source Sans 3', system-ui, sans-serif",
+		scheme: 'light',
+		motif: 'four-places'
 	}
 };
 
@@ -300,6 +321,8 @@ export const cardFontsHref =
 		'family=IBM+Plex+Serif:wght@400',
 		'family=Libre+Franklin:wght@800',
 		'family=PT+Serif:wght@400',
+		'family=Libre+Caslon+Text:wght@700',
+		'family=Source+Sans+3:wght@400',
 		'display=swap'
 	].join('&');
 

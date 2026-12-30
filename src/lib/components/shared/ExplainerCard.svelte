@@ -252,6 +252,20 @@
 	.card--frieze {
 		border-top-width: 1px;
 	}
+
+	/* The four places, in the colours of their buttons on the title page. */
+	.card--four-places {
+		border-width: 0 0 0.6rem;
+		border-style: solid;
+		border-image: linear-gradient(
+				90deg,
+				#1f5135 25%,
+				#7d2b22 25% 50%,
+				#1f3f63 50% 75%,
+				#0b5458 75%
+			)
+			1;
+	}
 	.sheet {
 		display: flex;
 		flex-direction: column;
