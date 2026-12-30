@@ -30,8 +30,8 @@ Changed in the rebuild:
 
 - `slave` names a law or the trade (the slave code, the slave trade), never a
   person. `same-spot.test.ts` checks the ones a pattern can catch.
-- "Owner" is for what the law said or who held an estate, not a neutral word for
-  an enslaver.
+- People have enslavers, never owners, including where the law is being
+  described. "Owner" is for houses, land and goods.
 - No stock-keeping words for people: not "replaced", "arrivals" or "natural
   increase". Say who bought, sold or killed whom.
 - Land was somebody's. Nobody "disappears"; say what happened to them, and say

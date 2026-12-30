@@ -119,7 +119,7 @@ export const barbados: Stop[] = [
 		],
 		view: [
 			'Every slope is under cane, and there are windmills on every ridge. This one small island exports more by value than all of England’s other colonies in America put together, and about 175 big planters own more than half of it.',
-			'In 1661 its assembly passes the first full slave code in the English world. It describes Africans as a brutish and dangerous people, sets out punishments that include slitting the nose and burning the face, and says that an owner who kills an enslaved person while punishing them has committed no crime. Jamaica, South Carolina and Antigua copy it.'
+			'In 1661 its assembly passes the first full slave code in the English world. It describes Africans as a brutish and dangerous people, sets out punishments that include slitting the nose and burning the face, and says that an enslaver who kills an enslaved person while punishing them has committed no crime. Jamaica, South Carolina and Antigua copy it.'
 		],
 		family: 'Adjoa has a hut with an earth floor and a sleeping platform made of boards. Each week the estate gives her a few pints of maize and a little salt fish. She grows the rest of her food on a patch behind the hut on Sundays. She has had four children and one is alive. Many people brought here from Africa die within a few years, and the estate buys more people.',
 		wider: 'In 1675 an enslaved woman reveals a plan to seize the island and crown a king called Cuffee. The authorities execute more than thirty people, several by burning them alive. Meanwhile poorer white families, with no land left to buy, are leaving for Carolina.',
@@ -143,7 +143,7 @@ export const barbados: Stop[] = [
 			'The men being marched up from the harbour are English. They are cloth workers and farm hands who followed the Duke of Monmouth, James’s nephew, when he tried to take the throne in 1685. More than 800 prisoners are transported to the West Indies, many of them here, and sold for ten years each.',
 			'They are put to work in the same fields as the enslaved Africans. The Somerset men are pardoned in 1690 after the king who sent them has been overthrown. The enslaved Africans are not freed.'
 		],
-		family: 'Mingo and Cubah have been on this estate for ten years. Mingo works in the boiling house, where shifts run through the night and one slip can cost a man his arm. Cubah works in the field, next to the men from Somerset. In 1684 she had a daughter, Quasheba, whose name means that she was born on a Sunday. Under the law of 1661 the baby belongs to the owner of the estate. The rest of this story follows Quasheba and her descendants.',
+		family: 'Mingo and Cubah have been on this estate for ten years. Mingo works in the boiling house, where shifts run through the night and one slip can cost a man his arm. Cubah works in the field, next to the men from Somerset. In 1684 she had a daughter, Quasheba, whose name means that she was born on a Sunday. Under the law of 1661 the baby belongs to her parents’ enslaver. The rest of this story follows Quasheba and her descendants.',
 		wider: 'One of the rebels, a surgeon called Henry Pitman, steals a boat and gets home, where he publishes an account of it. James also puts up the tax on sugar, and the planters publish pamphlets complaining that they are being oppressed.',
 		rule: 'A very short reign, and one of the few times that an event in England lands directly on this hillside.',
 		crossing: { to: 'village', text: 'In our English village, this reign made almost no difference.' },
@@ -188,7 +188,7 @@ export const barbados: Stop[] = [
 			'A stone windmill, a stone great house, a stone church: this is a settled society by now and it intends to last. The planters’ children go to school in England. Many of the richest have moved there themselves and leave the estate to a manager.',
 			'In 1710 a rich planter called Christopher Codrington dies and leaves two plantations and 300 enslaved people to the Church of England’s missionary society. It hopes to run them as a Christian example. It also needs them to make a profit. For some years the people it buys are branded on the chest with the word SOCIETY.'
 		],
-		family: 'Quasheba is in her twenties and cuts cane in the first gang, the one with the hardest work. She was born here, and speaks a kind of English that newcomers from Africa and from Bristol both find hard to follow. She has two names, the one on the owner’s list and the one her mother uses. When Mingo dies, the family buries him with his pipe and his beads.',
+		family: 'Quasheba is in her twenties and cuts cane in the first gang, the one with the hardest work. She was born here, and speaks a kind of English that newcomers from Africa and from Bristol both find hard to follow. She has two names, the one on her enslaver’s list and the one her mother uses. When Mingo dies, the family buries him with his pipe and his beads.',
 		wider: 'Jamaica is about twenty-five times bigger, and British investors are starting to put their money there.',
 		rule: 'A new queen, and another war with France.',
 		population: [{ who: 'People here', count: 'about 42,000 to 45,000 enslaved' }]
@@ -256,7 +256,7 @@ export const barbados: Stop[] = [
 			'It is Sunday, the one day when the mill is quiet, and the road is full. Women are walking to Bridgetown with yams, eggs, chickens and pots on their heads. They grew or made these in their own time, and they keep what they earn. The assembly keeps passing laws to stop them trading, and people in Bridgetown keep buying from them.',
 			'In November 1751 a nineteen-year-old Virginian called George Washington visits with his brother. He has been an enslaver since he was eleven, when his father died and left him people. He admires the fields, goes to the theatre and catches smallpox. He recovers and is immune, so he is safe when smallpox sweeps through his army in 1776.'
 		],
-		family: 'Phibbah’s house has two rooms and a door that shuts. She has a bench, an iron pot, some bowls made by a woman on the next estate and a wooden box with a lock. In the box are eleven shillings that she has saved from selling eggs and yams. By law everything she has belongs to her owner. So far nobody has tried to take the box.',
+		family: 'Phibbah’s house has two rooms and a door that shuts. She has a bench, an iron pot, some bowls made by a woman on the next estate and a wooden box with a lock. In the box are eleven shillings that she has saved from selling eggs and yams. By law everything she has belongs to her enslaver. So far nobody has tried to take the box.',
 		wider: 'In Jamaica, communities of people who escaped from slavery force the British to sign treaties with them in 1739. Barbados is flat and cleared, with nowhere to hide. People who run away mostly pass as free in Bridgetown or get on to a ship.',
 		rule: 'Same king. In England this is where the population begins to climb. Here more people still die than are born, and the planters keep the numbers up by buying people from Africa.',
 		turningPoint: {
@@ -303,7 +303,7 @@ export const barbados: Stop[] = [
 		],
 		view: [
 			'On the night of 10 October 1780 the wind takes the roof off, then the walls and then the cannon off the fort. In the morning there is hardly a leaf on the island. More than 4,300 people are dead here and about 22,000 across the Caribbean.',
-			'People had been hungry for five years already. The owners put almost every acre under cane and had counted on buying food from Boston and Philadelphia. In the months after the storm perhaps another 5,000 enslaved people starve. Parliament sends £80,000 in relief, and it goes to the planters.'
+			'People had been hungry for five years already. The enslavers put almost every acre under cane and had counted on buying food from Boston and Philadelphia. In the months after the storm perhaps another 5,000 enslaved people starve. Parliament sends £80,000 in relief, and it goes to the planters.'
 		],
 		family: 'Hagar is twenty-three. On the night of the hurricane she shelters with her two children in a cane hole, with a door pulled over them. In the morning their house has gone. Phibbah’s box is found in a ditch with the lock still shut. By December they are living on whatever they can dig up.',
 		wider: 'In 1787 a committee meets in London to campaign against the slave trade. In 1789 Olaudah Equiano publishes his life story, including the day his ship anchored off Bridgetown and the buyers rushed in at the beat of a drum.',
@@ -355,7 +355,7 @@ export const barbados: Stop[] = [
 			{ status: 'changed', x: 332, y: 146, text: 'The great house. The family has fled to Bridgetown.' }
 		],
 		view: [
-			'On the night of 14 April 1816 fires appear on one estate after another, until about seventy are burning. This is the only large rebellion of enslaved people that Barbados ever sees, and it has been carefully planned by people who had heard that London wanted them free and that their owners were hiding it.',
+			'On the night of 14 April 1816 fires appear on one estate after another, until about seventy are burning. This is the only large rebellion of enslaved people that Barbados ever sees, and it has been carefully planned by people who had heard that London wanted them free and that their enslavers were hiding it.',
 			'It is remembered by the name of one of its leaders, Bussa. The army puts it down in a few days. About fifty are killed in the fighting. The number executed afterwards is given as 144 in one official report and 214 in other accounts, and well over a hundred are shipped away.'
 		],
 		family: 'Hagar’s son Thomas carries one of the rebels’ flags. He has heard people read from the newspapers that London wants them free, and he knows what the people of Haiti did. He is captured and hanged on this estate. His sister Betty Ann is thirty-nine. The overseer questions her for a week and she tells him that she knew nothing.',
@@ -405,9 +405,9 @@ export const barbados: Stop[] = [
 		],
 		view: [
 			'On 11 August 1831 another great hurricane flattens the island and kills about 1,500 people. The planters rebuild on borrowed money. They can all see that the next thing coming will be from London.',
-			'In August 1833 Parliament passes the Act to abolish slavery. It gives £20 million in compensation, and every penny goes to the owners. Barbados gets about £1.7 million of it. The claim forms list people by category and value. The Church of England’s society is paid for the people at Codrington.'
+			'In August 1833 Parliament passes the Act to abolish slavery. It gives £20 million in compensation, and every penny goes to the enslavers. Barbados gets about £1.7 million of it. The claim forms list people by category and value. The Church of England’s society is paid for the people at Codrington.'
 		],
-		family: 'Betty Ann’s nephew can read. After dark he reads the newspaper aloud to a dozen people in her house, which could get all of them whipped. They want to know what an “apprentice” will be. One man asks what the owners are being compensated for, when the people who did the work get nothing.',
+		family: 'Betty Ann’s nephew can read. After dark he reads the newspaper aloud to a dozen people in her house, which could get all of them whipped. They want to know what an “apprentice” will be. One man asks what the enslavers are being compensated for, when the people who did the work get nothing.',
 		wider: 'At Christmas 1831 as many as 60,000 enslaved people in Jamaica go on strike under a Baptist deacon called Sam Sharpe. Over 300 are hanged. It persuades a lot of people in London that slavery will end soon, one way or another.',
 		rule: 'The last four years of legal slavery. In England they are the years of the Reform Act.',
 		population: [{ who: 'People here', count: 'about 83,000 enslaved in 1834' }]
@@ -435,7 +435,7 @@ export const barbados: Stop[] = [
 		rule: 'Victoria is crowned on 28 June 1838. This stop runs on for five more weeks, to the most important day in the island’s history.',
 		turningPoint: {
 			title: '1834: Freedom, With Conditions',
-			text: 'Slavery ends in law on 1 August 1834. Everyone over six then becomes an “apprentice”, who must work up to 45 hours a week for the same owner without pay. It is meant to last until 1840. People resist it and campaigners expose it, and it collapses early.'
+			text: 'Slavery ends in law on 1 August 1834. Everyone over six then becomes an “apprentice”, who must work up to 45 hours a week for the same enslaver without pay. It is meant to last until 1840. People resist it and campaigners expose it, and it collapses early.'
 		},
 		crossing: { to: 'manchester', text: 'Manchester’s mills are busier than ever. Their cotton is still grown by enslaved people in the American South.' },
 		events: 'Emancipation',

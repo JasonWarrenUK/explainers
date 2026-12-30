@@ -554,7 +554,7 @@ export const manchester: Stop[] = [
 			'In May 1832 cholera arrives. It spreads through dirty water, which nobody yet knows, and it kills people within hours. Dr James Kay goes into the worst streets to find out why, and reports one privy between about 380 people. In December of the same year Manchester elects its first MPs since the 1650s.'
 		],
 		family: 'The Hulmes live in two rooms, and another family has the cellar underneath. By Dr James Kay’s reckoning, more than half the children of the poor here die before they are five. (He is no relation of the Kay who invented the flying shuttle.) The new vote is for men in houses worth £10 a year or more. The Hulmes’ rooms are worth about £4.',
-		wider: 'Parliament abolishes slavery in most of the empire in 1833. The owners get £20 million in compensation. The people they enslaved get nothing, plus years of forced “apprenticeship”. Manchester’s cotton now comes mainly from the American South, where slavery is still growing.',
+		wider: 'Parliament abolishes slavery in most of the empire in 1833. The enslavers get £20 million in compensation. The people they enslaved get nothing, plus years of forced “apprenticeship”. Manchester’s cotton now comes mainly from the American South, where slavery is still growing.',
 		rule: 'A new king, and four extraordinary years of riot, epidemic and reform.',
 		turningPoint: {
 			title: 'The 1830s: Government Starts Reorganising Daily Life',
