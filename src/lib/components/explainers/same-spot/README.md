@@ -2,10 +2,13 @@
 
 Rebuilt from a single-file Claude artifact of the same name (December 2026).
 
-- `scenes/`: the pictures. SVG built from a few shapes, one function per
-  place, taking a stage number. All 87 were compared with the original's
-  markup and matched. Since then, some of the people drawn in Boston from 1740
-  on are Black, as the text says some were; the original drew everybody white.
+- `scenes/`: the pictures, redrawn for this site. One function per place, taking
+  a stage number and returning a `Picture`: a list of named parts in layers.
+  `primitives.ts`, `nature.ts`, `buildings.ts` and `figures.ts` are the drawing
+  kit. `components/Materials.svelte` holds the brick, thatch, light and smoke.
+- `components/Landscape.svelte`: keeps a place on the page while the date
+  changes. A part with the same id at two dates is the same thing, so keep ids
+  steady; one with a `ground` rises out of it and sinks back into it.
 - `data/`: the words, marks and figures for each stop.
 - `timeline.ts`, `hash-state.ts`, `gloss.ts`, `search.ts`: logic with no DOM.
   Addresses (`#boston-1775`) match the original's.
@@ -25,6 +28,17 @@ Changed in the rebuild:
   down to an eruption rather than its ash, the Barbados smallpox ship leaving in
   "the spring of 1721", Long Wharf a third of a mile long, and Manchester's 1758
   count given without "about".
+
+## The pictures
+
+- Every picture is nine in the morning on 1 August, with the same sky, sun and
+  wind. A reader comparing two dates should only see what the years did.
+- No seasonal weather or colours: no rain, snow, dusk or autumn leaves. Dated
+  events from other months (the fires of November 1830, the Barbados hurricane
+  of October 1780) are drawn as what they did to the place. Coal smoke counts as
+  something people did, so Manchester's sky is allowed to go hazy.
+- The people drawn match who the text says was there. From 1740 about one in
+  ten of the people drawn in Boston is Black; the original drew everybody white.
 
 ## Writing about slavery and Indigenous people
 
