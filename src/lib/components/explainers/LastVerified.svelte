@@ -120,13 +120,12 @@
 				2017.
 			</p>
 			<p>
-				<strong>So what did the four fifths think they were citing?</strong> Not something false.
-				Something true, whose conditions had come off in transit, one reasonable citation at a time,
+				<strong>So what did the four fifths think they were citing?</strong> Something true,
+				whose conditions had come off in transit, one reasonable citation at a time,
 				without anybody noticing the moment it stopped applying.
 			</p>
 			<p>
-				That is the failure this page is about, and it has a shape worth learning, because the same
-				shape turns up wherever a document has to be kept current by people who cannot personally
+				That is the failure this page is about, and it turns up wherever a document has to be kept current by people who cannot personally
 				verify it. Every internal wiki. Every runbook. Every set of clinical guidelines. Every
 				dependency upgrade a team accepts because the tests went green.
 			</p>
@@ -160,8 +159,7 @@
 				before council four has ever opened it.
 			</p>
 			<p>
-				<strong>You are designing the review.</strong> Not sitting on a council: you are the person
-				deciding what a council will be shown, and how, and when. The five decisions below are
+				<strong>You are designing the review.</strong> You are the person deciding what a council will be shown, and how, and when. The five decisions below are
 				yours, and everyone who sits on a council afterwards lives inside them.
 			</p>
 
@@ -306,8 +304,8 @@
 				<em>understand what resources AI models need and how to manage them</em>.
 			</p>
 			<p>
-				<strong>So the expert knew.</strong> The constraint is in that brief four times, and the
-				difference between the two kinds is the thing to hold onto: a named model carries a version,
+				<strong>So the expert knew.</strong> The constraint is in that brief four times, and
+				the two kinds differ in one way: a named model carries a version,
 				and a requirement does not.
 			</p>
 		</section>
@@ -530,8 +528,8 @@
 			<section>
 				<h2>Afterword, which you can skip.</h2>
 				<p class="lead">
-					This is the frame the page was built on. It is at the end rather than the beginning
-					because at the beginning you would have had to take it on trust, and now you can check it
+					This is the frame the page was built on. It is at the end because at the
+					beginning you would have had to take it on trust, and now you can check it
 					against five decisions you actually made.
 				</p>
 				<p>
@@ -544,19 +542,17 @@
 					A diff decides that the unchanged text will not be looked at. A confidence sort decides
 					that the confident changes will not be looked at. A source list decides that everything
 					off the list will not be looked at. Reading in order decides that the back half will not
-					be looked at. There is no version of this that does not make the decision, because
-					attention is finite and the whole point of the machinery is to spend it somewhere rather
-					than everywhere.
+					be looked at. Every version of this makes that decision, because attention is
+					finite and the whole point of the machinery is to spend it somewhere.
 				</p>
 				<p>
-					So the design question is never whether to have a blind spot. It is where to put it, and
-					whether anybody wrote down where they put it. The four fifths who cited Porter and Jick
-					without the word <em>hospitalised</em> were not careless. They were reading the part of
+					So the design question is where to put the blind spot, and whether anybody wrote
+					down where they put it. The four fifths who cited Porter and Jick without the
+					word <em>hospitalised</em> were reading the part of
 					the letter that had been made easy to read.
 				</p>
 				<p>
-					And the reason those particular lines are the casualties is worth being exact about,
-					because it is not that nobody thought of the problem. The expert wrote the constraint into
+					Those particular lines were the casualties for an exact reason. The expert wrote the constraint into
 					that brief four separate times. Twice as an instance, a model name and a parameter count,
 					and an instance is the most refreshable thing in any technical document, so both were
 					correctly updated and the constraint went with them. Twice as a requirement, and a
@@ -575,18 +571,18 @@
 					<p>
 						<strong>The tool comes off worse than it deserves.</strong> Rhea is at version 0.1.0,
 						the compound drift problem is named in its own documentation before anybody else raised
-						it, and the alternative it is competing with is not a well-maintained course. It is a
-						course whose September specification gets taught in December unchanged, by volunteers,
-						with nobody researching anything. Every criticism on this page is aimed at the best
-						version of the design rather than the current one, and the best version is better than
+						it, and the alternative it is competing with is a course whose September specification gets taught in December unchanged, by volunteers,
+						with nobody researching anything. Every criticism on this page is aimed at
+						the best version of the design, and the best version is better than
 						doing nothing by a wide margin.
 					</p>
 					<p>
 						<strong>The specimen is loaded.</strong> I picked the one brief in the module whose most
-						soft, least checkable sentence is also load-bearing. Most sentences in most documents
-						are not like that, and most cascaded updates are exactly what they look like: a version
-						number that needed changing. The failure described here is a minority case. It is an
-						unbounded minority, because nothing in the design can count it.
+						soft, least checkable sentence is also load-bearing. Most sentences in most
+						documents are safer than that, and most cascaded updates are exactly what they look like: a version
+						number that needed changing. The failure described here is a minority case,
+						and nobody can say how small a minority, because nothing in the design can
+						count it.
 					</p>
 					<p>
 						<strong>The cascade is compressed.</strong> Three cascades, three clean changes, one
@@ -601,27 +597,24 @@
 						and is a different subject.
 					</p>
 					<p>
-						<strong>The mechanism here is not exotic and it is not confined to machines.</strong>
-						Every failure on this page would happen just as readily with a diligent human researcher
+						<strong>People do this too.</strong> Every failure on this page would happen just as readily with a diligent human researcher
 						in the tool's place, proposing the same correct updates for the same good reasons.
-						Nothing above turns on the updates having been generated. It turns on review being
-						cheaper than authorship, which is the condition that made anybody want to automate it in
+						It all turns on review being cheaper than authorship, which is the condition that made anybody want to automate it in
 						the first place.
 					</p>
 					<p>
 						<strong>My own answers</strong>, marked in the tally, are 1c, 2b, 3b, 4c, 5c. I
-						recommend a diff while telling you a diff is the trap, because the trap is not that a
-						diff is wrong. It is that a diff is right and insufficient, and the second half of that
-						sentence is the part nobody builds for. The rest of my answer is an attempt to pay for
+						recommend a diff while telling you a diff is the trap, because a diff is
+						right and insufficient, and nobody builds for the second half of that
+						sentence. The rest of my answer is an attempt to pay for
 						that second half: sort by consequence so something at least points inwards from a
-						change, take the one signal that comes from learners rather than from publishers, and
+						change, take the one signal that comes from learners, and
 						put an age on every line so that standing still eventually costs something.
 					</p>
 					<p>
-						It is not a solution and I would rather not dress it as one. Every part of it spends the
-						same evening, and the evening was already too small at decision one. If you build all
-						five you have bought yourself a system that fails later and more visibly, which is worth
-						something and is not the same as a system that works.
+						It is a partial answer at best. Every part of it spends the same evening, and the evening was already too small at decision one. If you build all
+						five you have bought yourself a system that fails later and more visibly,
+						which is worth something.
 					</p>
 				</div>
 				<div class="colophon">Last Verified · one of one · specimen: Rhea, module 4, brief 2</div>

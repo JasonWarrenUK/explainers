@@ -291,13 +291,13 @@
 			</Readout>
 			<Readout colour={C.amber}>
 				<strong>What this shows and what it does not.</strong> It shows that the steps were not
-				<em>reportable</em> at the moment the answer arrived. It does not show that no steps happened;
+				<em>reportable</em> at the moment the answer arrived. Steps still happened:
 				something computed the answer, and you were not invited to watch. That is the ordinary
 				condition of expertise. The clinical descriptions of people at the top of the reasoning scale
 				say it is their condition across far more of life than most people&rsquo;s: the answer comes,
 				it is right, and asked to show the working they have to build one afterwards, which feels like
 				making it up and can be told apart from making it up only by whether the answer was right.
-				Nothing here measures your ability. It measures a gap, and everyone has one.
+				It measures a gap, and everyone has one.
 			</Readout>
 			<Button onclick={() => reset(stage)} colour={C.mute}>Run it again</Button>
 			{#if stage !== 'ideas'}

@@ -12,7 +12,7 @@ export interface Sphere {
 
 export const SPHERES: Sphere[] = [
 	{ n: 0, name: "Home Ground", max: 0.25, range: "A couple of hours at most", gist: "The town, its fields and its own headlands. Back for the midday meal." },
-	{ n: 1, name: "Back by Dark", max: 0.45, range: "Up to half a day out", gist: "Out and back between dawn and dusk. A visit, not a journey." },
+	{ n: 1, name: "Back by Dark", max: 0.45, range: "Up to half a day out", gist: "Out and back between dawn and dusk." },
 	{ n: 2, name: "One Night Away", max: 1.3, range: "Half a day to a long day", gist: "Sleep there, come back tomorrow. Most of the bay." },
 	{ n: 3, name: "Two or Three Nights", max: 3, range: "Up to three days out", gist: "Business, a festival, a relative. Where the roads start to compete with the water." },
 	{ n: 4, name: "About a Week", max: 7, range: "Three to seven days", gist: "Rome, and with the wind behind you the far side of the sea." },

@@ -63,16 +63,15 @@
 						<span class="un-word">{ROMANCE.parent.form}</span>
 					</div>
 					<p class="un-table-note">
-						Nobody finds that suspicious, and nobody should. These are not five similar languages
-						that happen to resemble each other. They are one language &mdash; Latin &mdash; in five
-						different states of having changed, because every generation speaks a little
+						Nobody finds that suspicious, and nobody should. These are one language,
+						Latin, in five different states of having changed, because every generation speaks a little
 						differently from the one before it, and two thousand years of a little adds up.
 					</p>
 				</div>
 
 				<p>
-					That is what a language family is. Not a resemblance, and not one language borrowing a
-					word from another. A group of languages that are all the same language, further along.
+					That is what a language family is: a group of languages that are all the same
+					language, further along.
 				</p>
 
 				<h3>Two things follow, and the second one is the whole subject</h3>
@@ -109,17 +108,16 @@
 					no empire.
 				</p>
 				<p>
-					So on what grounds is anybody entitled to say these languages are related? Here is the
-					answer, and it is the answer to the objection from the last section.
+					So on what grounds is anybody entitled to say these languages are related? The
+					answer also deals with the objection from the last section.
 				</p>
 				<p>
 					<strong>
-						The test is not whether the words look alike. The test is whether the differences
-						between them are consistent.
+						The test is whether the differences between the words are consistent.
 					</strong>
 					If one language has a <span class="un-term">k</span> in every single place where its
-					neighbours have a <span class="un-term">t</span>, word after word after word, that is not a
-					resemblance. That is a rule, being applied without exception by people who had no idea they
+					neighbours have a <span class="un-term">t</span>, word after word after word,
+					that is a rule, being applied without exception by people who had no idea they
 					were applying it.
 				</p>
 				<p>
@@ -135,7 +133,7 @@
 
 				{#if reveal >= 0}
 					<div class="un-table">
-						<div class="un-table-cap">&lsquo;Forbidden&rsquo;, or &lsquo;set apart&rsquo; &mdash; five Polynesian languages</div>
+						<div class="un-table-cap">&lsquo;Forbidden&rsquo;, or &lsquo;set apart&rsquo;: five Polynesian languages</div>
 						<div class="un-row"><span class="un-lang">Tongan</span><Word parts={['', 'tapu', '']} /></div>
 						<div class="un-row"><span class="un-lang">Samoan</span><Word parts={['', 'tapu', '']} /></div>
 						<div class="un-row"><span class="un-lang">Māori</span><Word parts={['', 'tapu', '']} /></div>
@@ -152,7 +150,7 @@
 				{/if}
 				{#if reveal >= 1}
 					<div class="un-table">
-						<div class="un-table-cap">&lsquo;Person&rsquo; &mdash; the same five languages</div>
+						<div class="un-table-cap">&lsquo;Person&rsquo;: the same five languages</div>
 						<div class="un-row"><span class="un-lang">Tongan</span><Word parts={['', 'tangata', '']} /></div>
 						<div class="un-row"><span class="un-lang">Samoan</span><Word parts={['', 'tagata', '']} /></div>
 						<div class="un-row"><span class="un-lang">Māori</span><Word parts={['', 'tangata', '']} /></div>
@@ -165,16 +163,16 @@
 							altogether and left a small catch in the throat where it used to be.
 							<br />
 							<br />
-							This is the point on which the entire subject rests, so it is worth saying slowly.
-							Neither language is varying at random. Each one is applying a rule of its own, to every
-							word it inherited, without exception &mdash; and without any speaker ever deciding to
+							The entire subject rests on this. Each language is applying a rule of
+							its own, to every word it inherited, without exception and without any
+							speaker ever deciding to
 							do it or noticing that they had.
 						</p>
 					</div>
 				{/if}
 				{#if reveal >= 2}
 					<div class="un-table">
-						<div class="un-table-cap">&lsquo;Eye&rsquo; &mdash; now across the whole family</div>
+						<div class="un-table-cap">&lsquo;Eye&rsquo;: now across the whole family</div>
 						<div class="un-row"><span class="un-lang">Malagasy &middot; Madagascar</span><Word parts={['ma', 's', 'o']} /></div>
 						<div class="un-row"><span class="un-lang">Malay &middot; Sumatra</span><Word parts={['ma', 't', 'a']} /></div>
 						<div class="un-row"><span class="un-lang">Tagalog &middot; Philippines</span><Word parts={['ma', 't', 'a']} /></div>
@@ -188,8 +186,8 @@
 							<br />
 							<br />
 							The same rules connect them. This family of languages runs from the coast of Africa to
-							Easter Island, better than halfway around the world, and it got there by boat &mdash;
-							and these words are a large part of how anybody knows that it did.
+							Easter Island, better than halfway around the world, and it got there by
+							boat. These words are a large part of how anybody knows that it did.
 						</p>
 					</div>
 				{/if}
@@ -208,8 +206,8 @@
 
 				{#if reveal >= PACIFIC_LEN - 1}
 					<p style="margin-top: 2rem;">
-						One last thing about that table. Malagasy's closest relatives are not anywhere in
-						Africa. They are in southern Borneo, six thousand kilometres east across open ocean.
+						One last thing about that table. Malagasy's closest relatives are in
+						southern Borneo, six thousand kilometres east across open ocean.
 						Somebody made that crossing, in boats, more than a thousand years ago. The only
 						surviving record that they did it is the way people in Madagascar say the word for eye.
 					</p>
@@ -224,7 +222,7 @@
 					another.
 				</p>
 				<p>
-					That is not quite how it works. Every language has settled on which distinctions are worth
+					In practice, every language has settled on which distinctions are worth
 					building into its words, and different languages have settled differently. Some of those
 					decisions are optional, in the sense that you can always add more words if you want to be
 					precise. Others are compulsory: the grammar will not let you finish the sentence until you
@@ -246,8 +244,8 @@
 				{#if colourGuess === 'one'}
 					<div class="un-answer">
 						<p>
-							That is the English answer, and the interesting thing about it is that it does not
-							feel like an answer at all. It feels like a straightforward observation about light.
+							That is the English answer, and it feels like a straightforward
+							observation about light.
 							Roughly half the people reading this sentence in translation would have said two, and
 							it would have felt equally obvious to them.
 						</p>
@@ -257,17 +255,16 @@
 					<div class="un-answer">
 						<p>
 							Then either you speak one of the languages that divides them, or you are being
-							unusually careful. Most English speakers say one, and say it in the tone of somebody
-							reporting a fact about the world rather than a fact about their own vocabulary.
+							unusually careful. Most English speakers say one, and say it in the tone
+							of somebody reporting a fact about the world.
 						</p>
 					</div>
 				{/if}
 				{#if colourGuess === 'depends'}
 					<div class="un-answer">
 						<p>
-							Quite right. And the genuinely interesting part is not that languages differ, which
-							one would expect. It is that speakers of each one experience their own answer as a
-							fact about colour.
+							Quite right. The odd part is that speakers of each one experience their
+							own answer as a fact about colour.
 						</p>
 					</div>
 				{/if}
@@ -295,12 +292,10 @@
 									versions of a single colour.
 								</p>
 								<p>
-									Russian has two words, and they are not versions of one another.
-									<span class="un-term">Goluboy</span> and <span class="un-term">siniy</span> are
+									Russian has two words. <span class="un-term">Goluboy</span> and <span class="un-term">siniy</span> are
 									separate basic colours in the way that pink and red are separate colours for an
 									English speaker. Ask a Russian speaker to name the colour of a clear sky and then
-									the colour of deep water, and they are not choosing between two shades of the
-									same thing. They are naming two different things.
+									the colour of deep water, and they are naming two different things.
 								</p>
 								<p>
 									<strong>There is a measurable consequence.</strong> In laboratory tests, Russian
@@ -338,8 +333,8 @@
 										So a speaker of either language cannot refer to a brother at all without
 										revealing the birth order.
 									</strong>
-									It is not a detail they are choosing to include, and there is no polite way to
-									withhold it. It is built into the only words available.
+									It is built into the only words available, and there is no polite way
+									to withhold it.
 								</p>
 							</div>
 						{/if}
@@ -368,8 +363,7 @@
 									them to an account of their own evidence, whether they wanted to give one or not.
 								</p>
 								<p>
-									This is a real difference in what a language requires of the person using it,
-									rather than a difference in what it permits them to say.
+									Any language will let you say all of this. Some of them make you.
 								</p>
 							</div>
 						{/if}
@@ -446,8 +440,8 @@
 							</div>
 							<div class="un-fossil-kids">
 								<div><span class="src">English </span>wheel</div>
-								<div><span class="src">Greek </span>kúklos &mdash; which gives us cycle, bicycle, encyclopedia</div>
-								<div><span class="src">Sanskrit </span>cakra &mdash; which gives us chakra</div>
+								<div><span class="src">Greek </span>kúklos, which gives us cycle, bicycle, encyclopedia</div>
+								<div><span class="src">Sanskrit </span>cakra, which gives us chakra</div>
 								<div><span class="src">Old Norse </span>hjól</div>
 							</div>
 							<div class="un-fossil-body">
@@ -475,8 +469,8 @@
 								<span class="un-fossil-fam">the same ancestor</span>
 							</div>
 							<div class="un-fossil-kids">
-								<div><span class="src">Greek </span>méli &mdash; surviving in English as mellifluous</div>
-								<div><span class="src">Latin </span>mel &mdash; surviving in English as molasses</div>
+								<div><span class="src">Greek </span>méli, surviving in English as mellifluous</div>
+								<div><span class="src">Latin </span>mel, surviving in English as molasses</div>
 								<div><span class="src">English </span>mildew, which was originally mildeāw, ‘honey-dew’</div>
 								<div><span class="src">Hittite </span>milit</div>
 							</div>
@@ -585,7 +579,7 @@
 			</section>
 
 			<section class="un-section">
-				<h2>Grammar is not designed. It wears down out of ordinary sentences.</h2>
+				<h2>Grammar wears down out of ordinary sentences.</h2>
 				<p class="un-lead">
 					Nobody sat down and invented the future tense. No committee decided that English needed a
 					way to mark politeness, or that French required two separate words in order to say no.
@@ -724,15 +718,13 @@
 						textbook, and at first glance the method appears to have failed.
 					</p>
 					<p>
-						<strong>It is the exact opposite of a failure.</strong>
-						<span class="un-term">Caballus</span> is a real Latin word, and it is attested. It is the
+						<strong>It has worked better than anybody asked it to.</strong> <span class="un-term">Caballus</span> is a real Latin word, and it is attested. It is the
 						everyday term for a nag or a workhorse, the word soldiers and farmers actually used.
 						<span class="un-term">Parabolare</span> is late spoken Latin for holding forth at somebody.
 					</p>
 					<p>
-						The method did not recover the language of Cicero, because the Romance languages are
-						not descended from the language of Cicero. They are descended from what people were
-						saying to each other in the street. So the reconstruction is correct, and it is
+						The Romance languages are descended from what people were saying to each
+						other in the street, and Cicero did not write that down. So the reconstruction is correct, and it is
 						correct about something that the written record had been quietly hiding for two
 						thousand years.
 					</p>
@@ -770,13 +762,11 @@
 						and that is still being used today to order a coffee.
 					</p>
 					<p>
-						That is the part worth sitting with for a moment. Basque is not strange for being
-						alone. It is a perfectly ordinary language, behaving in perfectly ordinary ways. It is
-						simply the last one.
+						Basque is a perfectly ordinary language, behaving in perfectly ordinary
+						ways. It is simply the last one.
 					</p>
 					<p>
-						Everything it was once related to is gone. Not badly recorded, not partially preserved:
-						gone, without a wordlist, without a cousin, without a name. Western Europe before
+						Everything it was once related to is gone, without a wordlist, without a cousin, without a name. Western Europe before
 						Indo-European was full of languages, and Basque is the only one anybody will ever be
 						able to hear.
 					</p>

@@ -39,8 +39,7 @@
 				<h2>One monument, two languages, two incompatible accounts.</h2>
 				<p class="un-lead">
 					Historians call the centuries after the fall of the Roman empire the early medieval
-					period. The older nickname, the Dark Ages, was never really about the people who lived
-					through it. It was about the sources.
+					period. The older nickname, the Dark Ages, was a complaint about the sources.
 				</p>
 				<p>
 					There is far less surviving writing from these six hundred years than from the periods
@@ -62,8 +61,8 @@
 					that moment the richest and most sophisticated state on earth.
 				</p>
 				<p>
-					The stones carry the oldest substantial writing in any Turkic language &mdash; the family
-					that includes modern Turkish. They also carry a second inscription, in Chinese. The two
+					The stones carry the oldest substantial writing in any Turkic language, the
+					family that includes modern Turkish. They also carry a second inscription, in Chinese. The two
 					texts do not say the same thing, because they were meant for two different audiences who
 					were never going to read them side by side.
 				</p>
@@ -111,7 +110,7 @@
 					<p>
 						The other faces are written in Old Turkic, in an alphabet cut specifically for the
 						purpose, and the audience has changed completely. Bilge Khagan is addressing the
-						Turks directly, in his own voice, and he is not being diplomatic in the slightest.
+						Turks directly, in his own voice, and he has dropped the diplomacy entirely.
 					</p>
 					<p>
 						His argument is that Chinese generosity is a technique. Sweet words and soft silk are
@@ -149,7 +148,7 @@
 				<p class="un-lead">
 					A nation almost always presents itself as old. That is what national stories are for.
 					They explain that the people in charge have been here all along, that the borders follow
-					something real, and that the whole arrangement is natural rather than recent.
+					something real, and that the whole arrangement is natural.
 				</p>
 				<p>
 					In this period the claim is often demonstrably new. Groups that had existed for two or
@@ -213,8 +212,8 @@
 							Gaul.
 						</p>
 						<p>
-							It is a very useful pedigree. It makes the Franks cousins of the Romans rather than
-							the people who replaced them. It presents their arrival in Gaul as a kind of
+							It is a very useful pedigree. It makes the Franks cousins of the Romans
+							they had replaced. It presents their arrival in Gaul as a kind of
 							homecoming. And it writes them into the single most prestigious story available
 							anywhere in the Latin world.
 						</p>
@@ -223,8 +222,8 @@
 						<p>
 							The name arrives earlier than the story, and from the opposite direction.
 							<strong>Frank</strong> appears in Roman writing of the third century as a term for a
-							shifting coalition of groups along the lower Rhine. It was not the name of a nation
-							with a homeland and a memory. It was closer to Roman shorthand for whoever was
+							shifting coalition of groups along the lower Rhine. It was close to
+							Roman shorthand for whoever was
 							currently causing trouble in that direction.
 						</p>
 						<p>
@@ -253,8 +252,8 @@
 						</p>
 						<p>
 							The Slavic peoples of the north, it says, were quarrelling among themselves and could
-							not govern. So they sent across the sea to the Varangians &mdash; Scandinavians, in
-							other words &mdash; and asked them to come and take charge. Three brothers accepted
+							not govern. So they sent across the sea to the Varangians
+							(Scandinavians, in other words) and asked them to come and take charge. Three brothers accepted
 							the invitation, and the eldest, Rurik, founded a dynasty that would still be ruling
 							six centuries later.
 						</p>
@@ -263,8 +262,8 @@
 						<p>
 							Two things sit awkwardly with that account. The first is the name itself.
 							<span class="un-term">Rus&rsquo;</span> most likely reached Slavic through Finnish,
-							from an Old Norse word connected with rowing and the men who did it. That points
-							towards Scandinavians turning up rather than being sent for.
+							from an Old Norse word connected with rowing and the men who did it. That
+							points towards Scandinavians turning up uninvited.
 						</p>
 						<p>
 							The second is the date. The chronicle was put together roughly two hundred years
@@ -315,7 +314,7 @@
 							needs accounting for.
 						</p>
 						<p>
-							<strong>Look at the position it produces rather than at the theology.</strong>
+							<strong>Look at the position it produces.</strong>
 							The Khazars sat between two expanding empires, each of which claimed authority over
 							its own co-religionists wherever in the world they happened to live. Taking a third
 							faith placed the Khazar realm outside both of those claims at once.
@@ -363,7 +362,7 @@
 				{/snippet}
 				{#snippet maniBack()}
 					<p>
-						The figure is not a Buddha. It is Mani, a religious teacher born in Mesopotamia in the
+						The figure is Mani, a religious teacher born in Mesopotamia in the
 						third century, and the hall is a Manichaean one.
 					</p>
 					<p>
@@ -374,10 +373,7 @@
 						completely that its founder ended up with a Buddha's title.
 					</p>
 					<p>
-						<strong>
-							It is tempting to call that a disguise. It is more accurate to call it the price of
-							travelling at all.
-						</strong>
+						<strong>That is the price of travelling at all.</strong>
 						A religion crossing a border has no choice but to be said in words that already exist
 						on the other side, and those words arrive with meanings of their own already attached.
 					</p>
@@ -408,7 +404,7 @@
 					</p>
 				{/snippet}
 				{#snippet iconBack()}
-					<p>The question underneath is not about taste at all. It is about what kind of thing an image actually is.</p>
+					<p>The question underneath is what kind of thing an image actually is.</p>
 					<p>
 						If a painting of a saint is pigment and board and nothing more, then bowing to it is
 						foolish at best and idolatry at worst. If the image somehow participates in the person
@@ -416,8 +412,8 @@
 					</p>
 					<p>
 						<strong>Those two positions cannot be met in the middle.</strong>
-						They do not disagree about how much respect an object deserves, which would be
-						negotiable. They disagree about what the object is. Monasteries were emptied and
+						How much respect an object deserves would be negotiable. They disagree about
+						what the object is. Monasteries were emptied and
 						careers ended over it, on and off, for more than a hundred years.
 					</p>
 				{/snippet}
@@ -451,10 +447,11 @@
 					<p>It could not possibly be a straight transfer, because the vocabulary did not exist yet.</p>
 					<p>
 						Greek philosophy draws distinctions for which Arabic had no settled words. The
-						translators had to build the terms, argue about them, and reach agreements &mdash; and
-						every later reader inherited those agreements without any sign that a decision had
-						ever been taken. One translator, Hunayn ibn Ishaq, had a reputation for chasing a
-						better manuscript across provinces rather than working from a poor copy.
+						translators had to build the terms, argue about them, and reach agreements,
+						and every later reader inherited those agreements without any sign that a decision had
+						ever been taken. One translator, Hunayn ibn Ishaq, had a reputation for
+						chasing a better manuscript across provinces when the copy in front of him
+						was poor.
 					</p>
 					<p>
 						<strong>The consequences run a very long way downstream.</strong>
@@ -571,9 +568,9 @@
 				{#snippet bedeFront()}
 					<p>
 						Bede was a monk in the north of England and the finest historian anybody in western
-						Europe produced for several centuries. He had a low opinion of the British church
-						&mdash; meaning the Christianity of the Britons, who had been in Britain before the
-						English arrived.
+						Europe produced for several centuries. He had a low opinion of the British
+						church, meaning the Christianity of the Britons, who had been in Britain
+						before the English arrived.
 					</p>
 					<p>
 						It calculated Easter by the wrong method. Its clergy wore the wrong haircut. And worst
@@ -589,7 +586,7 @@
 						wrong.
 					</p>
 					<p>
-						<strong>This turns out to be the normal situation rather than an oddity.</strong> You
+						<strong>This turns out to be the normal situation.</strong> You
 						cannot argue against a practice without first describing it, in enough detail that
 						your reader knows which practice you mean.
 					</p>
@@ -688,20 +685,16 @@
 				{/snippet}
 
 				<p style="margin-top: 2.2rem;">
-					Nothing is missing from the Mugh documents. They have been read, catalogued and
-					published in full. Every legal formula is intact and the handwriting is clear.
-				</p>
-				<p>
-					What is not there is Divashtich himself. Not the man's motives. Not what he believed he
-					was doing on that mountain. Not whether he expected the terms of his surrender to be
-					honoured.
+					The Mugh documents are complete, and Divashtich is absent from them: his
+					motives, what he believed he was doing on that mountain, whether he expected the
+					terms of his surrender to be honoured.
 				</p>
 				<p>
 					He kept the sort of records that a person keeps, and
 					<strong>a person does not write down the thing you want to know.</strong>
 				</p>
 				<p style="color: var(--un-ink-soft);">
-					The other face is always there. It is simply not always the one you were looking for.
+					The other face is always there. Sometimes it is a contract about a garden.
 				</p>
 
 				<div class="un-colophon">The Other Face &middot; the unhurried edition</div>

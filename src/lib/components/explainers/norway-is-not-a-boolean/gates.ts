@@ -115,7 +115,7 @@ const YAML_FILE: Specimen = {
 		],
 		[
 			'catalogued: 1998-11-02T09:00:00Z',
-			technical.cost('A timestamp under 1.1 and a plain string under the 1.2 core schema. Which you get depends on the library, not on the file.')
+			technical.cost('A timestamp under 1.1 and a plain string under the 1.2 core schema. Which you get depends on the library.')
 		],
 		['note: |'],
 		['  Bent, and mended in antiquity.'],
@@ -607,7 +607,7 @@ const NDJSON_FILE: Specimen = {
 		[
 			'{"accession":"007","object":"Disc brooch","found_in":"NO"}',
 			gain('Adding an object means adding a line. Nothing has to be opened, re-written and closed. A power cut costs you one object and leaves the catalogue standing.'),
-			technical.gain('Append a record by appending a line. tail -f works, a stream has no closing bracket to wait for, and a truncated write costs one record rather than the file.')
+			technical.gain('Append a record by appending a line. tail -f works, a stream has no closing bracket to wait for, and a truncated write costs one record.')
 		],
 		['{"accession":"041","object":"Pin","found_in":"NO"}'],
 		[
@@ -742,7 +742,7 @@ export const GATES: Gate[] = [
 				verdict: 'The kindest to read, and the one that punishes a stray space.',
 				paragraphs: [
 					'This is the most comfortable of the three for a person, and it is not close. Remarks are allowed, long passages of prose survive intact and the shape of the file matches the shape of the thing.',
-					'The bill arrives elsewhere. Because meaning is carried by how far a line is indented, an accidental space changes what the file says, and it changes it silently. There is no error, just a different answer.'
+					'The bill arrives elsewhere. Because meaning is carried by how far a line is indented, an accidental space changes what the file says, and it changes it silently. You get a different answer and no error.'
 				],
 				specimen: YAML_FILE,
 				finePrint: [{ summary: 'The full case for and against YAML', docket: docket('YAML') }]
@@ -767,7 +767,7 @@ export const GATES: Gate[] = [
 		leadByMarker: {
 			position: 'This matters more for what you chose than for the alternatives, and it is worth saying plainly before you find out the hard way. The style you picked is the one where values are written bare, without fences around them, so working out what they are is done by looking at them.',
 			tags: 'What you chose has an unusual position here. Naming both ends tells a machine where a value stops, and tells it nothing whatever about what the value is. Everything in an XML file is text until something separate says otherwise.',
-			punctuation: 'What you chose already helps, and not as much as it looks. Fencing a value in quotation marks does mark it as words. But nothing forces you to use the quotes, and a number written without them is a number.'
+			punctuation: 'What you chose already helps, though less than it looks. Fencing a value in quotation marks does mark it as words. But nothing forces you to use the quotes, and a number written without them is a number.'
 		},
 		text: 'Your file now contains the two letters NO, standing for Norway. When a machine reads that back, how does it know those two letters are the name of a country and not the word no?',
 		options: [
@@ -780,7 +780,7 @@ export const GATES: Gate[] = [
 				verdict: 'Then Norway is gone.',
 				paragraphs: [
 					'In the most widely used format that does this, the bare letters NO are one of the ways of writing the word no. So are Y, N, yes, on and off. Your country becomes a false, silently, with no error anywhere.',
-					"The same rule eats the rest of the record. The accession number 007 becomes the number 7, and a catalogue search for 007 finds nothing. The weight 12.50 becomes 12.5, and the final zero was not decoration: it was the curator's claim about how precisely the thing had been weighed. That claim is now unrecoverable."
+					"The same rule eats the rest of the record. The accession number 007 becomes the number 7, and a catalogue search for 007 finds nothing. The weight 12.50 becomes 12.5, and the final zero was the curator's claim about how precisely the thing had been weighed. That claim is now unrecoverable."
 				],
 				specimen: GUESSED_FILE,
 				finePrint: [
@@ -903,7 +903,7 @@ export const GATES: Gate[] = [
 					{
 						summary: 'What YAML does with the same line',
 						paragraphs: [
-							'catalogued: 1998-11-02T09:00:00Z is a timestamp under YAML 1.1 and a plain string under the 1.2 core schema. Which you get depends on the library, not on the file.'
+							'catalogued: 1998-11-02T09:00:00Z is a timestamp under YAML 1.1 and a plain string under the 1.2 core schema. Which you get depends on the library.'
 						]
 					}
 				]
@@ -1005,7 +1005,7 @@ export const GATES: Gate[] = [
 				verdict: 'Then most of the argument evaporates, and a different one starts.',
 				paragraphs: [
 					'If no human ever opens it, remarks are dead weight, readability is worth nothing and you should be asking about size, speed and what happens when one end is updated before the other.',
-					'That is a real question with real answers, and the honest ones are not text files at all. They are formats where the meaning of the bytes lives in a separate agreed document, so the file itself is unreadable and very small. You give up being able to look at it, which sounds trivial until two in the morning arrives after all.'
+					'That is a real question with real answers, and the honest ones are formats where the meaning of the bytes lives in a separate agreed document, so the file itself is unreadable and very small. You give up being able to look at it, which sounds trivial until two in the morning arrives after all.'
 				],
 				finePrint: [
 					{
@@ -1081,7 +1081,7 @@ export const GATES: Gate[] = [
 		id: 'many',
 		heading: 'Four hundred thousand of them.',
 		lead: [
-			'Everything so far has assumed one object. Quantity is not a bigger version of the same problem; past a certain size it is a different problem, and the format that was right for one is usually wrong.'
+			'Everything so far has assumed one object. Past a certain size, quantity becomes a different problem, and the format that was right for one is usually wrong.'
 		],
 		text: 'So far there is one brooch. The museum has four hundred thousand objects and adds a few every week.',
 		options: [
@@ -1184,7 +1184,7 @@ export const GATES: Gate[] = [
 				verdict: 'Which is what almost everybody does, and it is a defensible answer.',
 				paragraphs: [
 					'Somebody at one end writes a translation between the two systems. It takes a fortnight and it works. It then has to be maintained by a person who understands both catalogues, for ever.',
-					'That cost is real but it is bounded, and it is paid by someone who is already there. The other two answers are not obviously better; they are differently expensive.'
+					'That cost is real but it is bounded, and it is paid by someone who is already there. The other two answers are differently expensive.'
 				]
 			},
 			shared: {

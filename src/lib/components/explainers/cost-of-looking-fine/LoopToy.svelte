@@ -63,19 +63,19 @@
 				Look at which gauges moved. Dread dropped and the chance of starting recovered: those are
 				the executive drag, and medication and external structure act on them directly. The
 				standard did not move. That one belongs to the reasoning trait and to years of evidence,
-				and a prescription does nothing to it. This is why people describe a late diagnosis as a
-				relief and not a cure: the loop gets slower, but the residue of every previous lap is still
+				and a prescription does nothing to it. This is why people describe a late diagnosis as
+				a relief: the loop gets slower, but the residue of every previous lap is still
 				there to be worked through.
 			{:else if laps >= 4}
 				By now the task itself is nearly irrelevant. The loop runs on what the loop produces: the
 				standard is so high that anything that could be produced would fail it, dread makes
-				starting close to impossible, and hyperfocus &mdash; which needs something it wants to grip
-				&mdash; will not come to something that only frightens. Nothing about this person&rsquo;s
+				starting close to impossible, and hyperfocus, which needs something it wants to
+				grip, will not come to something that only frightens. Nothing about this person&rsquo;s
 				reasoning has changed since lap one. Everything about their odds has.
 			{:else}
 				Lap {laps + 1}. Watch the four gauges: none of them reset. Notice that the two traits take
-				alternate turns &mdash; one supplies the standard and the rescue, the other the stall and
-				the sting &mdash; and that the two things going up belong to different traits. Neither could
+				alternate turns (one supplies the standard and the rescue, the other the stall and
+				the sting) and that the two things going up belong to different traits. Neither could
 				sustain the loop alone.
 			{/if}
 		</Readout>

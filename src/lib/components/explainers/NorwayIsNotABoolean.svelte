@@ -142,7 +142,7 @@
 		<section>
 			<h2>In 2020, geneticists renamed some human genes.</h2>
 			<p>
-				Not because the old names were wrong. Because spreadsheets kept changing them. A gene called
+				The old names were fine. Spreadsheets kept changing them. A gene called
 				SEPT2 would be opened in a spreadsheet and saved back as the second of September, and enough
 				published research had been quietly corrupted this way that the naming committee gave up
 				and changed the genes.
@@ -272,8 +272,7 @@
 							Quote every value in such a file and none of the failures above can reach you.
 						</p>
 						<p>
-							It is a discipline rather than a property, which is the difference that matters.
-							Nothing in the file enforces it and no error appears when somebody forgets. Somebody will forget.
+							It is a discipline, and disciplines lapse. Nothing in the file enforces it and no error appears when somebody forgets. Somebody will forget.
 						</p>
 					</div>
 				{/if}
@@ -306,16 +305,16 @@
 				</p>
 				<p>
 					You have now made ten decisions, and between them they are most of what separates every
-					format anybody uses. Not one of them was about syntax. They were about who is coming, what
+					format anybody uses. Underneath, they were about who is coming, what
 					they are allowed to assume and what the file is willing to promise.
 				</p>
 				<div class="points">
 					<div class="point">
 						<div class="point-n">The first</div>
 						<p>
-							<strong>Every format guesses on your behalf.</strong> The question is never whether it
-							guesses but whether it tells you when. A format that turns NO into no is not broken; it
-							is doing precisely what it was designed to do, at the wrong moment, to the wrong two
+							<strong>Every format guesses on your behalf.</strong> What varies is
+							whether it tells you when. A format that turns NO into no is doing
+							precisely what it was designed to do, at the wrong moment, to the wrong two
 							letters.
 						</p>
 					</div>
@@ -347,7 +346,7 @@
 					<li><span class="nm">TOML</span> Built for files a person edits, and the only one here that treats a date as a date. Awkward once things nest deeply.</li>
 					<li><span class="nm">.env</span> The floor. Twelve lines of text with no kinds, no lists and no rules of any sort. Every system in the world already reads it.</li>
 					<li><span class="nm">XML</span> The only one that can mark up a sentence from the inside, which is why every document you have ever opened is made of it. Heavy on every line.</li>
-					<li><span class="nm">Turtle and JSON-LD</span> Statements rather than records, named so that strangers can join theirs to yours. You pay for that first and alone.</li>
+					<li><span class="nm">Turtle and JSON-LD</span> Statements, named so that strangers can join theirs to yours. You pay for that first and alone.</li>
 					<li><span class="nm">CSV</span> One line per thing, commas between. It goes anywhere and understands nothing, and a spreadsheet can rewrite your data on the way in.</li>
 					<li><span class="nm">NDJSON</span> One line per thing, but each line properly fenced. What you want the moment there is more than one of something.</li>
 					<li><span class="nm">SQLite</span> Not a text file at all. The one arrangement here where a single fact can be changed without rewriting everything around it, which is why national libraries keep things in it.</li>
@@ -371,10 +370,9 @@
 								gets updated in place, no text format is the answer and SQLite is.
 							</p>
 							<p class="fine-text">
-								The cost that bites is never verbosity. It is the ambiguity surface plus the version
-								skew, meaning the gap between the specification you wrote against and the one the
-								reader implements. JSON's surface is tiny and its skew is nil, and that, rather than
-								any elegance, is why it won. YAML's surface is the largest here by an order of
+								The cost that bites is the ambiguity surface plus the version skew, meaning the gap between the specification you wrote against and the one the
+								reader implements. JSON's surface is tiny and its skew is nil, and
+								that is why it won. YAML's surface is the largest here by an order of
 								magnitude. TOML acquired skew for the first time in December 2025 and is still
 								absorbing it. <code>.env</code> has no specification at all, which makes its surface
 								unmeasurable and its blast radius small enough that nobody minds.
@@ -396,8 +394,8 @@
 					<h3>What this page costs</h3>
 					<p>
 						This is a recommendation, so it is a party and owes the same accounting as
-						everything above. The framing here rewards formats with small specifications, which is a
-						preference rather than a fact. It undersells YAML: the ergonomics genuinely are better
+						everything above. The framing here rewards formats with small specifications, which
+						is my preference. It undersells YAML: the ergonomics genuinely are better
 						than anything else here, and most of the failures listed get caught by schema validation
 						you should be running regardless.
 					</p>
@@ -413,12 +411,11 @@
 						that the fix is currently its own problem.
 					</p>
 					<p>
-						The RDF answer is the one to distrust hardest, because it was added on my recommendation
-						rather than requested. Its costs land on whoever adopts first and its benefits are
+						The RDF answer is the one to distrust hardest, because nobody asked for it
+						and I added it anyway. Its costs land on whoever adopts first and its benefits are
 						network effects that may never arrive, and twenty-five years of the semantic web mostly
-						not happening is evidence against the case above rather than a tooling accident somebody
-						will fix. Weighted honestly, JSON-LD as schema.org markup is the recommendation and the
-						triple model is a curiosity you should find interesting rather than adopt.
+						not happening is evidence against the case above. Weighted honestly, JSON-LD as schema.org markup is the recommendation and the
+						triple model is a curiosity: enjoy it and leave it alone.
 					</p>
 					<p>
 						The form costs something too. Each answer shows only its own consequences, so one
@@ -432,8 +429,7 @@
 		<footer>
 			A companion to <a href="{base}/explainer/what-exists"><em>What Exists</em></a>, which stopped where
 			this one starts.<br />
-			Specimen values are synthetic. Line and byte counts are computed from the rendered text rather
-			than asserted.<br />
+			Specimen values are synthetic. Line and byte counts are computed from the rendered text.<br />
 			TOML 1.1.0 released 18 December 2025; ecosystem support was still uneven at the start of 2026
 			and worth checking against your own parser.<br />
 			RDF 1.1 remains the standing W3C Recommendation. RDF 1.2, which adds triple terms, was a

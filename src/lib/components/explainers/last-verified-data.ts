@@ -70,7 +70,7 @@ export const DECISIONS: Decision[] = [
 			},
 			b: {
 				for: "The diligent middle, and the one almost everybody picks. Per-change judgement is preserved, every update has a named human attached to it, and a bad proposal can be stopped individually rather than in a lump.",
-				against: "Fifteen changes with rationale and sources attached is an evening nobody has. It does not fail loudly. It degrades at about the third change, into approving things that look reasonable, and nothing anywhere records that the degradation happened. You will believe you built option b and you will be running option c."
+				against: "Fifteen changes with rationale and sources attached is an evening nobody has. It fails quietly. It degrades at about the third change, into approving things that look reasonable, and nothing anywhere records that the degradation happened. You will believe you built option b and you will be running option c."
 			},
 			c: {
 				for: "The only option that has budgeted honestly. A fixed hour spent deliberately on three flagged items is worth more than the same hour spread across fifteen, and saying so out loud lets you design where the hour goes.",
@@ -95,7 +95,7 @@ export const DECISIONS: Decision[] = [
 		],
 		consequences: {
 			a: {
-				for: "The only option where somebody reads the document rather than the changes. It is the only one that can catch a problem which is not located in any particular edit, and there is no substitute for having read the thing you are about to teach.",
+				for: "The only option where somebody reads the document itself. It is the only one that can catch a problem which is not located in any particular edit, and there is no substitute for having read the thing you are about to teach.",
 				against: "Generated modules in this tool's own output archive run to five and six thousand words, so this is ten pages a cycle for volunteers with jobs, and the changes are invisible inside it. Nothing on the page distinguishes a sentence the expert wrote from one a cascade wrote last month. Reading all of it and noticing none of it is a real and common outcome, and it looks identical to diligence."
 			},
 			b: {
@@ -103,7 +103,7 @@ export const DECISIONS: Decision[] = [
 				against: "Code review works because a reviewer can run the tests. Prose has no behaviour to check against, so a plausible diff is an accepted diff. And a diff reports what moved: anything that broke by standing still is absent from it by construction, and absent is not a state the reader can see."
 			},
 			c: {
-				for: "Cheapest to read, and the only one that can tell you <em>why</em> a change was made, because a rationale is not recoverable from the text afterwards. If you want a council to understand the reasoning rather than just the edit, this is the only option that carries any.",
+				for: "Cheapest to read, and the only one that can tell you <em>why</em> a change was made, because a rationale is not recoverable from the text afterwards. If you want a council to understand the reasoning, this is the only option that carries any.",
 				against: "The account is written by the process that made the changes. A summary that missed a consequence does not mention the consequence it missed, and reads exactly like a summary that missed nothing. You cannot tell the two apart from the summary, which is the only thing you are looking at."
 			}
 		},
@@ -127,15 +127,15 @@ export const DECISIONS: Decision[] = [
 		consequences: {
 			a: {
 				for: "This is right about every individual change, and the alternative of spreading attention evenly is demonstrably worse. Nobody should spend a volunteer week arguing about a version number, and a tool that cannot tell a version bump from a pedagogical rewrite is not worth having.",
-				against: "Confidence measures whether a claim about the world is true. A version bump scores about as high as anything can, and a version bump is precisely the edit that can invalidate the sentences around it without touching them. The quick-accept pile is not the pile where the risk is absent. It is the pile where the risk is concentrated and the attention has been deliberately removed."
+				against: "Confidence measures whether a claim about the world is true. A version bump scores about as high as anything can, and a version bump is precisely the edit that can invalidate the sentences around it without touching them. The quick-accept pile is where the risk is concentrated and the attention has been deliberately removed."
 			},
 			b: {
 				for: "The only sort aimed at what actually causes the harm, and the only one that could in principle arrive at a sentence nobody edited, by reaching it along a dependency from one that was. If any option on this page can catch the thing coming, it is this one.",
 				against: "Somebody has to author the dependency graph, by hand, over prose. The edge you did not think of is the edge that breaks, and it is unavailable for exactly the reason it broke: nobody was thinking about it. The graph also costs more to maintain than the document it describes."
 			},
 			c: {
-				for: "No false priority anywhere in the system, and no confidence number carrying weight it cannot support. Whatever does get read is read properly, by somebody making their own judgements about what matters, in the order the material actually comes in, which is also the order the cohort will meet it. There is something to be said for a reviewer whose sense of a module is built the same way a learner's will be, rather than assembled out of whichever fragments a machine flagged.",
-				against: "The back half of the module is never reached. Not sometimes: every cycle, and it is the same back half every time, so one end of every module in the course accumulates changes that no human has ever looked at. It is also the end where the harder material lives, because that is how modules are built."
+				for: "No false priority anywhere in the system, and no confidence number carrying weight it cannot support. Whatever does get read is read properly, by somebody making their own judgements about what matters, in the order the material actually comes in, which is also the order the cohort will meet it. There is something to be said for a reviewer whose sense of a module is built the same way a learner's will be.",
+				against: "The back half of the module is never reached, and it is the same back half every cycle, so one end of every module in the course accumulates changes that no human has ever looked at. It is also the end where the harder material lives, because that is how modules are built."
 			}
 		},
 		after: null
@@ -157,16 +157,16 @@ export const DECISIONS: Decision[] = [
 		],
 		consequences: {
 			a: {
-				for: "Nobody has pre-decided what counts, so a warning published somewhere unfashionable can still reach the document. Every list ever written has excluded the thing that turned out to matter, and this is the only option that does not. It is also the only one that keeps working when the field moves somewhere nobody expected: a list has to be updated by a human who noticed, and noticing is the thing in short supply here. The absence of a list is not an absence of judgement, it is a decision to place the judgement later, at the point where somebody reads the result.",
+				for: "Nobody has pre-decided what counts, so a warning published somewhere unfashionable can still reach the document. Every list ever written has excluded the thing that turned out to matter, and this is the only option that does not. It is also the only one that keeps working when the field moves somewhere nobody expected: a list has to be updated by a human who noticed, and noticing is the thing in short supply here. Going without a list places the judgement later, at the point where somebody reads the result.",
 				against: "Current becomes whatever is being written about most, and what is being written about most is whatever launched. The tool inherits the enthusiasm of the internet with no way to discount it, and enthusiasm is loudest exactly where the evidence is thinnest. It is also unauditable in a way the others are not: when a council asks why a change was proposed, the answer is a URL somebody found, and there is no standing artefact anybody can review or argue with before the fact."
 			},
 			b: {
-				for: "Reviewable, auditable, versioned, and it keeps the obvious rubbish out. Somebody can be held responsible for the list, which is more accountability than either of the other two can offer, and it is a genuine artefact of judgement rather than a shrug.",
-				against: "For four entries it is a claim that trust is a property of a hostname, and medium.com is millions of authors behind one domain name. And the question being asked is <em>has this gone stale</em>, which the eleven vendor-owned entries are structurally unable to answer with a no, because their product is the answer being yes. That is not a flaw in this particular list. Any list assembled by somebody who works in a field will be made of the places that field publishes."
+				for: "Reviewable, auditable, versioned, and it keeps the obvious rubbish out. Somebody can be held responsible for the list, which is more accountability than either of the other two can offer, and it is a genuine artefact of judgement.",
+				against: "For four entries it is a claim that trust is a property of a hostname, and medium.com is millions of authors behind one domain name. And the question being asked is <em>has this gone stale</em>, which the eleven vendor-owned entries are structurally unable to answer with a no, because their product is the answer being yes. Every list has this flaw. Any list assembled by somebody who works in a field will be made of the places that field publishes."
 			},
 			c: {
-				for: "The only non-commercial signal available anywhere in this design, and the only evidence in the building that is about learners rather than about the field. When it fires it is real, because somebody actually hit it. It is also the only source here that can see a requirement rather than a version: nobody publishes an article saying a brief has become unrunnable on a laptop, and a cohort that could not run it knows.",
-				against: "It can only report on things somebody already tried, so it has no reach into anything new, and it lags by exactly one module. A cohort has to fail at something before it becomes visible, which makes it a record of damage rather than a warning. And it needs somebody to collect it, which is a job nobody has been given, on a course whose whole problem is that nobody has time for the jobs they already have."
+				for: "The only non-commercial signal available anywhere in this design, and the only evidence in the building that is about learners. When it fires it is real, because somebody actually hit it. It is also the only source here that can see a requirement: nobody publishes an article saying a brief has become unrunnable on a laptop, and a cohort that could not run it knows.",
+				against: "It can only report on things somebody already tried, so it has no reach into anything new, and it lags by exactly one module. A cohort has to fail at something before it becomes visible, which makes it a record of damage. And it needs somebody to collect it, which is a job nobody has been given, on a course whose whole problem is that nobody has time for the jobs they already have."
 			}
 		},
 		after: null
@@ -188,15 +188,15 @@ export const DECISIONS: Decision[] = [
 		consequences: {
 			a: {
 				for: "The only option where the expert's text stays the reference permanently, so drift is always measured against something a human definitely understood. It is also the only one under which the question an incoming council most wants answered, how far is this from what a qualified person actually designed, has an answer at all, in year one or year five. Every other option here answers that question with a shrug and a date.",
-				against: "The diff grows every cycle. By the fourth run it is longer than the module, so it stops being read, and a diff nobody reads has quietly become the whole document with none of the advantages of being the whole document. The growth is not useful growth either: the second cycle's distance is informative and the eighth cycle's is archaeology, a record of a document that no longer exists being compared to one nobody remembers."
+				against: "The diff grows every cycle. By the fourth run it is longer than the module, so it stops being read, and a diff nobody reads has quietly become the whole document with none of the advantages of being the whole document. The growth stops being useful, too: the second cycle's distance is informative and the eighth cycle's is archaeology, a record of a document that no longer exists being compared to one nobody remembers."
 			},
 			b: {
 				for: "This is what acceptance means, and it is the only thing that keeps a diff small enough to be read. Every affordable review in this design depends on it. A human looked at this and said yes, and a design that ignores that has thrown away its only human signal. It is also the only option that treats a council as having done something: refuse it and you are telling four volunteers who gave up a week that their approval changed nothing about what happens next, which is both untrue and a good way to stop getting volunteers.",
-				against: "The expert recedes by one acceptance at a time, and each of those acceptances was granted by somebody reading a diff rather than the document. The mechanism that arrests the drift is the mechanism that discards the baseline, and at no point does anybody do anything wrong. It is invisible from inside for the same reason: every individual step is a small, well-earned, obviously correct move, and there is no cycle in which the recession is large enough for anybody to remark on it."
+				against: "The expert recedes by one acceptance at a time, and each of those acceptances was granted by somebody reading a diff. The mechanism that arrests the drift is the mechanism that discards the baseline, and at no point does anybody do anything wrong. It is invisible from inside for the same reason: every individual step is a small, well-earned, obviously correct move, and there is no cycle in which the recession is large enough for anybody to remark on it."
 			},
 			c: {
 				for: "The only option that tracks staleness separately from change, which is the distinction everything on this page has turned on. A line unread through four cycles is exactly the line this brief lost, and it is invisible to every other mechanism here precisely because nothing happened to it. It also gives human-verified a meaning that survives contact with a diff, since a line becomes verified by somebody having looked at that line.",
-				against: "It spends the scarce hour on text nobody has any reason to suspect, and decision one established that the hour is roughly an evening. Somebody has to choose the number four, and nobody can defend it: too high and it never fires, too low and councils re-read material that was fine. And it does not find anything. It forces a look, and somebody looking at an unchanged line with no reason to doubt it will read straight past."
+				against: "It spends the scarce hour on text nobody has any reason to suspect, and decision one established that the hour is roughly an evening. Somebody has to choose the number four, and nobody can defend it: too high and it never fires, too low and councils re-read material that was fine. And all it does is force a look, and somebody looking at an unchanged line with no reason to doubt it will read straight past."
 			}
 		},
 		after: null
@@ -206,7 +206,7 @@ export const DECISIONS: Decision[] = [
 export const INSERTS: Insert[] = [
 	{ id: "I1", at: 2, when: (picks) => picks[0] === "c" && picks[1] === "b",
 		label: "Because of your first answer",
-		text: "You chose to approve changes in a batch, and then chose to show that batch as a diff. Those are the same object. This decision did not add any scrutiny to the last one; it gave a name to the thing you had already picked." },
+		text: "You chose to approve changes in a batch, and then chose to show that batch as a diff. Those are the same object. This decision gave a name to the thing you had already picked." },
 	{ id: "I2", at: 2, when: (picks) => picks[0] === "a" && picks[1] === "a",
 		label: "Because of your first answer",
 		text: "Authoring every change and then reading the whole document is the arrangement that existed before anybody built a tool. What you have designed saves a council the research and nothing else. That is a defensible product, and it is a much smaller one than the thing being proposed." },
@@ -221,7 +221,7 @@ export const INSERTS: Insert[] = [
 		text: "You are sorting by confidence and sourcing from a fixed list, so the two decisions are now geared together. A change taken from a vendor's own documentation is about as well sourced as this system can measure, so it scores high, so it goes in the quick-accept pile. The vendor is the most confident party about its own release, and confidence is what you chose to sort on." },
 	{ id: "I6", at: 4, when: (picks) => picks[2] === "b" && picks[3] === "c",
 		label: "Because of your third answer",
-		text: "Both of your last two answers get their evidence from somewhere nobody publishes. A dependency graph is drawn by whoever maintains the document, and a cohort's failures are generated by learners, so between them these two are the only signals in the design that are not written by somebody with something to announce. Point the second at the first and the dependency edges start coming from things that actually broke instead of from what somebody thought to declare. Nobody has built that, and it would take longer than the course does." },
+		text: "Both of your last two answers get their evidence from somewhere nobody publishes. A dependency graph is drawn by whoever maintains the document, and a cohort's failures are generated by learners, so between them these two are the only signals in the design that are not written by somebody with something to announce. Point the second at the first and the dependency edges start coming from things that actually broke. Nobody has built that, and it would take longer than the course does." },
 	{ id: "I7", at: 4, when: (picks) => picks[3] === "a" && picks[0] === "c",
 		label: "Because of your first answer",
 		text: "An unfiltered supply of proposals feeding an approval step that reads a summary is the highest-throughput arrangement available here. It will produce the most current-looking document of any combination on this page, and it will do it fastest, and both of those are things somebody will report as success." },
@@ -236,7 +236,7 @@ export const INSERTS: Insert[] = [
 export const TAIL: Record<OptionKey, string> = {
 	a: "Which means this page is about to show you a system that made a different choice from yours, and the distance between the two is worth keeping in view.",
 	b: "Which is your answer, so from here you are watching your own design being run.",
-	c: "Which is not what it says it does, and it is what it does, and you are the only one on this page who has already admitted it."
+	c: "Which is what it really does, whatever it says, and you are the only one on this page who has already admitted it."
 };
 
 export const CASCADES: Cascade[] = [
@@ -267,7 +267,7 @@ export const TALLY: Record<string, TallyLine> = {
 	"1a": { gains: "A human has read every sentence before it enters.", costs: "Does not fit in a week, so the document drifts towards what this month's volunteers already knew." },
 	"1b": { gains: "Per-change judgement, with a named human on each update.", costs: "Degrades into batch approval by the third change, and nothing records that it did." },
 	"1c": { gains: "An honest budget, so you can decide where the hour goes.", costs: "You have written down that most changes enter unread." },
-	"2a": { gains: "Somebody reads the document rather than the changes.", costs: "Ten pages a cycle, and nothing marks which sentences are new." },
+	"2a": { gains: "Somebody reads the document itself.", costs: "Ten pages a cycle, and nothing marks which sentences are new." },
 	"2b": { gains: "Affordable review, with attention where something moved.", costs: "Anything that broke by standing still is absent by construction." },
 	"2c": { gains: "The only form that carries the reasoning.", costs: "Written by the process being reviewed, and a bad one reads like a good one." },
 	"3a": { gains: "No volunteer week spent arguing about version numbers.", costs: "Quick-accept is where the consequential edits are, and where the attention is not." },
@@ -275,7 +275,7 @@ export const TALLY: Record<string, TallyLine> = {
 	"3c": { gains: "No false priority and no unsupported number.", costs: "The back half of every module is never reached, every cycle." },
 	"4a": { gains: "No list, so an unfashionable warning can still arrive.", costs: "Current becomes whatever launched, at the volume of the internet." },
 	"4b": { gains: "Auditable, versioned, and somebody is accountable for it.", costs: "Trust as a property of a hostname, and eleven of the twenty-nine sell the answer." },
-	"4c": { gains: "The only signal about learners rather than about the field.", costs: "Lags by a module, and reports damage rather than warning of it." },
+	"4c": { gains: "The only signal about learners.", costs: "Lags by a module, and reports damage after it happens." },
 	"5a": { gains: "The expert stays the permanent reference.", costs: "The diff outgrows the module and stops being read." },
 	"5b": { gains: "Diffs stay short enough to actually read.", costs: "The baseline recedes one acceptance at a time, and nobody errs." },
 	"5c": { gains: "Tracks staleness separately from change, which nothing else here does.", costs: "Spends the scarce hour on a rota, on an interval nobody can defend." }

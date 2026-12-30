@@ -114,8 +114,8 @@
 
 	<div class="footnote">
 		Written down: {results.paper === null ? 'not yet' : results.paper ? 'right' : 'wrong'} &middot; In
-		your head: {results.head === null ? 'not yet' : results.head ? 'right' : 'wrong'}. Same puzzle for
-		everyone; this is a demonstration, not a test of you.
+		your head: {results.head === null ? 'not yet' : results.head ? 'right' : 'wrong'}. Same
+		puzzle for everyone; this is a demonstration.
 	</div>
 </Toy>
 

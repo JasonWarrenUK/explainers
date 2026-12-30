@@ -73,8 +73,8 @@
 					the words, set it running, and read what comes out.
 					<br />
 					<br />
-					The hard part is not making it produce a great deal. Anything can produce a great deal. The
-					hard part is making the things it produces feel meaningfully different from one another.
+					Getting a great deal out of it is easy. The hard part is making the things it
+					produces feel meaningfully different from one another.
 				</p>
 				<p class="register-stamp" aria-hidden="true">Find 0447 · Season II</p>
 			</header>
@@ -83,8 +83,8 @@
 				<h2>A word before this one starts.</h2>
 				<p class="un-lead">
 					Usually you get the explanation first and the evidence after. This one goes the other
-					way round: it asks for your opinion first, and opens the workings at the end. It seemed
-					only decent to say so before starting rather than afterwards.
+					way round: it asks for your opinion first, and opens the workings at the end. It
+					seemed only decent to say so before starting.
 				</p>
 				<p>It will make a good deal more sense at the end than it does at the beginning, which is the arrangement.</p>
 			</section>
@@ -212,7 +212,8 @@
 							<p>Now look at what happened next, because being right did not protect you from anything.</p>
 							<p>
 								The three finds in the second season were written up in the language of manufacture
-								— consistency of cut, of alloy, of finish — because that is what you had asked for.
+								(consistency of cut, of alloy, of finish) because that is what you had
+								asked for.
 								Every sentence pushed you further towards a conclusion you had already reached, and
 								the case would have felt as though it were strengthening.
 							</p>
@@ -229,7 +230,7 @@
 								Seven objects and no writing will not settle it, and no amount of care would have.
 							</p>
 							<p>
-								What is worth noticing is the second question rather than the first. You were asked
+								The second question is the one to look at. You were asked
 								why one object had no spiral, and you were offered three explanations. All three
 								assumed your reading was correct and asked only what sort of exception this was.
 							</p>
@@ -269,7 +270,7 @@
 							sit quietly.
 						</p>
 						<p>
-							<strong>That is a mechanism rather than a trick.</strong> A system that filters what somebody
+							<strong>That is the mechanism.</strong> A system that filters what somebody
 							sees through what they have already said will produce a person who grows more confident
 							and no more correct, without having been lied to once.
 						</p>
@@ -278,7 +279,7 @@
 			{/if}
 
 			<section class="un-section">
-				<h2>Making a lot of things is easy. Making them feel different is not.</h2>
+				<h2>Making a lot of things is easy. Making them feel different is the work.</h2>
 				<p class="un-lead">
 					The obvious way to judge a machine like this is by how much it can produce. By that
 					measure the generator on the left is far better than the one on the right. It has more
@@ -292,10 +293,8 @@
 					been given the same thing twice.
 				</p>
 				<p>
-					The numbers underneath are worth taking literally.
-					<strong>Think of a generator as a bag of tiles rather than as a machine.</strong>
-					You are not writing the words. You are deciding which tiles go in the bag, and then reaching
-					in. The number is how many tiles are in there.
+					The numbers underneath are literal counts. <strong>Think of a generator as a bag
+					of tiles.</strong> You decide which tiles go in the bag, and then you reach in. The number is how many tiles are in there.
 				</p>
 
 				<div class="un-fossil">
@@ -326,8 +325,7 @@
 				</p>
 				<p>
 					The first has more variety and no character at all, so its outputs blur into one another.
-					Variety and distinctiveness are not the same quantity, and past a certain point they pull
-					in opposite directions.
+					Past a certain point, variety and distinctiveness pull in opposite directions.
 				</p>
 
 				<h3>The same problem has a twin</h3>
@@ -348,8 +346,7 @@
 					indistinguishable from one another.
 				</p>
 				<p>
-					Neither failure is a fault to be fixed later. Each is the standing cost of the approach,
-					and choosing between them is mostly a decision about which problem you would rather spend
+					Each failure is the standing cost of its approach, and choosing between them is mostly a decision about which problem you would rather spend
 					the next several years on.
 				</p>
 			</section>
@@ -388,13 +385,12 @@
 				<button class="un-btn" onclick={() => (gen = gen + 1)}>Generate a new set of words</button>
 
 				<p style="margin-top: 2.2rem;">
-					Back to the bag. The thing you are actually designing is not any of the words that came out
-					of it. It is what is in the bag, and every one of those switches takes tiles out. None of
-					them puts any in.
+					Back to the bag. What you are designing is its contents, and every one of those
+					switches takes tiles out. None of them puts any in.
 				</p>
 				<p>
-					Which is the part that takes some getting used to. Adding a rule feels like adding
-					something, and it is the opposite. A generator gets better by being allowed to do less.
+					That takes some getting used to, because adding a rule feels like adding
+					something. A generator gets better by being allowed to do less.
 				</p>
 
 				<h3>And what that costs</h3>

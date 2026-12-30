@@ -13,7 +13,7 @@
 	</header>
 
 	<div class="section-banner">
-		<span class="bn">The Englishes &mdash; the written record</span>
+		<span class="bn">The Englishes: the written record</span>
 	</div>
 
 	<!-- MODERN ENGLISH -->
@@ -25,7 +25,7 @@
 		</div>
 		<div class="body">
 			<p class="quote">They poured a huge amount of hard work into the document, but he just focussed on the name of the language.</p>
-			<p class="note"><span class="nlabel">What changed</span> Spelling is standardised, the <em>do but</em> construction is gone, and the Latin loan <em>focus</em> &mdash; borrowed in the 1600s for optics and only later meaning &ldquo;attention&rdquo; &mdash; has ousted <em>bend one's mind</em>. Fittingly, the very word he fixated on is one of the newest arrivals in the sentence.</p>
+			<p class="note"><span class="nlabel">What changed</span> Spelling is standardised, the <em>do but</em> construction is gone, and the Latin loan <em>focus</em> (borrowed in the 1600s for optics and only later meaning &ldquo;attention&rdquo;) has ousted <em>bend one's mind</em>. Fittingly, the very word he fixated on is one of the newest arrivals in the sentence.</p>
 		</div>
 	</section>
 
@@ -38,7 +38,7 @@
 		</div>
 		<div class="body">
 			<p class="quote">They powred a mighty deale of hard labour into the paper, but he did but bend his minde upon the name of the tongue.</p>
-			<p class="note"><span class="nlabel">What changed</span> The Great Vowel Shift has quietly re&#8209;tuned the long vowels, and Caxton's printing press is beginning to freeze spelling &mdash; though <em>deale</em>, <em>minde</em> and <em>powred</em> still wobble from one page to the next. The tell&#8209;tale <em>did but bend</em> construction and words like <em>tongue</em> for &ldquo;language&rdquo; place this squarely in the age of the playhouse and the pulpit. You can now read it without a dictionary.</p>
+			<p class="note"><span class="nlabel">What changed</span> The Great Vowel Shift has quietly re&#8209;tuned the long vowels, and Caxton's printing press is beginning to freeze spelling, though <em>deale</em>, <em>minde</em> and <em>powred</em> still wobble from one page to the next. The tell&#8209;tale <em>did but bend</em> construction and words like <em>tongue</em> for &ldquo;language&rdquo; place this squarely in the age of the playhouse and the pulpit. You can now read it without a dictionary.</p>
 		</div>
 	</section>
 
@@ -52,7 +52,7 @@
 		<div class="body">
 			<p class="quote">Thei pourede greet travaille and harde swynk into the book, but he oonly sette his herte upon the name of the langage.</p>
 			<p class="gloss"><span class="glabel">gist</span> &ldquo;They poured great labour and hard toil into the book, but he only set his heart upon the name of the language.&rdquo;</p>
-			<p class="note"><span class="nlabel">What changed</span> The Norman Conquest let French flood in: <em>pourede</em>, <em>travaille</em> and <em>langage</em> now sit right beside native <em>swynk</em> and <em>herte</em>. The old case endings have collapsed into a general unstressed <em>&#8209;e</em>, and spelling is nobody's fixed business yet. Read it aloud and you'll half&#8209;understand it &mdash; which is the whole difference between a foreign language and an ancestral one. Going back in time, this is as far as our singular <em>they</em> reaches: the pronoun is itself a Norse import (<em>&thorn;eir</em>) that ousted native <em>h&imacr;e</em>, used for a single, unspecified person only since the 1300s &mdash; which is why the Old English row just below must fall back on &ldquo;she.&rdquo;</p>
+			<p class="note"><span class="nlabel">What changed</span> The Norman Conquest let French flood in: <em>pourede</em>, <em>travaille</em> and <em>langage</em> now sit right beside native <em>swynk</em> and <em>herte</em>. The old case endings have collapsed into a general unstressed <em>&#8209;e</em>, and spelling is nobody's fixed business yet. Read it aloud and you'll half&#8209;understand it, which no foreign language will let you do. Going back in time, this is as far as our singular <em>they</em> reaches: the pronoun is itself a Norse import (<em>&thorn;eir</em>) that ousted native <em>h&imacr;e</em>, used for a single, unspecified person only since the 1300s, which is why the Old English row just below must fall back on &ldquo;she.&rdquo;</p>
 		</div>
 	</section>
 
@@ -65,14 +65,14 @@
 		</div>
 		<div class="body">
 			<p class="quote">G&emacr;at micel geswinc and heard weorc on &thorn;&aelig;t gewrit, ac h&emacr; &amacr;na h&omacr;gode ymbe &thorn;one naman &thorn;&aelig;re spr&aelig;ce.</p>
-			<p class="gloss"><span class="glabel">word&#8209;for&#8209;word</span> &ldquo;[They] poured much toil and hard work onto the writing, but he alone heeded the name of the speech.&rdquo; <span style="font-style:normal;">(Old English had no gender&#8209;neutral singular pronoun, so the worker is left unspoken &mdash; the verb <em>g&emacr;at</em> carries them, no gender imposed. A subjectless clause like this was only marginally natural in Old English: the honest price of not forcing a gender.)</span></p>
-			<p class="note"><span class="nlabel">What you're seeing</span> A fully inflected Germanic tongue &mdash; closer to Old Norse or German than to us. The letter &thorn; (<em>thorn</em>) spells <em>th</em>; case endings do the grammatical heavy lifting (<em>&thorn;one naman</em>, accusative; <em>&thorn;&aelig;re spr&aelig;ce</em>, genitive &ldquo;of the language&rdquo;). Every content word is native Germanic: <em>gewrit</em> (a thing written), <em>spr&aelig;c</em> (speech), <em>geswinc</em> (toil). Not one French or Latin borrowing has arrived yet.</p>
+			<p class="gloss"><span class="glabel">word&#8209;for&#8209;word</span> &ldquo;[They] poured much toil and hard work onto the writing, but he alone heeded the name of the speech.&rdquo; <span style="font-style:normal;">(Old English had no gender&#8209;neutral singular pronoun, so the worker is left unspoken: the verb <em>g&emacr;at</em> carries them, no gender imposed. A subjectless clause like this was only marginally natural in Old English: the honest price of not forcing a gender.)</span></p>
+			<p class="note"><span class="nlabel">What you're seeing</span> A fully inflected Germanic tongue, closer to Old Norse or German than to us. The letter &thorn; (<em>thorn</em>) spells <em>th</em>; case endings do the grammatical heavy lifting (<em>&thorn;one naman</em>, accusative; <em>&thorn;&aelig;re spr&aelig;ce</em>, genitive &ldquo;of the language&rdquo;). Every content word is native Germanic: <em>gewrit</em> (a thing written), <em>spr&aelig;c</em> (speech), <em>geswinc</em> (toil). Not one French or Latin borrowing has arrived yet.</p>
 		</div>
 	</section>
 
 	<div class="descent">
 		<h3>One word, all the way down</h3>
-		<p class="d-sub">One word, traced from today all the way back to its deepest root &mdash; fittingly <em>name</em>, the very thing he fixated on.</p>
+		<p class="d-sub">One word, traced from today all the way back to its deepest root. Fittingly, it is <em>name</em>, the very thing he fixated on.</p>
 		<div class="chain">
 			<div class="lnk"><span class="w">name</span><span class="e">English today</span></div>
 			<span class="arw">&rarr;</span>
@@ -89,8 +89,8 @@
 	</div>
 
 	<div class="section-banner">
-		<span class="bn">Deep roots &mdash; before there was English</span>
-		<div class="sub">Nobody wrote these down: every form is <em>reconstructed</em> by comparing the descendant languages. Scholars normally flag that with a leading asterisk, dropped here at your request &mdash; reconstructed words appear in <span style="color:#4a3b6b;font-style:italic;">violet italics</span> instead. The sentences are considered compositions in the tradition of <em>Schleicher's Fable</em>: the roots are real, but endings and word order are debatable. And since none of these tongues had a gender&#8209;neutral singular pronoun at all (that only arrives with Middle English &ldquo;they&rdquo;), the hard worker is never given a pronoun: in every line the verb ending alone carries them &mdash; a &ldquo;null subject&rdquo; &mdash; while the single overt pronoun is spent only on the contrastive &ldquo;he.&rdquo; That imposes no gender, and it happens to be exactly how a pro&#8209;drop language marks the topic it isn't contrasting.</div>
+		<span class="bn">Deep roots: before there was English</span>
+		<div class="sub">Nobody wrote these down: every form is <em>reconstructed</em> by comparing the descendant languages. Scholars normally flag that with a leading asterisk; here, reconstructed words appear in <span style="color:#4a3b6b;font-style:italic;">violet italics</span> instead. The sentences are considered compositions in the tradition of <em>Schleicher's Fable</em>: the roots are real, but endings and word order are debatable. And since none of these tongues had a gender&#8209;neutral singular pronoun at all (that only arrives with Middle English &ldquo;they&rdquo;), the hard worker is never given a pronoun: in every line the verb ending alone carries them (a &ldquo;null subject&rdquo;), while the single overt pronoun is spent only on the contrastive &ldquo;he.&rdquo; That imposes no gender, and it happens to be exactly how a pro&#8209;drop language marks the topic it isn't contrasting.</div>
 	</div>
 
 	<!-- PROTO-WEST-GERMANIC -->
@@ -102,14 +102,14 @@
 		</div>
 		<div class="body">
 			<p class="recon-quote">Gaut felu hardes werkes in &thorn;at giwrit, ak h&emacr; &amacr;na hogd&emacr; umbi &thorn;ana namon &thorn;er&amacr; spr&amacr;k&amacr;.</p>
-			<p class="gloss"><span class="glabel">sense</span> &ldquo;[They] poured much hard work into the writing, but he heeded only the name of the speech.&rdquo; Almost a dialect of the line above &mdash; only a few centuries separate them &mdash; yet already tilting toward the Old English on the next row.</p>
+			<p class="gloss"><span class="glabel">sense</span> &ldquo;[They] poured much hard work into the writing, but he heeded only the name of the speech.&rdquo; Almost a dialect of the line above, since only a few centuries separate them, yet already tilting toward the Old English on the next row.</p>
 			<div class="fields">
 				<div class="field"><span class="fl">When</span><span class="fv">The first few centuries CE, just before the migrations to Britain.</span></div>
-				<div class="field"><span class="fl">Where</span><span class="fv">The North Sea coastlands &mdash; the Low Countries and north&#8209;west Germany &mdash; homeland of the Angles, Saxons, Jutes and Frisians before the boats set out.</span></div>
+				<div class="field"><span class="fl">Where</span><span class="fv">The North Sea coastlands (the Low Countries and north&#8209;west Germany), homeland of the Angles, Saxons, Jutes and Frisians before the boats set out.</span></div>
 				<div class="field"><span class="fl">Who</span><span class="fv">The West Germanic tribes on the point of scattering: the shared parent of English, Frisian, Dutch and German.</span></div>
 				<div class="field"><span class="fl">Its reach</span><span class="fv">The nearest common ancestor English shares with its close cousins across the Channel.</span></div>
 			</div>
-			<p class="fact"><span class="nlabel">Did you know</span> English's closest living relative isn't German but <em>Frisian</em>, still spoken on the Dutch and German coast. The old rhyme &ldquo;Butter, bread and green cheese is good English and good <em>Fries</em>&rdquo; &mdash; <em>Fries</em> the old word for a Frisian, which is what lets it rhyme with <em>cheese</em> &mdash; runs almost unchanged in the Frisian original, &ldquo;B&ucirc;ter, brea en griene tsiis is goed Ingelsk en goed Frysk.&rdquo; A family likeness that has outlasted fifteen centuries apart.</p>
+			<p class="fact"><span class="nlabel">Did you know</span> English's closest living relative is <em>Frisian</em>, still spoken on the Dutch and German coast. The old rhyme &ldquo;Butter, bread and green cheese is good English and good <em>Fries</em>&rdquo; (<em>Fries</em> is the old word for a Frisian, which is what lets it rhyme with <em>cheese</em>) runs almost unchanged in the Frisian original, &ldquo;B&ucirc;ter, brea en griene tsiis is goed Ingelsk en goed Frysk.&rdquo; A family likeness that has outlasted fifteen centuries apart.</p>
 		</div>
 	</section>
 
@@ -122,14 +122,14 @@
 		</div>
 		<div class="body">
 			<p class="recon-quote">Gaut felu hardas werkas in &thorn;at gawrit&#x105;, ak iz aina hugd&emacr; umbi &thorn;ana nam&omacr;n &thorn;aiz&omacr;z spr&emacr;k&omacr;z.</p>
-			<p class="gloss"><span class="glabel">sense</span> &ldquo;[They] poured much hard work into the writing, but he heeded only the name of the speech.&rdquo; Runes are just appearing by now, so <em>gawrit&#x105;</em> &lsquo;a written thing&rsquo; is fair game &mdash; it runs straight down to Old English <em>gewrit</em>.</p>
+			<p class="gloss"><span class="glabel">sense</span> &ldquo;[They] poured much hard work into the writing, but he heeded only the name of the speech.&rdquo; Runes are just appearing by now, so <em>gawrit&#x105;</em> &lsquo;a written thing&rsquo; is fair game: it runs straight down to Old English <em>gewrit</em>.</p>
 			<div class="fields">
-				<div class="field"><span class="fl">When</span><span class="fv">The Iron Age &mdash; the last few centuries BCE.</span></div>
-				<div class="field"><span class="fl">Where</span><span class="fv">Southern Scandinavia and the North German plain &mdash; around modern Denmark, southern Sweden and northern Germany.</span></div>
+				<div class="field"><span class="fl">When</span><span class="fv">The Iron Age: the last few centuries BCE.</span></div>
+				<div class="field"><span class="fl">Where</span><span class="fv">Southern Scandinavia and the North German plain, around modern Denmark, southern Sweden and northern Germany.</span></div>
 				<div class="field"><span class="fl">Who</span><span class="fv">The early Germanic peoples, before they split into the ancestors of English, German, Dutch, the Nordic languages and long&#8209;dead Gothic.</span></div>
 				<div class="field"><span class="fl">Its reach</span><span class="fv">The common trunk of every Germanic language living or extinct.</span></div>
 			</div>
-			<p class="fact"><span class="nlabel">Did you know</span> This branch is defined by <em>Grimm's Law</em> &mdash; yes, that Grimm, of the fairy tales &mdash; a chain of sound shifts that turned Indo&#8209;European <em>p, t, k</em> into <em>f, th, h</em>. It's why Latin <em>p&emacr;s</em> and English <em>foot</em>, or Latin <em>tr&emacr;s</em> and English <em>three</em>, are the very same word wearing different consonants.</p>
+			<p class="fact"><span class="nlabel">Did you know</span> This branch is defined by <em>Grimm's Law</em> (yes, that Grimm, of the fairy tales), a chain of sound shifts that turned Indo&#8209;European <em>p, t, k</em> into <em>f, th, h</em>. It's why Latin <em>p&emacr;s</em> and English <em>foot</em>, or Latin <em>tr&emacr;s</em> and English <em>three</em>, are the very same word wearing different consonants.</p>
 		</div>
 	</section>
 
@@ -142,20 +142,20 @@
 		</div>
 		<div class="body">
 			<p class="recon-quote">P&eacute;lu kr&#803;t&uacute;m w&eacute;r&#468;om en gr&#803;b&#688;&oacute;m &#468;&#688;&eacute;wet, at s&oacute; &oacute;ynom n&oacute;mn&#809; dn&#809;&#468;&#688;w&eacute;s m&eacute;net.</p>
-			<p class="gloss"><span class="glabel">sense</span> &ldquo;Poured much hard work into the scratched&#8209;thing, but he minded only the name of the tongue.&rdquo; A composition in the spirit of <em>Schleicher's Fable</em>; with no writing yet in existence, &ldquo;document&rdquo; is carried by the root that later gave both Greek <em>gr&aacute;ph&omacr;</em> &lsquo;write&rsquo; and English <em>carve</em>. The tireless worker is simply the dropped subject &mdash; no pronoun needed.</p>
+			<p class="gloss"><span class="glabel">sense</span> &ldquo;Poured much hard work into the scratched&#8209;thing, but he minded only the name of the tongue.&rdquo; A composition in the spirit of <em>Schleicher's Fable</em>; with no writing yet in existence, &ldquo;document&rdquo; is carried by the root that later gave both Greek <em>gr&aacute;ph&omacr;</em> &lsquo;write&rsquo; and English <em>carve</em>. The tireless worker is simply the dropped subject, no pronoun needed.</p>
 			<div class="fields">
-				<div class="field"><span class="fl">When</span><span class="fv">Late Stone Age into the early Bronze Age &mdash; roughly six to eight thousand years ago.</span></div>
+				<div class="field"><span class="fl">When</span><span class="fv">Late Stone Age into the early Bronze Age, roughly six to eight thousand years ago.</span></div>
 				<div class="field"><span class="fl">Where</span><span class="fv">The Pontic&ndash;Caspian steppe north of the Black and Caspian Seas (today's Ukraine and southern Russia). A 2025 ancient&#8209;DNA study nudges the very earliest root a little south, to a &ldquo;Caucasus&ndash;Lower Volga&rdquo; people.</span></div>
-				<div class="field"><span class="fl">Who</span><span class="fv">Steppe pastoralists &mdash; the Yamnaya herders and their forebears &mdash; whose language travelled outward with them on horse and cart.</span></div>
+				<div class="field"><span class="fl">Who</span><span class="fv">Steppe pastoralists (the Yamnaya herders and their forebears) whose language travelled outward with them on horse and cart.</span></div>
 				<div class="field"><span class="fl">Its reach</span><span class="fv">Ancestor of languages now spoken by nearly half the planet: English, Spanish, Russian, Hindi, Persian and Greek among them.</span></div>
 			</div>
-			<p class="fact"><span class="nlabel">Did you know</span> Not a single word survives in writing &mdash; the entire language is inferred. The method is so precise that in 1879 Ferdinand de Saussure argued certain lost sounds <em>must</em> once have existed; decades later the decipherment of Hittite proved him right, confirming sounds that had been predicted before anyone alive had heard them.</p>
+			<p class="fact"><span class="nlabel">Did you know</span> Not a single word survives in writing: the entire language is inferred. The method is so precise that in 1879 Ferdinand de Saussure argued certain lost sounds <em>must</em> once have existed; decades later the decipherment of Hittite proved him right, confirming sounds that had been predicted before anyone alive had heard them.</p>
 		</div>
 	</section>
 
 	<div class="section-banner">
-		<span class="bn">A family, not a relay race</span>
-		<div class="sub">The column above followed only English's own thread. But its ancestors had other children: here is where the cousins branch away from the same <em>Proto-Germanic</em> and <em>West Germanic</em> nodes. Time runs left (ancient) to right (modern); English's own line is picked out in red.</div>
+		<span class="bn">The rest of the family</span>
+		<div class="sub">The column above followed only English's own thread. Its ancestors had other children, and here is where the cousins branch away from the same <em>Proto-Germanic</em> and <em>West Germanic</em> nodes. Time runs left (ancient) to right (modern); English's own line is picked out in red.</div>
 	</div>
 	<div class="tree">
 		<svg viewBox="0 0 840 430" role="img" aria-label="Germanic family tree" style="width:100%;height:auto;font-family:Palatino,Georgia,serif;">
@@ -193,11 +193,11 @@
 			<text x="648" y="398" font-size="10" font-style="italic" fill="#5c4d3c">then Old &rarr; Middle &rarr; Modern</text>
 			<text x="712" y="326" font-size="9" font-style="italic" fill="#7a2e1d">closest living cousin</text>
 		</svg>
-		<p class="tree-note">A deliberately simplified tree &mdash; the internal grouping of West Germanic (especially where Low German sits) is genuinely debated, and each leaf hides dozens of dialects. The one firm headline: English's nearest living relative is <em>Frisian</em>, not German.</p>
+		<p class="tree-note">A deliberately simplified tree: the internal grouping of West Germanic (especially where Low German sits) is genuinely debated, and each leaf hides dozens of dialects. The one firm headline: English's nearest living relative is <em>Frisian</em>.</p>
 	</div>
 
 	<footer>
-		A note on honesty: the four English versions are period&#8209;faithful pastiches rather than sentences any scribe truly wrote, though the grammar, spelling and vocabulary of each are the real article; the three deep&#8209;root lines are scholarly compositions assembled from reconstructed roots, with debatable endings. Dates and homelands for the older stages are estimates that still shift with new evidence. The sentence originally starred two people, Jaz and Jason &mdash; reduced to pronouns here at your request, though <em>focus</em> is still a Latin newcomer the Anglo&#8209;Saxons never knew. &nbsp;&middot;&nbsp; Reconstructed forms are shown in violet italics; macrons (&emacr;, &amacr;) mark long vowels; &thorn; is <em>thorn</em>, pronounced &ldquo;th&rdquo;.
+		A note on honesty: the four English versions are period&#8209;faithful pastiches that no scribe ever wrote, in the real grammar, spelling and vocabulary of each period; the three deep&#8209;root lines are scholarly compositions assembled from reconstructed roots, with debatable endings. Dates and homelands for the older stages are estimates that still shift with new evidence. &nbsp;&middot;&nbsp; Reconstructed forms are shown in violet italics; macrons (&emacr;, &amacr;) mark long vowels; &thorn; is <em>thorn</em>, pronounced &ldquo;th&rdquo;.
 	</footer>
 	</div>
 </div>

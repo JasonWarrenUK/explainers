@@ -39,7 +39,7 @@
 				.map((r, i) => ({
 					key: i,
 					year: r.year,
-					text: r.fate === 'lost' ? '— a page is missing here —' : (r.text ?? ''),
+					text: r.fate === 'lost' ? '(a page is missing here)' : (r.text ?? ''),
 					note: FATE_LABEL[r.fate],
 					gap: r.fate === 'lost'
 				}));
@@ -74,7 +74,7 @@
 	</p>
 	<p>
 		Generating a plot is very difficult. Generating a past is not, so long as you build three
-		things rather than one.
+		things.
 	</p>
 	<p>
 		<strong>The first is consequence.</strong> Events have to change the state of the world, so that
@@ -84,8 +84,8 @@
 	</p>
 	<p>
 		<strong>The second and third are the two kinds of loss.</strong> Things that were never written
-		down, and things that were written down and did not survive. A record that captures everything
-		is not a record. It is a transcript, and no history has ever been one.
+		down, and things that were written down and did not survive. A record that captures
+		everything is a transcript, and no history has ever been one.
 	</p>
 
 	<HowTo>
