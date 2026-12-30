@@ -37,6 +37,10 @@ Changed in the rebuild:
   events from other months (the fires of November 1830, the Barbados hurricane
   of October 1780) are drawn as what they did to the place. Coal smoke counts as
   something people did, so Manchester's sky is allowed to go hazy.
+- Lower down is nearer. Every part of a picture says where it meets the ground
+  (`depth` in `scenes/picture.ts`) and is painted in that order, whatever order
+  it is written in. A crowd, a wood or anything else that things can stand in the
+  middle of goes in with `scatter`, which splits it by distance.
 - The people drawn match who the text says was there. From 1740 about one in
   ten of the people drawn in Boston is Black; the original drew everybody white.
 

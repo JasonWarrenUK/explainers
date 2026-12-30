@@ -2,7 +2,7 @@ import type { PlaceId } from '../data/types';
 import { barbados } from './barbados';
 import { boston } from './boston';
 import { manchester } from './manchester';
-import type { Layer, Part, Picture, Reflection } from './picture';
+import { LAYERS, type Layer, type Part, type Picture, type Reflection } from './picture';
 import { n } from './primitives';
 import { village } from './village';
 
@@ -21,7 +21,10 @@ export const mirrored = ({ shore, depth }: Reflection): string =>
 
 /** Everything in one place at one stage, furthest away first. */
 export function drawParts(place: PlaceId, stage: number): Part[] {
-	return scenes[place](stage).parts;
+	const { parts } = scenes[place](stage);
+	return LAYERS.flatMap((layer) =>
+		parts.filter((part) => part.layer === layer).sort((a, b) => a.depth - b.depth)
+	);
 }
 
 /** The inside of a still 400 by 250 SVG: one place at one stage. */

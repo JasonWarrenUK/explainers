@@ -8,7 +8,7 @@
 import { battlements, block, chimney, cottage, row, shell, windows } from './buildings';
 import { beast, cart, person, soldier, wheel } from './figures';
 import { grass, hedge, oak, sheep, tree } from './nature';
-import { farHills, flames, Picture, smoke } from './picture';
+import { farHills, flames, Picture, smoke, type Placed } from './picture';
 import {
 	arch,
 	at,
@@ -231,12 +231,14 @@ function manor(bricked: boolean): string {
 	);
 }
 
+const park = (): string =>
+	path('M276 103Q306 70 346 69T400 76V104Q340 96 276 103z', '#a4c281') +
+	line('M340 80Q336 90 312 100', '#e2d6b4', 1.4);
+
 /** The squire's new house, half a mile off across its park. */
 function greatHouse(refaced: boolean): string {
 	const wall = refaced ? '#f0e6cf' : '#d9b48f';
 	return (
-		path('M276 103Q306 70 346 69T400 76V104Q340 96 276 103z', '#a4c281') +
-		line('M340 80Q336 90 312 100', '#e2d6b4', 1.4) +
 		shell({ x: 320, y: 80, w: 35, h: 16, roof: 4, side: 5, wall, tiles: '#8b9098', covering: 'slate' }) +
 		windows(
 			[0, 1].flatMap((r) => row(322.6, 4.5, 7, 66 + r * 6.8, 2, 3.8)),
@@ -258,8 +260,7 @@ function greatHouse(refaced: boolean): string {
 				) +
 				poly([329.6, 65, 337.5, 59.6, 345.4, 65], '#fffaf0')
 			: poly([331, 64, 337.5, 60, 344, 64], lit(wall, 0.3))) +
-		rect(336, 74, 3, 6, '#54402e') +
-		[290, 298, 372].map((x) => tree(x, 92 - (x % 5), 0.55, 0.25)).join('')
+		rect(336, 74, 3, 6, '#54402e')
 	);
 }
 
@@ -347,24 +348,22 @@ const gorse = (x: number, y: number): string =>
 			.join(''),
 		'#f0cf3f'
 	);
-const geese = (): string =>
+const geese = (): Placed[] =>
 	[
 		[130, 236],
 		[142, 241],
 		[124, 244]
-	]
-		.map(
-			([x, y]) =>
-				ellipse(x + 2, y + 3, 4.6, 0.8, SHADE, 'opacity=".25"') +
-				ellipse(x, y, 4.2, 2.4, '#fbf8ef') +
-				path(
-					`M${x - 4} ${y + 0.4}Q${x} ${y + 3.6} ${x + 4} ${y + 0.4}Q${x} ${y + 2} ${x - 4} ${y + 0.4}z`,
-					'#c9c3b2'
-				) +
-				line(`M${x + 3} ${y}q2.4-2 1.6-5.6`, '#fbf8ef', 1.4) +
-				path(`M${x + 4.4} ${y - 6.6}l3 1-3 .9z`, '#e8923a')
-		)
-		.join('');
+	].map(([x, y]) => [
+		y + 3,
+		ellipse(x + 2, y + 3, 4.6, 0.8, SHADE, 'opacity=".25"') +
+			ellipse(x, y, 4.2, 2.4, '#fbf8ef') +
+			path(
+				`M${x - 4} ${y + 0.4}Q${x} ${y + 3.6} ${x + 4} ${y + 0.4}Q${x} ${y + 2} ${x - 4} ${y + 0.4}z`,
+				'#c9c3b2'
+			) +
+			line(`M${x + 3} ${y}q2.4-2 1.6-5.6`, '#fbf8ef', 1.4) +
+			path(`M${x + 4.4} ${y - 6.6}l3 1-3 .9z`, '#e8923a')
+	]);
 
 export function village(stage: number): Picture {
 	const p = new Picture();
@@ -375,35 +374,49 @@ export function village(stage: number): Picture {
 	const chimneys = stage >= -6;
 
 	p.sky();
-	p.land(
+	p.base(
 		'far-hill',
 		farHills('M0 88Q90 50 200 70T400 54V170H0z', 'M0 96Q80 62 190 80T400 66V170H0z', '#a5c198')
 	);
 	if (wartime)
 		p.land(
 			'high-wheat',
+			84,
 			path('M190 81Q250 92 300 84V108H190z', RIPE) +
 				path('M190 81Q250 92 300 84V108H190z', material('corn')) +
 				hedge([190, 82, 245, 88.6, 300, 84], 0.8, 0.3),
 			240
 		);
-	if (estate) p.stand('great-house', 338, 104, greatHouse(stage >= 10));
-	p.stand(
+	if (estate) {
+		p.land('park', 69, park(), 338);
+		p.stand('great-house', 338, 80, greatHouse(stage >= 10));
+		p.scatter(
+			'park-trees',
+			338,
+			[290, 298, 372].map((x) => [92 - (x % 5), tree(x, 92 - (x % 5), 0.55, 0.25)]),
+			{ planted: true }
+		);
+		p.land(
+			'park-fence',
+			97,
+			line(
+				range(9)
+					.map((k) => `M${362 + k * 5} 97V91`)
+					.join('') + 'M361 93.4L402 90.6',
+				'#6b5138',
+				0.9
+			),
+			382
+		);
+	}
+	p.scatter(
 		'wood',
 		366,
-		102,
-		range(estate ? 6 : 9)
-			.map((k) => tree(estate ? 366 + k * 7 : 322 + k * 9.4, 90 - (k % 2) * 3.4, 0.85, 0.2, '#4f7d3c'))
-			.join('') +
-			(estate
-				? line(
-						range(9)
-							.map((k) => `M${362 + k * 5} 97V91`)
-							.join('') + 'M361 93.4L402 90.6',
-						'#6b5138',
-						0.9
-					)
-				: '')
+		range(estate ? 6 : 9).map((k) => {
+			const y = 90 - (k % 2) * 3.4;
+			return [y, tree(estate ? 366 + k * 7 : 322 + k * 9.4, y, 0.85, 0.2, '#4f7d3c')];
+		}),
+		{ planted: true }
 	);
 	p.stand('abbey', 146, 90, stage <= -10 ? abbey() : abbeyRuins());
 	if (stage === -5) {
@@ -453,6 +466,7 @@ export function village(stage: number): Picture {
 
 	p.land(
 		'fields',
+		98,
 		`<clipPath id="same-spot-hill"><path d="${HILL}"/></clipPath><g clip-path="url(#same-spot-hill)">${enclosed ? enclosedFields(stage) : openFields(stage, ruined)}${
 			ruined
 				? flattened(
@@ -475,6 +489,7 @@ export function village(stage: number): Picture {
 	if (stage >= -10 && !enclosed)
 		p.land(
 			'flock',
+			112,
 			[
 				[14, 110],
 				[30, 114],
@@ -489,6 +504,7 @@ export function village(stage: number): Picture {
 	if (stage === -2)
 		p.land(
 			'plough-team',
+			139,
 			beast(170, 136, '#8a4b32', 0.75) +
 				beast(183, 137, '#d8cbb0', 0.75) +
 				line('M163 131L154 136M156 136l-5 4', '#4a3626', 1.4) +
@@ -497,10 +513,9 @@ export function village(stage: number): Picture {
 		);
 	if (enclosed) {
 		const grown = [0.5, 0.62, 0.78, 0.95, 1.1, 1.3][stage - 8];
-		p.stand(
+		p.scatter(
 			'hedgerow-trees',
 			200,
-			152,
 			[
 				[60, 131],
 				[76, 144],
@@ -511,12 +526,12 @@ export function village(stage: number): Picture {
 				[290, 126],
 				[318, 130],
 				[386, 114]
-			]
-				.map(([x, y]) => tree(x, y, grown, 0.08))
-				.join('')
+			].map(([x, y]) => [y, tree(x, y, grown, 0.08)]),
+			{ planted: true }
 		);
 		p.land(
 			'canal',
+			135,
 			path('M-5 139Q190 130 405 141v5Q190 134.6-5 144.6z', '#c8b98f') +
 				path('M-5 140Q190 131 405 142v3Q190 133.4-5 143.4z', '#6fa0ac') +
 				line('M20 141.4Q100 137 170 136.4M220 136.6Q300 138 380 142.6', '#e8f2f0', 0.5, 'opacity=".8"') +
@@ -530,21 +545,23 @@ export function village(stage: number): Picture {
 
 	p.land(
 		'green',
+		146,
 		path('M0 158Q200 146 400 156V250H0z', '#93b862') +
 			path('M0 158Q200 146 400 156V250H0z', material('ground')) +
 			line('M0 158.4Q200 146.4 400 156.4', '#c3d68e', 0.8)
 	);
-	p.land('church', church(stage), 215);
-	p.land('manor', manor(stage >= 2), 276);
+	p.land('church', 154, church(stage), 215);
+	p.land('manor', 157, manor(stage >= 2), 276);
 	if (stage === -7) p.stand('cross', 173, 164, cross(173, 162, true));
 	else if (stage <= -9) p.stand('cross', 173, 164, cross(173, 162, false));
 	else if (stage === -8)
-		p.land('cross-stump', rect(170, 157, 6, 3, '#cfc8b4') + rect(168, 160, 10, 3, '#bdb6a2'), 173);
+		p.land('cross-stump', 163, rect(170, 157, 6, 3, '#cfc8b4') + rect(168, 160, 10, 3, '#bdb6a2'), 173);
 	const graves = stage === 5 ? 9 : stage === -7 ? 8 : stage >= 1 ? 4 : 0;
 	if (graves) {
 		const stone = stage === 5 || stage === -7 ? '#f1ebdc' : '#c4bda9';
 		p.land(
 			'graves',
+			163,
 			path(
 				range(graves)
 					.map((k) => arch(214 + k * 4.4, 157 + (k % 2) * 3.4, 2.6, 4.6))
@@ -589,6 +606,7 @@ export function village(stage: number): Picture {
 	if (stage < -9)
 		p.land(
 			'empty-plots',
+			160,
 			[
 				[22, 164],
 				[124, 161]
@@ -694,6 +712,7 @@ export function village(stage: number): Picture {
 	const turnpike = stage >= 6;
 	p.land(
 		'road',
+		158,
 		path(
 			`M206 250Q236 212 196 160h8Q262 206 ${turnpike ? 272 : 240} 250z`,
 			turnpike ? '#dccdaa' : '#bfa274'
@@ -712,14 +731,15 @@ export function village(stage: number): Picture {
 		230
 	);
 	if (turnpike) {
-		p.stand('toll-house', 272, 208, cottage(276, 207, 0.62, true));
-		p.stand(
+		p.near('toll-house', 208, cottage(276, 207, 0.62, true), 272, 208);
+		p.near(
 			'toll-gate',
-			234,
 			207,
 			line('M218 206V191M254 206V191', '#5b452f', 2.4) +
 				path(box(219, 195, 34, 1.8) + box(219, 201, 34, 1.6), '#fbf7ec') +
-				line('M220 202L252 195', '#fbf7ec', 1.2)
+				line('M220 202L252 195', '#fbf7ec', 1.2),
+			234,
+			207
 		);
 	}
 	if (stage >= 6)
@@ -729,21 +749,28 @@ export function village(stage: number): Picture {
 
 	/* The common, until it is somebody's. */
 	if (!enclosed) {
-		p.near(
-			'common',
-			range(6)
-				.map((k) => gorse(12 + k * 33, 237 - (k % 2) * 11))
-				.join('') +
-				grass(0, 200, 206, 60, '#7f9f48', 42) +
-				beast(56, 213, '#8a4b32', 1.15) +
-				(stage === 6 ? '' : beast(104, 228, '#e4dac6', 1.05)) +
-				geese(),
-			100
+		p.near('common', 193, grass(0, 200, 206, 60, '#7f9f48', 42), 100);
+		p.scatter(
+			'gorse',
+			100,
+			range(6).map((k) => [237 - (k % 2) * 11, gorse(12 + k * 33, 237 - (k % 2) * 11)]),
+			{ near: true }
+		);
+		p.scatter(
+			'common-beasts',
+			100,
+			[
+				[213, beast(56, 213, '#8a4b32', 1.15)],
+				...(stage === 6 ? [] : [[228, beast(104, 228, '#e4dac6', 1.05)] satisfies Placed]),
+				...geese()
+			],
+			{ near: true }
 		);
 	} else {
 		const crop = wartime ? RIPE : '#a6c56e';
 		p.near(
 			'common',
+			193,
 			path('M0 201Q90 193 206 205L226 250H0z', crop) +
 				(wartime
 					? path('M0 201Q90 193 206 205L226 250H0z', material('corn'))
@@ -770,10 +797,11 @@ export function village(stage: number): Picture {
 			100
 		);
 	}
-	p.near('elm', oak('village elm', 399, 247, 0.4 + ((stage + 11) / 24) * 0.7, '#64873c'), 390, 249);
-	p.near('end-cottage', cottage(338, 227, 1.5, false, chimneys), 338);
+	p.near('elm', 249, oak('village elm', 399, 247, 0.4 + ((stage + 11) / 24) * 0.7, '#64873c'), 390, 249);
+	p.near('end-cottage', 227, cottage(338, 227, 1.5, false, chimneys), 338);
 	p.near(
 		'spinner',
+		228,
 		stage < 9
 			? line('M364 226V214H372M368 226V214', '#6b5138', 1.2) +
 					wheel(369, 218, 5) +
@@ -788,25 +816,33 @@ export function village(stage: number): Picture {
 
 /** What was going on in one particular stop, over the top of everything that lasts. */
 function events(p: Picture, stage: number): void {
-	const crowd = (list: number[][], coats: string[], scale: number, skirt?: boolean): string =>
-		list
-			.map(([x, y], k) =>
-				person(x, y, coats[k % coats.length], scale, undefined, skirt === undefined ? {} : { skirt })
-			)
-			.join('');
+	const crowd = (list: number[][], coats: string[], scale: number, skirt?: boolean): Placed[] =>
+		list.map(([x, y], k) => [
+			y,
+			person(x, y, coats[k % coats.length], scale, undefined, skirt === undefined ? {} : { skirt })
+		]);
+	const near = { near: true };
 	const plain = ['#6a4a3a', '#3b3f52', '#7a3f55'];
 
 	if ((stage >= 0 && stage < 6) || stage <= -3) p.stand('maypole', 150, 189, maypole());
 	if (stage === -2)
-		p.land('maypole-scar', ellipse(150, 187, 15, 4, '#b79c72') + ellipse(150, 187, 3, 1, '#6b5138'), 150);
-	if (stage === 0)
 		p.land(
+			'maypole-scar',
+			187,
+			ellipse(150, 187, 15, 4, '#b79c72') + ellipse(150, 187, 3, 1, '#6b5138'),
+			150
+		);
+	if (stage === 0)
+		p.near(
 			'feast',
+			207,
 			crowd(
 				range(4).map((k) => [88 + k * 9, 197]),
 				['#7a3f55', '#3b3f52', '#8c4a3a', '#8a7a3a'],
 				0.95
-			) +
+			)
+				.map(([, art]) => art)
+				.join('') +
 				line('M84 198V207M120 198V207', '#6b4a2e', 1.6) +
 				rect(81, 194, 42, 4, '#f3ead6') +
 				rect(81, 197, 42, 1.4, '#c9bda2') +
@@ -818,10 +854,11 @@ function events(p: Picture, stage: number): void {
 				),
 			100
 		);
-	if (stage === -9) p.near('stone-cart', cart(246, 223, '#d8cbb0'), 250);
+	if (stage === -9) p.near('stone-cart', 223, cart(246, 223, '#d8cbb0'), 250);
 	if (stage === -3)
 		p.near(
 			'emigrants',
+			227,
 			cart(242, 222, '#a5815a') +
 				person(270, 227, '#7a3f55', 1, undefined, { skirt: true }) +
 				person(278, 227, '#3b3f52', 0.68) +
@@ -831,89 +868,99 @@ function events(p: Picture, stage: number): void {
 		);
 	if (stage === -8) {
 		p.smoke('image-smoke', smoke(251, 160, 1, 0.6), 250);
-		p.land(
-			'images',
-			flames(249, 181, 0.95) +
-				crowd(
-					[
-						[228, 183],
-						[233, 186],
-						[266, 184],
-						[273, 182]
-					],
-					['#3b3f52', '#1f1f24', '#6a4a3a'],
-					0.9,
-					false
-				),
-			250
-		);
+		p.scatter('images', 250, [
+			[181, flames(249, 181, 0.95)],
+			...crowd(
+				[
+					[228, 183],
+					[233, 186],
+					[266, 184],
+					[273, 182]
+				],
+				['#3b3f52', '#1f1f24', '#6a4a3a'],
+				0.9,
+				false
+			)
+		]);
 	}
 	if (stage === -5)
-		p.land(
+		p.scatter(
 			'beggars',
+			228,
 			crowd(
 				range(5).map((k) => [214 + k * 8, 196 + (k % 2) * 6]),
 				['#8a8068', '#7a705c'],
 				0.95
 			),
-			228
+			near
 		);
 	if (stage === -4)
-		p.land(
+		p.scatter(
 			'hedge-breakers',
-			crowd(
-				range(9).map((k) => [22 + k * 5.4, 126 + (k % 2) * 2.4]),
-				['#6a4a3a', '#3b3f52', '#5a5133'],
-				0.75
-			) +
-				line(
-					range(9)
-						.map((k) => `M${n(24 + k * 5.4)} ${119 + (k % 2) * 2.4}l3.4-5`)
-						.join(''),
-					'#6b5138',
-					0.8
-				),
-			48
+			48,
+			range(9).map((k) => {
+				const y = 126 + (k % 2) * 2.4;
+				return [
+					y,
+					person(22 + k * 5.4, y, ['#6a4a3a', '#3b3f52', '#5a5133'][k % 3], 0.75) +
+						line(`M${n(24 + k * 5.4)} ${n(y - 7)}l3.4-5`, '#6b5138', 0.8)
+				];
+			})
 		);
 	if (stage === -2)
-		p.land(
+		p.scatter(
 			'soldiers',
-			range(12)
-				.map((k) =>
-					soldier(174 + (k % 6) * 9, 203 + Math.floor(k / 6) * 10, k % 2 ? '#a5573f' : '#8a7a5a', 0.95, true)
-				)
-				.join(''),
-			195
+			195,
+			range(12).map((k) => {
+				const y = 203 + Math.floor(k / 6) * 10;
+				return [y, soldier(174 + (k % 6) * 9, y, k % 2 ? '#a5573f' : '#8a7a5a', 0.95, true)];
+			}),
+			near
 		);
-	if (stage === -1)
-		p.near(
+	if (stage === -1) {
+		p.scatter(
 			'preacher',
-			person(156, 208, '#59606b', 1.35, undefined, { skirt: true }) +
-				crowd(
+			180,
+			[
+				[208, person(156, 208, '#59606b', 1.35, undefined, { skirt: true })],
+				...crowd(
 					range(5).map((k) => [172 + k * 7, 213 + (k % 2) * 4]),
 					plain,
 					1
-				) +
-				person(223, 184, '#7a3f55', 0.95, undefined, { skirt: true }) +
-				person(231, 184, '#3b3f52', 0.95, undefined, { skirt: false }),
-			180
+				)
+			],
+			near
 		);
+		p.land(
+			'doorstep',
+			184,
+			person(223, 184, '#7a3f55', 0.95, undefined, { skirt: true }) +
+				person(231, 184, '#3b3f52', 0.95, undefined, { skirt: false }),
+			227
+		);
+	}
 	if (stage === 2)
-		p.near(
+		p.land(
 			'taxman',
+			178,
 			person(182, 178, '#23242b', 1.05, undefined, { skirt: false, hat: 'cocked' }) +
 				rect(184.4, 169, 4.4, 5.4, '#fbf6e6') +
 				rect(186.6, 169, 0.4, 5.4, '#8a7f6a'),
 			182
 		);
 	if (stage === 3)
-		p.near(
+		p.scatter(
 			'recruiters',
-			soldier(164, 216, '#b3303a', 1.45) +
-				soldier(184, 217, '#b3303a', 1.3) +
-				rect(185, 206, 8, 7, '#f0e4c8', 'rx="1.6"') +
-				line('M185 207.4H193M185 211.6H193', '#8c3a30', 1) +
-				crowd(
+			170,
+			[
+				[216, soldier(164, 216, '#b3303a', 1.45)],
+				[
+					217,
+					soldier(184, 217, '#b3303a', 1.3) +
+						rect(185, 206, 8, 7, '#f0e4c8', 'rx="1.6"') +
+						line('M185 207.4H193M185 211.6H193', '#8c3a30', 1)
+				],
+				...crowd(
 					[
 						[142, 212],
 						[150, 217]
@@ -921,12 +968,14 @@ function events(p: Picture, stage: number): void {
 					plain,
 					1.05,
 					false
-				),
-			170
+				)
+			],
+			near
 		);
 	if (stage === 5)
 		p.near(
 			'pedlar',
+			216,
 			person(166, 216, '#5a5133', 1.35, undefined, { skirt: false }) +
 				rect(168, 203, 8, 8, '#8a5a3a') +
 				rect(168, 203, 8, 1.6, '#c79a62') +
@@ -934,34 +983,42 @@ function events(p: Picture, stage: number): void {
 			168
 		);
 	if (stage === 6) {
-		p.near(
+		const listeners = ['#7a3f55', '#3b6a8a', '#8c6a3a'];
+		p.scatter('walking-over', 186, crowd([[186, 190]], listeners, 0.72));
+		p.scatter(
 			'preacher',
-			crowd(
+			140,
+			[
+				...crowd(
+					[
+						[62, 197],
+						[76, 204],
+						[90, 196],
+						[104, 206],
+						[112, 198]
+					],
+					listeners,
+					0.72
+				),
 				[
-					[62, 197],
-					[76, 204],
-					[90, 196],
-					[104, 206],
-					[186, 190],
-					[112, 198]
+					212,
+					rect(139, 206, 12, 6, '#8a5a3a') +
+						rect(139, 206, 12, 1.4, '#c79a62') +
+						person(145, 206, '#23242b', 1.25, undefined, { skirt: false, hat: 'none' })
 				],
-				['#7a3f55', '#3b6a8a', '#8c6a3a'],
-				0.72
-			) +
-				rect(139, 206, 12, 6, '#8a5a3a') +
-				rect(139, 206, 12, 1.4, '#c79a62') +
-				person(145, 206, '#23242b', 1.25, undefined, { skirt: false, hat: 'none' }) +
-				crowd(
+				...crowd(
 					range(9).map((k) => [124 + (k % 5) * 10, 226 + (k > 4 ? 8 : 0)]),
 					plain,
 					0.95
-				),
-			140
+				)
+			],
+			near
 		);
 	}
 	if (stage === 7) {
 		p.land(
 			'surveyors',
+			137,
 			person(148, 134, '#23242b', 1.15, undefined, { skirt: false, hat: 'cocked' }) +
 				person(178, 137, '#6a4a3a', 1.15, undefined, { skirt: false }) +
 				line('M154 134L156.6 125L159 134', '#5b452f', 0.8) +
@@ -971,6 +1028,7 @@ function events(p: Picture, stage: number): void {
 		);
 		p.near(
 			'waggon',
+			226,
 			cart(246, 226, '#e0c98c') +
 				path('M247 218Q250 206 256 206T266 218z', '#efe5cd') +
 				path('M257 206Q265 207 266 218H260z', '#b9ad92'),
@@ -978,55 +1036,58 @@ function events(p: Picture, stage: number): void {
 		);
 	}
 	if (stage === 9)
-		p.land(
+		p.scatter(
 			'relief-queue',
+			222,
 			crowd(
 				range(8).map((k) => [206 + k * 6.4, 170 + (k % 2) * 1.4]),
 				['#6a5a4a', '#4a4f58', '#7a5a5c'],
 				0.8
-			),
-			222
+			)
 		);
 	if (stage === 10)
-		p.near(
+		p.scatter(
 			'road-gang',
-			range(4)
-				.map(
-					(k) =>
-						person(212 + k * 11, 228 + (k % 2) * 6, '#6a6040', 1.05, undefined, { skirt: false }) +
-						line(`M${215 + k * 11} ${221 + (k % 2) * 6}l5 8`, '#8a6440', 1) +
-						path(
-							disc(221 + k * 11, 231 + (k % 2) * 6, 1.8) + disc(224 + k * 11, 232 + (k % 2) * 6, 1.3),
-							'#9a9284'
-						)
-				)
-				.join(''),
-			228
+			228,
+			range(4).map((k) => {
+				const x = 212 + k * 11;
+				const y = 228 + (k % 2) * 6;
+				return [
+					y,
+					person(x, y, '#6a6040', 1.05, undefined, { skirt: false }) +
+						line(`M${x + 3} ${y - 7}l5 8`, '#8a6440', 1) +
+						path(disc(x + 9, y + 3, 1.8) + disc(x + 12, y + 4, 1.3), '#9a9284')
+				];
+			}),
+			near
 		);
-	if (stage === 11 || stage === 12) p.land('threshing-machine', threshing(stage === 12), 140);
+	if (stage === 11 || stage === 12) p.land('threshing-machine', 184, threshing(stage === 12), 140);
 	if (stage === 12) {
 		p.land(
 			'stack',
+			186,
 			ellipse(176, 187, 18, 3, SHADE, 'opacity=".3"') +
 				path('M161 186Q162 168 176 160Q190 168 191 186z', '#b8862f') +
 				flames(176, 186, 1.3),
 			176
 		);
 		p.smoke('stack-smoke', smoke(177, 158, 1.9, 0.75), 176);
-		p.near(
+		p.scatter(
 			'labourers',
+			178,
 			crowd(
 				range(11).map((k) => [152 + (k % 6) * 10, 220 + (k > 5 ? 10 : 0)]),
 				['#6a4a3a', '#4a4f58', '#6a6040'],
 				1.05,
 				false
 			),
-			178
+			near
 		);
 	}
 	if (stage === 13)
 		p.near(
 			'leaving',
+			230,
 			cart(240, 225, '#a5815a') +
 				person(268, 230, '#7a3f55', 1, undefined, { skirt: true }) +
 				person(276, 230, '#3b3f52', 0.68) +

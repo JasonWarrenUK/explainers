@@ -5,7 +5,8 @@ import { at, ellipse, mix, n, path, range, rect, seeded, material } from './prim
  * `smoke` when there is lettering above. Everything on `land` is reflected in
  * the `water`; `near` is the ground the reader is standing on.
  */
-export type Layer = 'sky' | 'land' | 'smoke' | 'haze' | 'water' | 'near';
+export const LAYERS = ['sky', 'land', 'smoke', 'haze', 'water', 'near'] as const;
+export type Layer = (typeof LAYERS)[number];
 
 /** One thing in a picture. The same id at two dates is the same thing, changed. */
 export interface Part {
@@ -16,7 +17,16 @@ export interface Part {
 	ground?: number;
 	/** Roughly where it is across the picture, so that change runs left to right. */
 	x: number;
+	/**
+	 * How far down the picture it meets the ground, which on a slope seen from
+	 * the front is how near it is. Nearer things are painted over further ones.
+	 * Open ground counts from its far edge, because things stand on it.
+	 */
+	depth: number;
 }
+
+/** Where one thing out of several meets the ground, and the thing. */
+export type Placed = [foot: number, art: string];
 
 export interface Reflection {
 	/** Where the land meets the water. */
@@ -29,33 +39,60 @@ export interface Reflection {
 export class Picture {
 	readonly parts: Part[] = [];
 
-	private add(layer: Layer, id: string, art: string, x: number, ground?: number): void {
-		if (art) this.parts.push({ id, layer, art, x, ground });
+	private add(layer: Layer, id: string, depth: number, art: string, x: number, ground?: number): void {
+		if (art) this.parts.push({ id, layer, depth, art, x, ground });
 	}
-	/** Something that can only fade: ground, light, people. */
-	land(id: string, art: string, x = 200): void {
-		this.add('land', id, art, x);
+	/** The lie of the land, behind everything that stands on it. */
+	base(id: string, art: string, x = 200): void {
+		this.add('land', id, 0, art, x);
+	}
+	/** Something that can only fade: people, patches of ground. */
+	land(id: string, depth: number, art: string, x = 200): void {
+		this.add('land', id, depth, art, x);
 	}
 	/** Something built or planted: it comes up out of the ground at `ground`. */
 	stand(id: string, x: number, ground: number, art: string): void {
-		this.add('land', id, art, x, ground);
+		this.add('land', id, ground, art, x, ground);
+	}
+	/**
+	 * A crowd, a wood or a row of houses: anything that other things can stand
+	 * in the middle of. It is split by distance so that they can.
+	 */
+	scatter(id: string, x: number, things: Placed[], how: { near?: boolean; planted?: boolean } = {}): void {
+		const rows = new Map<number, Placed[]>();
+		for (const thing of things) {
+			const foot = Math.round(thing[0]);
+			rows.set(foot, [...(rows.get(foot) ?? []), thing]);
+		}
+		for (const [foot, row] of rows)
+			this.add(
+				how.near ? 'near' : 'land',
+				`${id}-${foot}`,
+				foot,
+				row
+					.sort(([a], [b]) => a - b)
+					.map(([, art]) => art)
+					.join(''),
+				x,
+				how.planted ? foot : undefined
+			);
 	}
 	smoke(id: string, art: string, x = 200): void {
-		this.add('smoke', id, art, x);
+		this.add('smoke', id, 0, art, x);
 	}
 	haze(id: string, art: string): void {
-		this.add('haze', id, art, 200);
+		this.add('haze', id, 0, art, 200);
 	}
 	water(id: string, art: string, x = 200): void {
-		this.add('water', id, art, x);
+		this.add('water', id, 0, art, x);
 	}
-	near(id: string, art: string, x = 200, ground?: number): void {
-		this.add('near', id, art, x, ground);
+	near(id: string, depth: number, art: string, x = 200, ground?: number): void {
+		this.add('near', id, depth, art, x, ground);
 	}
 
 	/** The same sky every time. Only what people put into it changes: see `smog`. */
 	sky(): void {
-		this.add('sky', 'sky', SKY, 200);
+		this.add('sky', 'sky', 0, SKY, 200);
 	}
 	/** Coal smoke hanging over a town, from 0 to 1. */
 	smog(amount: number): void {

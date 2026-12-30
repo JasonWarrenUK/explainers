@@ -57,6 +57,31 @@ describe('the four places', () => {
 		}
 	});
 
+	it('paints nearer things over further ones', () => {
+		for (const { place, stop } of everyStop) {
+			const parts = drawParts(place, stop.stage);
+			for (const layer of ['land', 'near'] as const) {
+				const depths = parts.filter((part) => part.layer === layer).map(({ depth }) => depth);
+				expect(depths).toEqual([...depths].sort((a, b) => a - b));
+			}
+		}
+	});
+
+	it('splits a crowd by distance, so that things can stand in the middle of it', () => {
+		/* These people are up on something that is one distance away. */
+		const raised = ['scaffold', 'bridge', 'omnibus'];
+		const figure = /translate\(\S+ (\S+)\) scale\(\S+\)"><ellipse cx="3" cy="0" rx="4.6"/g;
+		let people = 0;
+		for (const { place, stop } of everyStop)
+			for (const { id, art } of drawParts(place, stop.stage)) {
+				const feet = [...art.matchAll(figure)].map(([, y]) => Number(y));
+				people += feet.length;
+				if (feet.length && !raised.includes(id))
+					expect([place, id, Math.max(...feet) - Math.min(...feet) < 4]).toEqual([place, id, true]);
+			}
+		expect(people).toBeGreaterThan(500);
+	});
+
 	it('leaves the sky out of the title page’s cut-outs', () => {
 		for (const { place, stop } of everyStop) {
 			expect(drawCutOut(place, stop.stage, true)).not.toMatch(/same-spot-(sky|sun|cloud|pall)/);

@@ -19,7 +19,7 @@ import {
 } from './buildings';
 import { beast, cart, flag, person, rider, soldier, wheel } from './figures';
 import { dryWall, field, grass, hedge, oak, sheep, stones, stump, tree } from './nature';
-import { farHills, glints, Picture, smoke } from './picture';
+import { farHills, glints, Picture, smoke, type Placed } from './picture';
 import {
 	arch,
 	box,
@@ -59,24 +59,23 @@ const openFields = (): string =>
 	hedge([170, 113, 182, 128, 196, 152], 1.2, 0.28) +
 	hedge([182, 128, 250, 124, 322, 121, 400, 122], 1.2, 0.3) +
 	hedge([250, 124, 282, 146], 1.4, 0.2) +
-	hedge([322, 121, 372, 144], 1.4, 0.2) +
-	[
-		[20, 116, 0.5],
-		[47, 113, 0.45],
-		[146, 112, 0.5],
-		[203, 111, 0.4],
-		[262, 108, 0.45],
-		[312, 107, 0.5],
-		[366, 109, 0.5],
-		[386, 122, 0.8],
-		[330, 124, 0.7],
-		[238, 126, 0.75],
-		[160, 130, 0.8],
-		[64, 130, 0.8],
-		[18, 137, 0.9]
-	]
-		.map(([x, y, s]) => tree(x, y, s, 0.32 - s * 0.2))
-		.join('');
+	hedge([322, 121, 372, 144], 1.4, 0.2);
+/* Left, foot and size. */
+const OPEN_TREES = [
+	[20, 116, 0.5],
+	[47, 113, 0.45],
+	[146, 112, 0.5],
+	[203, 111, 0.4],
+	[262, 108, 0.45],
+	[312, 107, 0.5],
+	[366, 109, 0.5],
+	[386, 122, 0.8],
+	[330, 124, 0.7],
+	[238, 126, 0.75],
+	[160, 130, 0.8],
+	[64, 130, 0.8],
+	[18, 137, 0.9]
+];
 
 const lastFields = (): string =>
 	path(GROUND, '#a5a877') +
@@ -84,15 +83,13 @@ const lastFields = (): string =>
 	field([286, 107.6, 340, 108, 388, 121, 322, 121], '#c4b276', 7) +
 	field([340, 108, 400, 112, 400, 143, 372, 144], '#a3aa70') +
 	hedge([0, 134, 72, 126], 1.1, 0.4) +
-	hedge([322, 121, 372, 144], 1.4, 0.35) +
-	[
-		[20, 116, 0.5],
-		[366, 109, 0.5],
-		[386, 122, 0.8],
-		[18, 137, 0.9]
-	]
-		.map(([x, y, s]) => tree(x, y, s, 0.4))
-		.join('');
+	hedge([322, 121, 372, 144], 1.4, 0.35);
+const LAST_TREES = [
+	[20, 116, 0.5],
+	[366, 109, 0.5],
+	[386, 122, 0.8],
+	[18, 137, 0.9]
+];
 
 /** The Collegiate Church. `soot` runs from 0 to 1. */
 function church(soot: number, clock: boolean): string {
@@ -223,17 +220,15 @@ const tenterFrames = (): string =>
 		)
 		.join('');
 
-const plagueHuts = (places: number[][]): string =>
-	places
-		.map(
-			([x, y]) =>
-				cast(x - 9, y, 20, 6) +
-				poly([x - 11, y, x, y - 13, x + 11, y], '#a58f62') +
-				poly([x - 11, y, x, y - 13, x + 11, y], material('thatch')) +
-				poly([x, y - 13, x + 11, y, x + 15, y - 2, x + 5, y - 14], '#665a42') +
-				path(arch(x - 2.4, y - 6, 4.8, 6), '#2f261e')
-		)
-		.join('');
+const plagueHuts = (places: number[][]): Placed[] =>
+	places.map(([x, y]) => [
+		y,
+		cast(x - 9, y, 20, 6) +
+			poly([x - 11, y, x, y - 13, x + 11, y], '#a58f62') +
+			poly([x - 11, y, x, y - 13, x + 11, y], material('thatch')) +
+			poly([x, y - 13, x + 11, y, x + 15, y - 2, x + 5, y - 14], '#665a42') +
+			path(arch(x - 2.4, y - 6, 4.8, 6), '#2f261e')
+	]);
 
 /** St Ann's, with its cupola until that was taken down. */
 const stAnns = (cupola: boolean, soot: number): string => {
@@ -525,14 +520,14 @@ export function manchester(stage: number): Picture {
 	const industrial = late >= 10;
 
 	p.sky();
-	p.land(
+	p.base(
 		'moors',
 		farHills(
 			'M0 98Q40 86 86 92T170 88T250 80T330 66T400 78V150H0z',
 			'M0 112Q50 98 110 106T230 98T320 90T400 100V160H0z'
 		)
 	);
-	p.land(
+	p.base(
 		'fields',
 		industrial
 			? path(GROUND, '#8b8575') + path('M0 122Q200 112 400 120V190H0z', '#847d70')
@@ -540,33 +535,43 @@ export function manchester(stage: number): Picture {
 				? lastFields()
 				: openFields()
 	);
+	if (!industrial)
+		p.scatter(
+			'field-trees',
+			200,
+			(late < 8 ? OPEN_TREES : LAST_TREES).map(([x, y, size]) => [
+				y,
+				tree(x, y, size, late < 8 ? 0.32 - size * 0.2 : 0.4)
+			]),
+			{ planted: true }
+		);
 	if (late < 8)
-		p.land(
-			'flock',
-			[
+		p.scatter('flock', 200, [
+			...[
 				[207, 138],
 				[220, 135],
 				[231, 140],
 				[30, 144]
-			]
-				.map(([x, y], k) => sheep(x, y, 0.9, k % 2 ? 1 : -1))
-				.join('') +
-				(stage === -11 || (stage >= -3 && stage !== -2 && late < 4)
-					? beast(300, 136, '#8c5a3a', 0.45) + beast(318, 139, '#e8e0d0', 0.45)
-					: '')
-		);
+			].map(([x, y], k): Placed => [y, sheep(x, y, 0.9, k % 2 ? 1 : -1)]),
+			...(stage === -11 || (stage >= -3 && stage !== -2 && late < 4)
+				? [
+						[136, beast(300, 136, '#8c5a3a', 0.45)] satisfies Placed,
+						[139, beast(318, 139, '#e8e0d0', 0.45)] satisfies Placed
+					]
+				: [])
+		]);
 	if ((stage >= -10 && stage <= -5) || stage === 4 || stage === 5)
 		p.stand('tenter-frames', 350, 142, tenterFrames());
 	if (stage === -2)
-		p.stand(
+		p.scatter(
 			'plague-huts',
 			330,
-			146,
 			plagueHuts([
 				[314, 146],
 				[336, 142],
 				[356, 146]
-			])
+			]),
+			{ planted: true }
 		);
 	if (stage === -4) {
 		const huts = [
@@ -575,24 +580,18 @@ export function manchester(stage: number): Picture {
 			[362, 146],
 			[386, 138]
 		];
-		p.stand('plague-huts', 330, 146, plagueHuts(huts));
+		p.scatter('plague-huts', 330, plagueHuts(huts), { planted: true });
 		p.smoke('plague-smoke', huts.map(([x, y]) => smoke(x + 3, y - 14, 0.35, 0.4)).join(''), 350);
 	}
 	if (stage === 1)
-		p.land(
-			'races',
-			range(5)
-				.map((k) =>
-					rider(
-						206 + k * 22,
-						119 - (k % 2) * 3,
-						['#b3202c', '#2f5a7a', '#c8a63e'][k % 3],
-						0.75,
-						['#8a4b32', '#54402e', '#d8cbb0'][k % 3]
-					)
-				)
-				.join('') + flag(322, 122, '#b3202c')
-		);
+		p.scatter('races', 260, [
+			...range(5).map((k): Placed => {
+				const y = 119 - (k % 2) * 3;
+				const coat = ['#b3202c', '#2f5a7a', '#c8a63e'][k % 3];
+				return [y, rider(206 + k * 22, y, coat, 0.75, ['#8a4b32', '#54402e', '#d8cbb0'][k % 3])];
+			}),
+			[122, flag(322, 122, '#b3202c')]
+		]);
 
 	for (const planned of MILLS) {
 		if (late < planned.from) continue;
@@ -619,12 +618,13 @@ export function manchester(stage: number): Picture {
 	if (late >= 3) p.stand('st-anns', 250, 164, stAnns(late < 8, soot));
 
 	const sootStep = late < 7 ? 0 : soot;
-	p.land('church', church(sootStep, stage >= -3), 100);
+	p.land('church', 178, church(sootStep, stage >= -3), 100);
 	if (stage === -11) p.stand('scaffold', 92, 178, scaffold());
-	p.land('college', college(sootStep), 65);
+	p.land('college', 172, college(sootStep), 65);
 	if (stage === -7)
 		p.land(
 			'church-gilt',
+			178,
 			path(box(92.2, 100, 1.6, 14) + box(88.6, 104, 8.8, 1.6), '#e2c04a') +
 				path(
 					range(9)
@@ -693,10 +693,11 @@ export function manchester(stage: number): Picture {
 		);
 
 	/* The far bank. */
-	p.land('bank', late >= 5 ? quay(soot) : earthBank());
+	p.land('bank', 184.5, late >= 5 ? quay(soot) : earthBank());
 	if (late === 11)
 		p.land(
 			'omnibus',
+			173,
 			`<g transform="translate(44 173) scale(-1 1)">${beast(24, 0, '#54402e', 0.8)}</g>` +
 				rect(30, 156, 30, 14, '#c79a2e') +
 				rect(30, 156, 30, 2, '#ecd08a') +
@@ -711,8 +712,12 @@ export function manchester(stage: number): Picture {
 				person(46, 156, '#5a4038', 0.6, undefined, { skirt: false, hat: 'tall' }),
 			44
 		);
-	if (stage === -8) p.land('silver-carts', cart(34, 172, '#e2c04a') + cart(70, 175, '#c9ccd0'), 40);
-	p.land('bridge', bridge(soot), 30);
+	if (stage === -8)
+		p.scatter('silver-carts', 40, [
+			[173, cart(27, 172, '#e2c04a')],
+			[175, cart(61, 175, '#c9ccd0')]
+		]);
+	p.land('bridge', 186, bridge(soot), 30);
 	if (stage === 13)
 		p.stand(
 			'bridge-works',
@@ -724,22 +729,34 @@ export function manchester(stage: number): Picture {
 	if (stage === -2)
 		p.land(
 			'barricade',
+			187,
 			line('M50 177L64 164M54 178L68 166M50 166L66 178M48 172H70', '#6b5138', 2) +
 				path(disc(50, 175, 3) + disc(57, 177, 3) + disc(67, 176, 3), '#a5865a'),
 			58
 		);
-	if (late >= 7 && late < 12 && !masses)
+	if (late >= 7 && late < 12 && !masses) {
 		p.land(
 			'canal',
+			157,
 			path('M374 198L383 158H400V198z', '#c2b498') +
 				path('M374 198L383 158H385L378 198z', '#e2d6bc') +
 				path('M379 200L386 158H400V200z', '#5f8b96') +
-				path('M382 190h18v5h-15z', '#3a2a20') +
-				path('M384 190q4-5 8 0 4-5 8 0z', '#1b1b1e') +
 				path('M387 172h11l-1 3.6h-8.6z', '#4a3626') +
 				path('M389 172q4-4 7 0z', '#1b1b1e'),
 			388
 		);
+		/* Where it comes out through the quay. */
+		p.land(
+			'canal-mouth',
+			185,
+			path('M374 198L377.4 183H400V198z', '#c2b498') +
+				path('M374 198L377.4 183H380.5L378 198z', '#e2d6bc') +
+				path('M379 200L381.5 183H400V200z', '#5f8b96') +
+				path('M382 190h18v5h-15z', '#3a2a20') +
+				path('M384 190q4-5 8 0 4-5 8 0z', '#1b1b1e'),
+			388
+		);
+	}
 	if (stage === 5)
 		p.stand(
 			'pier',
@@ -755,24 +772,28 @@ export function manchester(stage: number): Picture {
 	const coats =
 		late > 11 ? ['#3b4252', '#5a4038', '#4a4a52', '#6d5560', '#34463f'] : ['#3f5a78', '#8a4b3a', '#7a3f55'];
 	if (![-7, -6, -5, -4, -3, -2, 0].includes(stage) && !masses)
-		p.land(
+		p.scatter(
 			'walkers',
-			range(walkers)
-				.map((k) =>
+			200,
+			range(walkers).map((k) => {
+				const y = 189 + (k % 3) * 1.3;
+				return [
+					y,
 					person(
 						late > 11 ? 124 + k * 9.4 + ((k * 5) % 4) : late > 8 ? 128 + k * 23 : 176 + k * 24,
-						189 + (k % 3) * 1.3,
+						y,
 						coats[k % coats.length],
 						late > 11 && k % 5 === 2 ? 0.52 : 0.74,
 						undefined,
 						late > 9 && k % 6 === 0 ? { skirt: false, hat: 'tall' } : {}
 					)
-				)
-				.join('')
+				];
+			})
 		);
 	if (stage === -10 || stage === -4 || stage === -3)
 		p.land(
 			'packhorses',
+			190,
 			range(3)
 				.map(
 					(k) =>
@@ -787,6 +808,7 @@ export function manchester(stage: number): Picture {
 	if (stage === -9)
 		p.land(
 			'market',
+			196,
 			range(6)
 				.map((k) => {
 					const x = 186 + k * 24;
@@ -808,26 +830,23 @@ export function manchester(stage: number): Picture {
 	if (stage === -8)
 		p.land(
 			'commissioners',
+			188,
 			person(92, 188, '#1f1f24', 0.9, undefined, { skirt: false }) +
 				person(101, 188, '#6a4a3a', 0.9, undefined, { skirt: false }),
 			96
 		);
 	if (stage === -7)
-		p.land(
-			'procession',
-			range(9)
-				.map((k) =>
-					person(76 + k * 8, 190 + (k % 2) * 1.6, '#f3eee0', 0.9, undefined, { skirt: true, hat: 'none' })
-				)
-				.join('') +
-				flag(82, 188, '#b3202c') +
-				flag(104, 188, '#e2c04a') +
-				flag(126, 189, '#2f5a7a'),
-			108
-		);
+		p.scatter('procession', 108, [
+			...range(9).map((k): Placed => {
+				const y = 190 + (k % 2) * 1.6;
+				return [y, person(76 + k * 8, y, '#f3eee0', 0.9, undefined, { skirt: true, hat: 'none' })];
+			}),
+			[189, flag(82, 188, '#b3202c') + flag(104, 188, '#e2c04a') + flag(126, 189, '#2f5a7a')]
+		]);
 	if (stage === -6)
 		p.land(
 			'cloth-seal',
+			192,
 			person(212, 192, '#1f1f24', 0.95, undefined, { skirt: false }) +
 				person(240, 192, '#6a4a3a', 0.9, undefined, { skirt: false }) +
 				rect(214, 184, 22, 2.4, '#9a7446') +
@@ -848,77 +867,65 @@ export function manchester(stage: number): Picture {
 					.join('')
 		);
 	if (stage === -5)
-		p.land(
-			'recruits',
-			range(12)
-				.map((k) => {
-					const x = 80 + k * 9;
-					return (
-						person(x, 189 + (k % 2) * 1.6, '#a8402b', 0.9, undefined, { skirt: false }) +
+		p.scatter('recruits', 110, [
+			...range(12).map((k): Placed => {
+				const x = 80 + k * 9;
+				const y = 189 + (k % 2) * 1.6;
+				return [
+					y,
+					person(x, y, '#a8402b', 0.9, undefined, { skirt: false }) +
 						line(`M${x + 2} ${184 + (k % 2)}V165`, '#3a2a20', 0.8)
-					);
-				})
-				.join('') + flag(80, 188, '#f3eee0'),
-			110
-		);
+				];
+			}),
+			[188, flag(80, 188, '#f3eee0')]
+		]);
 	if (stage === -1)
-		p.land(
+		p.scatter(
 			'schoolboys',
-			range(11)
-				.map((k) =>
-					person(84 + k * 6.5, 188 + (k % 2) * 2.4, '#2a4f9c', 0.7, undefined, { skirt: false, hat: 'none' })
-				)
-				.join(''),
-			120
+			120,
+			range(11).map((k) => {
+				const y = 188 + (k % 2) * 2.4;
+				return [y, person(84 + k * 6.5, y, '#2a4f9c', 0.7, undefined, { skirt: false, hat: 'none' })];
+			})
 		);
-	if (stage === 0)
-		p.land(
-			'coronation',
-			path(
-				range(30)
-					.filter((k) => k % 3 === 0)
-					.map((k) => `M${n(176 + k * 5)} ${n(166 + Math.sin((k % 10) / 3) * 3)}h4l-2 5z`)
-					.join(''),
-				'#b3202c'
-			) +
-				path(
-					range(30)
-						.filter((k) => k % 3 === 1)
-						.map((k) => `M${n(176 + k * 5)} ${n(166 + Math.sin((k % 10) / 3) * 3)}h4l-2 5z`)
-						.join(''),
-					'#fbf6ea'
-				) +
-				range(18)
-					.filter((k) => k < 2 || k > 4)
-					.map((k) =>
-						person(
-							176 + k * 9.6,
-							190 + (k % 2) * 2.4,
-							['#b3402c', '#3f6a86', '#c8a63e', '#7a3f55'][k % 4],
-							0.85
-						)
-					)
-					.join('') +
+	if (stage === 0) {
+		const bunting = (kind: number): string =>
+			range(30)
+				.filter((k) => k % 3 === kind)
+				.map((k) => `M${n(176 + k * 5)} ${n(166 + Math.sin((k % 10) / 3) * 3)}h4l-2 5z`)
+				.join('');
+		p.land('bunting', 185, path(bunting(0), '#b3202c') + path(bunting(1), '#fbf6ea'));
+		p.land('church-flag', 179, flag(104, 122, '#b3202c'), 104);
+		p.scatter('coronation', 200, [
+			...range(18)
+				.filter((k) => k < 2 || k > 4)
+				.map((k): Placed => {
+					const y = 190 + (k % 2) * 2.4;
+					return [y, person(176 + k * 9.6, y, ['#b3402c', '#3f6a86', '#c8a63e', '#7a3f55'][k % 4], 0.85)];
+				}),
+			[
+				192,
 				rect(206, 179, 9, 13, '#c9c3b2') +
-				rect(212, 179, 3, 13, '#8f8a80') +
-				ellipse(210.5, 192, 8, 1.8, '#c9c3b2') +
-				path('M206 182q-5 1-5.6 9h2.4q1-6 3.2-7z', '#8e1f3f') +
-				flag(104, 122, '#b3202c')
-		);
+					rect(212, 179, 3, 13, '#8f8a80') +
+					ellipse(210.5, 192, 8, 1.8, '#c9c3b2') +
+					path('M206 182q-5 1-5.6 9h2.4q1-6 3.2-7z', '#8e1f3f')
+			]
+		]);
+	}
 	if (stage === 1)
-		p.land(
+		p.scatter(
 			'congregation',
-			range(10)
-				.map((k) =>
-					person(334 + k * 5.6, 189 + (k % 3) * 1.8, ['#3b3f52', '#4a4f58', '#6a4a3a'][k % 3], 0.85)
-				)
-				.join(''),
-			360
+			360,
+			range(10).map((k) => {
+				const y = 189 + (k % 3) * 1.8;
+				return [y, person(334 + k * 5.6, y, ['#3b3f52', '#4a4f58', '#6a4a3a'][k % 3], 0.85)];
+			})
 		);
 	if (stage === 3) {
-		p.stand('square', 300, 188, [272, 300, 334].map((x) => tree(x, 189, 0.72)).join(''));
+		p.stand('square', 300, 189, [272, 300, 334].map((x) => tree(x, 189, 0.72)).join(''));
 		p.land(
 			'promenade',
+			191,
 			[
 				[282, '#7a3f55'],
 				[290, '#2f4a6b'],
@@ -942,61 +949,61 @@ export function manchester(stage: number): Picture {
 	}
 	if (stage === 4) {
 		p.smoke('riot-smoke', smoke(357, 158, 0.7, 0.55), 357);
-		p.land(
-			'mob',
-			range(14)
-				.map((k) =>
-					person(
-						308 + k * 6.4,
-						189 + (k % 3) * 1.8,
-						['#6a4a3a', '#3b3f52', '#7a3f55'][k % 3],
-						0.88,
-						undefined,
-						{ skirt: false }
-					)
-				)
-				.join('') + flag(320, 188, '#f3eee0'),
-			350
-		);
+		p.scatter('mob', 350, [
+			...range(14).map((k): Placed => {
+				const y = 189 + (k % 3) * 1.8;
+				const coat = ['#6a4a3a', '#3b3f52', '#7a3f55'][k % 3];
+				return [y, person(308 + k * 6.4, y, coat, 0.88, undefined, { skirt: false })];
+			}),
+			[188, flag(320, 188, '#f3eee0')]
+		]);
 	}
 	if (masses) {
-		p.land(
-			'st-peters-field',
-			path('M286 150Q340 144 400 148V188H286z', '#a9a676') +
-				rect(312, 153, 20, 5, '#8a6440') +
-				line('M314 158V162M330 158V162', '#5b452f', 1) +
+		p.land('st-peters-field', 153, path('M286 150Q340 144 400 148V188H286z', '#a9a676'), 340);
+		p.scatter('reform-meeting', 340, [
+			[
+				159,
 				[316, 322, 328]
 					.map((x) => person(x, 153, '#23242b', 0.55, undefined, { skirt: false, hat: 'tall' }))
 					.join('') +
+					rect(312, 153, 20, 5, '#8a6440') +
+					line('M314 158V162M330 158V162', '#5b452f', 1)
+			],
+			[
+				162,
 				[298, 308, 338, 348]
 					.map((x, k) => flag(x, 162, ['#2f7a4a', '#b3202c', '#f6f1e2', '#3f6a86'][k]))
-					.join('') +
-				range(5)
-					.flatMap((r) =>
-						range(11).map((k) =>
+					.join('')
+			],
+			...range(5).map((r): Placed => {
+				const y = 164 + r * 5.4;
+				return [
+					y,
+					range(11)
+						.map((k) =>
 							person(
 								290 + k * 6.8 + (r % 2) * 3,
-								164 + r * 5.4,
+								y,
 								['#3b3f52', '#6a4a3a', '#e8e3d6', '#7a3f55', '#5a6a7a'][(k * 3 + r) % 5],
 								0.6
 							)
 						)
-					)
-					.join('') +
-				range(5)
-					.map((k) => {
-						const x = 376 + (k % 2) * 12;
-						const y = 164 + k * 5.6;
-						return `<g transform="translate(${2 * x} 0) scale(-1 1)">${rider(x, y, '#24407a', 0.8)}${line(`M${x + 2} ${y - 10}L${x + 7} ${y - 17}`, '#e8eef0', 0.8)}</g>`;
-					})
-					.join(''),
-			340
-		);
-		p.land(
+						.join('')
+				];
+			}),
+			...range(5).map((k): Placed => {
+				const x = 376 + (k % 2) * 12;
+				const y = 164 + k * 5.6;
+				return [
+					y,
+					`<g transform="translate(${2 * x} 0) scale(-1 1)">${rider(x, y, '#24407a', 0.8)}${line(`M${x + 2} ${n(y - 10)}L${x + 7} ${n(y - 17)}`, '#e8eef0', 0.8)}</g>`
+				];
+			})
+		]);
+		p.scatter(
 			'walkers',
-			range(6)
-				.map((k) => person(132 + k * 24, 189 + (k % 3), coats[k % 3], 0.74))
-				.join('')
+			200,
+			range(6).map((k) => [189 + (k % 3), person(132 + k * 24, 189 + (k % 3), coats[k % 3], 0.74)])
 		);
 	}
 
@@ -1019,6 +1026,7 @@ export function manchester(stage: number): Picture {
 	if (late < 5)
 		p.near(
 			'rowing-boat',
+			212,
 			ellipse(252, 212, 17, 1.4, SHADE, 'opacity=".25"') +
 				person(252, 209, '#7d8b5a', 0.85, undefined, { skirt: false }) +
 				path('M236 206Q250 212 268 205.6L264 211.4Q250 214 240 211.4z', '#7a5434') +
@@ -1029,6 +1037,7 @@ export function manchester(stage: number): Picture {
 	else if (late < 11)
 		p.near(
 			'sailing-flat',
+			217,
 			ellipse(308, 217, 29, 1.6, SHADE, 'opacity=".25"') +
 				path('M276 208H338L333 217H283z', '#4e3828') +
 				path('M276 208H338L337.4 210H276.6z', '#c98a4a') +
@@ -1051,6 +1060,7 @@ export function manchester(stage: number): Picture {
 	else
 		p.near(
 			'coal-barge',
+			217,
 			ellipse(290, 217, 42, 1.6, SHADE, 'opacity=".3"') +
 				path('M246 209H330L326 217H251z', '#2b2422') +
 				rect(246, 208.4, 84, 1.5, '#8a3a2a') +
@@ -1068,10 +1078,11 @@ export function manchester(stage: number): Picture {
 function nearBank(p: Picture, stage: number, late: number): void {
 	const bank = 'M0 226Q70 218 150 228T300 233T400 226V260H0z';
 	if (late >= 10)
-		p.near('near-bank', rect(0, 228, 400, 32, '#5f5a56') + stones(0, 229, 400, 6, 5.2, '#756e67', 10));
+		p.near('near-bank', 226, rect(0, 228, 400, 32, '#5f5a56') + stones(0, 229, 400, 6, 5.2, '#756e67', 10));
 	else if (late >= 4)
 		p.near(
 			'near-bank',
+			226,
 			path(bank, '#84854f') +
 				path('M0 236Q120 230 240 236T400 234V260H0z', '#a58a63') +
 				line('M0 247Q130 240 260 246T400 243M0 254Q130 248 260 253T400 250', '#7a6243', 1.2, 'opacity=".6"') +
@@ -1080,6 +1091,7 @@ function nearBank(p: Picture, stage: number, late: number): void {
 	else
 		p.near(
 			'near-bank',
+			226,
 			path(bank, '#6f8b45') +
 				path('M0 226Q70 218 150 228T300 233T400 226V229Q330 236 270 235T140 231T0 230z', '#a6b765') +
 				path('M60 260Q110 240 170 238T262 235L276 236Q210 243 170 250L150 260z', '#b59467') +
@@ -1090,13 +1102,14 @@ function nearBank(p: Picture, stage: number, late: number): void {
 				path([37, 262, 332].map((x) => disc(x, 249, 1.1)).join(''), '#f3e7c0')
 		);
 	/* One oak, three hundred years, then a stump. */
-	if (late < 10) p.near('oak', oak('irwell', 397, 243, 0.42 + ((stage + 11) / 20) * 0.95), 390, 246);
-	else p.near('oak', stump(380, 245), 380);
-	if (late >= 5 && late < 11) p.near('wall', dryWall(0, 254, late >= 8 ? 96 : 60), 40, 256);
+	if (late < 10) p.near('oak', 246, oak('irwell', 397, 243, 0.42 + ((stage + 11) / 20) * 0.95), 390, 246);
+	else p.near('oak', 246, stump(380, 245), 380);
+	if (late >= 5 && late < 11) p.near('wall', 254, dryWall(0, 254, late >= 8 ? 96 : 60), 40, 256);
 	if (late >= 11) {
 		const posts = range(40).map((k) => 2 + k * 8.6);
 		p.near(
 			'railings',
+			256,
 			line(posts.map((x) => `M${n(x)} 254V233`).join(''), '#1f232b', 1.1) +
 				path(posts.map((x) => `M${n(x - 1)} 233.4H${n(x + 1)}L${n(x)} 229.6z`).join(''), '#1f232b') +
 				path(box(0, 236, 344, 1.4) + box(0, 249, 344, 1.4), '#1f232b') +
@@ -1106,6 +1119,7 @@ function nearBank(p: Picture, stage: number, late: number): void {
 		);
 		p.near(
 			'lamp',
+			255,
 			ellipse(136, 254.6, 18, 1.6, SHADE, 'opacity=".35"') +
 				path(box(116.4, 188, 2.6, 67) + box(114.8, 246, 6, 9) + box(112, 199, 11.4, 1.2), '#23272f') +
 				path(box(116.4, 188, 0.7, 58) + box(114.8, 246, 1, 9), '#8a929c') +
@@ -1125,6 +1139,7 @@ function nearBank(p: Picture, stage: number, late: number): void {
 	if (stage === -2) {
 		p.near(
 			'royalist-guns',
+			241,
 			[134, 172]
 				.map(
 					(x) =>
@@ -1134,10 +1149,15 @@ function nearBank(p: Picture, stage: number, late: number): void {
 						line(`M${x + 1} 235.6L${x + 18.6} 228.8`, '#9aa3ad', 0.8) +
 						wheel(x + 6, 237, 4.8)
 				)
-				.join('') +
-				[122, 158, 196, 210].map((x) => person(x, 246, '#8c4438', 1.3, undefined, { skirt: false })).join(''),
+				.join(''),
 			166
 		);
-		p.near('gun-smoke', smoke(194, 227, 0.8, 0.6), 194);
+		p.near(
+			'gunners',
+			246,
+			[122, 158, 196, 210].map((x) => person(x, 246, '#8c4438', 1.3, undefined, { skirt: false })).join(''),
+			166
+		);
+		p.near('gun-smoke', 247, smoke(194, 227, 0.8, 0.6), 194);
 	}
 }
