@@ -43,6 +43,9 @@ Changed in the rebuild:
   middle of goes in with `scatter`, which splits it by distance.
 - The people drawn match who the text says was there. From 1740 about one in
   ten of the people drawn in Boston is Black; the original drew everybody white.
+- The numbers can be hidden, from date to date and place to place, so the picture
+  can be watched on its own. Choosing something in the words still shows its number
+  while it is zoomed in on.
 
 ## Writing about slavery and Indigenous people
 
