@@ -15,8 +15,8 @@ Changes made on porting, all to let Reach share a page with the explainers:
   keyframes renamed `reach-pulse`, and the `--reach-livery-*` bridge added
   for the explainers' nav.
 - `styles/tokens.css`: every selector scoped with `:has(.reach)`.
-- `components/ThemeToggle.svelte`: its own localStorage key, applies the
-  stored choice on mount and clears it on leaving; the pre-paint script
-  moved from `app.html` into `Reach.svelte`'s head.
+- Reach's own theme toggle is gone: it follows the light/dark switch in the
+  bar at the top of the site, or the system where there is no bar (see
+  `routes/explainer/[id]/+layout.svelte`).
 - `components/Modal.svelte`: the scroll lock only fires for Reach's dialogs.
 - `Reach.svelte`: loads its fonts and stylesheets itself.

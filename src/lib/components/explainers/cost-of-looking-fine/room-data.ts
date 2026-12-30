@@ -30,7 +30,7 @@ export function verdictFor(o: number): string {
 export const NOTES: string[] = [
 	'The timetable is handed over complete, and the material is at least mildly new. The room is doing the executive work, so the executive drag is invisible. Praise arrives. “Gifted.”',
 	'The first real drop, and it comes early. Secondary school starts expecting the pupil to carry the structure themselves, the homework, the planning, the remembering, at exactly the moment the content slows down. The reasoning has not changed at all. The room has.',
-	'Still floundering. Reports say “could do so much more”, which is true and useless: it names the knowing, not the doing.',
+	'Still floundering. Reports say “could do so much more”, which is true and useless.',
 	'Almost no structure, subjects chosen years ago that have stopped being interesting. This is where dropping out happens. From outside it reads as a bright person throwing it away.',
 	'Years without a qualification, in jobs that supply neither scaffolding nor fascination. The line stays low. Everyone, including the person, now has a story in which the early promise was a fluke.',
 	'Then a room that fits: a subject chosen for love, dense deadlines, a cohort, a supervisor. Attention floods in from the right of Toy 7 and structure covers the rest. A distinction at 26, with no undergraduate degree underneath it. The same ability meeting the right room for the first time since primary school.',

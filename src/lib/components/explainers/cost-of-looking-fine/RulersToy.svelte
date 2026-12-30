@@ -18,8 +18,8 @@
 <Toy colour={C.reason} label="Toy 4 of 11: The Same Four Numbers, Two Rulers">
 	<div class="intro">
 		Two anchors are real: the composite of 162, and a floor of 118 on the indices ADHD drags
-		down. The two reasoning bars are inferred from those &mdash; a composite that averages to
-		162 with a floor at 118 must have peaks well above 162 &mdash; and their exact heights are
+		down. The two reasoning bars are inferred from those (a composite that averages to 162 with
+		a floor at 118 must have peaks well above 162) and their exact heights are
 		illustrative.
 	</div>
 	<div class="mode-buttons">

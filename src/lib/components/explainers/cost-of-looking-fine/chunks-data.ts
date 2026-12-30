@@ -218,7 +218,7 @@ export const DOMAINS: Record<'web' | 'chess', Domain> = {
 				chunks: [
 					[
 						'e4 e5 Nf3 Nc6 Bb5',
-						'the Ruy Lopez, the oldest opening in the book, played a million times. A club player sees the name, not the moves.'
+						'the Ruy Lopez, the oldest opening in the book, played a million times. A club player sees the name.'
 					]
 				]
 			}

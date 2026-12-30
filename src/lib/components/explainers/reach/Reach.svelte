@@ -23,7 +23,6 @@
 	import RouteLines, { type RouteLine } from "./components/RouteLines.svelte";
 	import Reading from "./components/Reading.svelte";
 	import Compare from "./components/Compare.svelte";
-	import ThemeToggle, { THEME_PREPAINT } from "./components/ThemeToggle.svelte";
 	import "./styles/tokens.css";
 	import "./styles/reach.css";
 	import Provenance from "./components/Provenance.svelte";
@@ -188,15 +187,11 @@
 		rel="stylesheet"
 		href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Barlow+Condensed:wght@400;500;600&display=swap"
 	/>
-	<!-- Static, author-controlled script: applies a stored light/dark choice before paint. -->
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html THEME_PREPAINT}
 </svelte:head>
 
 <div class="reach">
 	<header class="masthead">
 		<div class="masthead-eyebrow">
-			<ThemeToggle />
 			<Provenance />
 		</div>
 		<div class="masthead-inner">

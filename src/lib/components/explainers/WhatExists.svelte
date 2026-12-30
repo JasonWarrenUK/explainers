@@ -52,8 +52,8 @@
 					spreadsheet that three people edit at the same time.
 				</p>
 				<p>
-					Your job is to write down what exists. Not to describe the world, which is what it will
-					feel like, but to rule on it. Whatever you write down is what the system will be able to
+					Your job is to write down what exists. It will feel like describing the world,
+					and it is closer to ruling on it. Whatever you write down is what the system will be able to
 					say, and anything you leave out will be unsayable for as long as the system runs.
 				</p>
 				<p>Start with something that could not be simpler. How do you store a name?</p>
@@ -71,8 +71,8 @@
 				{#if shape}
 					<div class="un-answer">
 						<p>
-							{#if one}Noted. Almost nobody picks this one, and the reasons are real rather than
-								superstitious. Whether they outweigh what it buys you is a question for a few
+							{#if one}Noted. Almost nobody picks this one, and the reasons are real.
+							Whether they outweigh what it buys you is a question for a few
 								paragraphs from now.
 							{:else if shape === 'two'}Noted. This is what nearly every form you have ever filled
 								in does, which is worth knowing but is not by itself an argument.
@@ -97,8 +97,8 @@
 				<section class="un-section">
 					<h2>Then somebody walks in.</h2>
 					<p class="un-lead">
-						Four people need to go into the system this week. Not one of them is being difficult, or
-						unusual, or trying to make a point. They are simply people.
+						Four people need to go into the system this week. They are all perfectly
+						ordinary people.
 					</p>
 
 					<div class="un-fossil" style="border-left-color: {one ? 'var(--un-deep-soft)' : 'var(--un-mark-soft)'};">
@@ -108,8 +108,7 @@
 						</div>
 						<div class="un-fossil-body">
 							<p>
-								Her name is Sukarti. That is the whole of it. Not a shortening, and not a first name
-								waiting for a surname. Single names are entirely ordinary across much of Indonesia
+								Her name is Sukarti. That is the whole of it. Single names are entirely ordinary across much of Indonesia
 								and in a good many other places.
 							</p>
 							{#if one}
@@ -117,7 +116,7 @@
 							{:else if shape === 'two'}
 								<p><strong>Your form has a required box she has nothing to put in.</strong></p>
 							{:else if three}
-								<p><strong>Your form has two boxes she has nothing to put in, and one of them is required.</strong> The extra box did not buy flexibility. It bought another blank.</p>
+								<p><strong>Your form has two boxes she has nothing to put in, and one of them is required.</strong> The extra box bought another blank.</p>
 							{/if}
 						</div>
 					</div>
@@ -161,7 +160,7 @@
 								and a solicitor will one day need to follow the thread.
 							</p>
 							<p>
-								<strong>She is not two people, and she is not one row either.</strong> Nothing in your
+								<strong>She is one person with two names, one of them retired.</strong> Nothing in your
 								model has anywhere to keep a name that is no longer current, and no number of boxes
 								helped with that.
 							</p>
@@ -181,13 +180,13 @@
 									form of address.
 								</p>
 								<p>
-									There is no such rule. Margaret Oyelaran-Whitfield is Margaret. R. Ganesan is
-									Ganesan, not R. Sukarti is Sukarti. Jón Sigurðsson is Jón. Every one of those is
+									There is no such rule. Margaret Oyelaran-Whitfield is Margaret. R.
+									Ganesan is Ganesan. Sukarti is Sukarti. Jón Sigurðsson is Jón. Every one of those is
 									obvious to somebody who knows the convention, and not one can be worked out from
 									the letters in the box.
 								</p>
 								<p>
-									<strong>You have not lost any information. You have lost the ability to act on it.</strong>
+									<strong>The information is all there, and you have lost the ability to act on it.</strong>
 									What somebody is called and how they should be addressed are two separate facts,
 									and you are storing one.
 								</p>
@@ -200,8 +199,8 @@
 							</div>
 							<div class="un-fossil-body">
 								<p>
-									Jón Sigurðsson. Sigurðsson is not a family name. It is a statement that his father
-									was called Sigurður. His sister's name is Sigurðardóttir.
+									Jón Sigurðsson. Sigurðsson is a statement that his father was called
+									Sigurður. His sister's name is Sigurðardóttir.
 								</p>
 								<p>
 									<strong>Sorting Icelanders by that box groups siblings apart and strangers together.</strong>
@@ -239,19 +238,19 @@
 							{#if fix === 'patch' && shape === 'two'}
 								<p><strong>Cheap, and it half works.</strong> Sukarti fits now. Ganesan is still filed under R, Jón still sorts away from his sister, and the donor's old name still has nowhere to live. You have solved the case that was easiest to see.</p>
 							{:else if fix === 'patch' && three}
-								<p><strong>You now have three boxes, two of them optional, and the same assumption underneath.</strong> Sukarti fits. Nothing else moved, because the problem was never how many parts a name has. It was the belief that the parts can be labelled in advance and that everybody uses them the same way.</p>
+								<p><strong>You now have three boxes, two of them optional, and the same assumption underneath.</strong> Sukarti fits. Nothing else moved, because the problem was the belief that the parts of a name can be labelled in advance and that everybody uses them the same way.</p>
 							{:else if fix === 'patch' && one}
 								<p><strong>You have traded a working model for a familiar one.</strong> Sorting and salutation get easier, and Ganesan gets filed under R, which he was not before. This is the trade almost every system makes, usually without noticing there was one.</p>
 							{/if}
 							{#if fix === 'single' && !one}
-								<p><strong>The expensive one, and it holds.</strong> Notice the shape of what replaced it: one box for what somebody is called, one for how to sort and address them, and one for names that are no longer current. Three facts, not three parts.</p>
+								<p><strong>The expensive one, and it holds.</strong> Notice the shape of what replaced it: one box for what somebody is called, one for how to sort and address them, and one for names that are no longer current. Three separate facts.</p>
 							{:else if fix === 'single' && one}
 								<p><strong>You were most of the way there and it still took two more boxes.</strong> One to say how a person should be sorted and addressed, which is a separate fact from what they are called, and one to hold names that are no longer current.</p>
 							{/if}
 							{#if fix === 'hold'}
 								<p>
 									<strong>A real option, and a defensible one.</strong> Every set of records excludes
-									somebody and no budget is infinite. What it is not is neutral.
+									somebody and no budget is infinite. It does have a price.
 									{#if one}Nobody is stored wrongly, the donor's history is simply gone, and the appeal
 										goes out formal to two thousand people.
 									{:else}Four people will be entered wrongly, and none of them will be asked whether
@@ -279,8 +278,8 @@
 						it is blank.
 					</p>
 					<p>
-						Blank is not one thing. Read what actually happened in each case and the box turns out
-						to be carrying four entirely different pieces of information under a single appearance.
+						Read what actually happened in each case and the blank box turns out to be
+						carrying four entirely different pieces of information under a single appearance.
 					</p>
 					<div class="un-fossil"><div class="un-fossil-body">
 						<p><strong>Record 1102.</strong> Nobody has ever asked her. The box is blank because the conversation has not happened.</p>
@@ -355,7 +354,7 @@
 					{#if link >= 2}
 						<div class="un-fossil" style="border-left-color: var(--un-mark);"><div class="un-fossil-body">
 							<p><strong>What actually happened.</strong> The line was never a line. There was always a third thing in this domain, with its own start, its own terms and its own name, and you did not notice because on the diagram it looked like a piece of plumbing between two boxes.</p>
-							<p><strong>This is not a tidying-up exercise. It is finding out that engagements exist.</strong> Every set of records you will ever design has at least one of these hiding in it, and you generally meet them at the point where somebody asks a question you cannot answer.</p>
+							<p><strong>You have just found out that engagements exist.</strong> Every set of records you will ever design has at least one of these hiding in it, and you generally meet them at the point where somebody asks a question you cannot answer.</p>
 							{#if absence === 'ask'}
 								<p>You have already done this once, two sections ago, when the enquiry about a telephone number turned out to need a list of its own. Same move, different corner. It will keep happening.</p>
 							{/if}
@@ -387,7 +386,7 @@
 								{#if time === 'overwrite'}
 									<p><strong>Simpler, and the past is gone.</strong> Next year somebody asks how many hours she worked in March, for a funder's report, and there is no answer anywhere in the system.</p>
 								{:else}
-									<p><strong>You are now recording the world changing rather than the world as it is.</strong> Every question gets a little harder, because every question has to say when it means. In exchange, "what was true in March" becomes answerable at all.</p>
+									<p><strong>You are now recording the world changing.</strong> Every question gets a little harder, because every question has to say when it means. In exchange, "what was true in March" becomes answerable at all.</p>
 								{/if}
 							</div>
 						{/if}
@@ -395,8 +394,8 @@
 						{#if time}
 							<h3>The second decides how all of this is physically kept</h3>
 							<p>
-								And it is genuinely a question about the world rather than about computers.
-								<strong>Does an engagement exist on its own, or only as part of a person?</strong>
+								It sounds like a question about computers and the answer is out in the
+								world. <strong>Does an engagement exist on its own, or only as part of a person?</strong>
 							</p>
 							<p>
 								It is easier to see on paper, so forget computers for a moment. The charity has a
@@ -483,7 +482,7 @@
 						year. Free text is expressive: anybody can say what is actually the case, in the words
 						that fit.
 					</p>
-					<p>Here are four people, and they are not awkward. They are Tuesday.</p>
+					<p>Here are four people. They are an ordinary Tuesday.</p>
 
 					<div class="un-fossil"><div class="un-fossil-body">
 						<p><strong>A trustee.</strong> She also receives the service. That is a governance fact with legal weight, and it is also the single best reason she is on the board.</p>
@@ -526,9 +525,8 @@
 							not survive being written down, and you are the one deciding which part.
 						</p>
 						<p>
-							That is the whole job, and it is why it is worth doing carefully. A set of records is
-							not a description of the world. It is a ruling about what the world is permitted to
-							contain, made in advance, by somebody who has not met most of the people it will be
+							That is the whole job, and it is why it is worth doing carefully. A set
+							of records is a ruling about what the world is permitted to contain, made in advance, by somebody who has not met most of the people it will be
 							applied to.
 						</p>
 						<p style="color: var(--un-ink-soft);">

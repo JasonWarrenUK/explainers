@@ -41,8 +41,7 @@
 	</p>
 	<p>
 		Which means the technology that gives the age its name could not exist unless goods crossed
-		continents reliably. The network was not a luxury laid over the period. It was holding the
-		period up.
+		continents reliably. The network was holding the period up.
 	</p>
 	<p>
 		<strong>Nobody knows whose ship it was or where it was going.</strong> The single most
@@ -71,8 +70,7 @@
 		native language today will negotiate in a third.
 	</p>
 	<p>
-		<strong>A shared working language is not something anybody sets up in an afternoon.</strong> It
-		implies generations of scribes trained to the same standard in different countries, a stable
+		<strong>A shared working language takes generations to set up.</strong> It implies generations of scribes trained to the same standard in different countries, a stable
 		convention about how a letter should open, and enough traffic to make all of that worth the
 		expense.
 	</p>
@@ -128,8 +126,7 @@
 
 {#snippet uruwWhat()}
 	<p>
-		The oldest substantial writing anybody has is not literature, law or scripture. It is stock
-		control. The earliest tablets record quantities of grain, beer, textiles and livestock, and who
+		The oldest substantial writing anybody has is stock control. The earliest tablets record quantities of grain, beer, textiles and livestock, and who
 		was answerable for them.
 	</p>
 	<p>
@@ -188,8 +185,7 @@
 	</p>
 	<p>
 		<strong>Each modification is a different generation deciding what the object was for.</strong>
-		It is not a finished statement of what these people believed. It is an argument still in
-		progress, stopped at the point where somebody buried it.
+		The disc is an argument still in progress, stopped at the point where somebody buried it.
 	</p>
 {/snippet}
 
@@ -200,8 +196,8 @@
 		hold. Will the king's toothache pass. Is a particular ancestor responsible for the trouble.
 	</p>
 	<p>
-		These are the oldest Chinese writings anybody has, and they are somebody's actual anxieties
-		rather than an official account of anything.
+		These are the oldest Chinese writings anybody has, and what they record is somebody's actual
+		anxieties.
 	</p>
 {/snippet}
 {#snippet anyangWhy()}
@@ -245,8 +241,8 @@
 		Weshesh.
 	</p>
 	<p>
-		That is very nearly the whole file. Modern writing calls them the Sea Peoples, which is a
-		scholarly convenience rather than anything they would have recognised.
+		That is very nearly the whole file. Modern writing calls them the Sea Peoples, a scholarly
+		convenience they would not have recognised.
 	</p>
 {/snippet}
 {#snippet egyptMissing()}
@@ -378,8 +374,7 @@
 							Mesopotamia and Egypt, in which power announces itself in stone.
 						</p>
 						<p>
-							That picture is a description of some places rather than a rule about all of them,
-							and carrying it into these two societies guarantees that you will misread what you
+							That picture describes some places, and carrying it into these two societies guarantees that you will misread what you
 							are looking at.
 						</p>
 					</div>
@@ -463,14 +458,14 @@
 					administrations that had run the whole system ceased to exist.
 				</p>
 				<p>
-					Historians still argue about the cause, and the honest answer is that there probably is
-					not one. Drought, earthquake, migration, warfare and the fragility of a system in which
+					Historians still argue about the cause, and there were probably several.
+					Drought, earthquake, migration, warfare and the fragility of a system in which
 					every state depended on every other are all somewhere in the mix.
 				</p>
 				<p>
-					<strong>What matters here is not why it happened but what it did to the record.</strong>
-					Below is a list of things that were running in 1200 BC. Some of them stop. Some of them
-					do not, and noticing which is which is the whole point of the exercise.
+					<strong>What matters here is what it did to the record.</strong> Below is a list
+					of things that were running in 1200 BC. Some of them stop and some of them carry
+					on.
 				</p>
 
 				<HowTo>Press the button underneath the list to run the collapse. You can put it all back afterwards.</HowTo>
@@ -509,8 +504,8 @@
 
 				{#if broken}
 					<p style="margin-top: 2.4rem;">
-						Four of them held, and that is worth dwelling on, because the shorthand for this
-						period encourages you to imagine a global catastrophe. It was not one.
+						Four of them held. The shorthand for this period encourages you to imagine a
+						global catastrophe, and this was a regional one.
 					</p>
 					<p>
 						Egypt survived in reduced form. Assyria came through. Shang China was entirely
@@ -519,14 +514,13 @@
 						declined several centuries earlier for reasons of their own.
 					</p>
 					<p>
-						<strong>The instinct to globalise it is itself the thing to correct.</strong> What
-						collapsed was one very interconnected region, and being interconnected is precisely
-						what made it collapsible.
+						<strong>What collapsed was one very interconnected region</strong>, and
+						being interconnected is what made it collapsible.
 					</p>
 					<p>
-						The line that matters most on that list is the sixth. Greece did not merely lose its
-						palaces. It lost the ability to write, and it did not get it back for four hundred
-						years.
+						The line that matters most on that list is the sixth. Greece lost its
+						palaces and with them the ability to write, and it did not get that back for
+						four hundred years.
 					</p>
 				{/if}
 			</section>
@@ -540,11 +534,11 @@
 				</p>
 				<p>
 					The material below is the same sort of thing. Objects, inscriptions, poems. The
-					difference is what happened to the chain carrying them, and that chain is worth
-					picturing properly, because it is not a metaphor.
+					difference is what happened to the chain carrying them, and that chain is a
+					literal one.
 				</p>
 				<p>
-					<strong>Writing is not a property of a place. It is a line of people</strong>, in which
+					<strong>Writing is a line of people</strong>, in which
 					every single person who can read learned it from a person who could. There has never
 					been any other way of acquiring it. Break that line for one generation and the marks are
 					all still there, on the same walls and tablets, and there is nobody alive who can turn
@@ -583,8 +577,7 @@
 				/>
 
 				<p style="margin-top: 2.4rem;">
-					This is the part worth taking away. A collapse of this kind is not buildings falling
-					over. Buildings can be rebuilt, and generally were.
+					Buildings fell over too. Buildings can be rebuilt, and generally were.
 				</p>
 				<p>
 					What broke was transmission. The people who came afterwards were living among the ruins

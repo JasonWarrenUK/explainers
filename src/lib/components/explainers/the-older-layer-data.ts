@@ -10,7 +10,7 @@ export const GILG: DigLine[] = [
 		t: 'Tablet I. Gilgamesh, king of Uruk, oppresses his people. The gods create Enkidu to match him.',
 		notes: [
 			null,
-			'The standard version opens by praising the king as one who saw the deep and came back wise. An earlier Babylonian version opened by simply calling him the greatest of kings. Somebody rewrote the first line to be about knowledge rather than status.',
+			'The standard version opens by praising the king as one who saw the deep and came back wise. An earlier Babylonian version opened by simply calling him the greatest of kings. Somebody rewrote the first line to be about knowledge.',
 			'Behind both sit five separate Sumerian poems about a king called Bilgames, circulating some three centuries earlier and never as one story.'
 		]
 	},
@@ -41,7 +41,7 @@ export const GILG: DigLine[] = [
 		notes: [
 			null,
 			'Enkidu died four tablets ago and is alive again here, with no explanation offered.',
-			'Because tablet XII is a partial translation of one of the old Sumerian poems, appended to the end without being fitted to the story. The seam is not a theory. It is a contradiction sitting in the text.'
+			'Because tablet XII is a partial translation of one of the old Sumerian poems, appended to the end without being fitted to the story. The seam is a contradiction sitting in the text.'
 		]
 	}
 ];

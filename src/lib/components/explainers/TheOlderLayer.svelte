@@ -57,7 +57,7 @@
 {#snippet baalFollows()}
 	<p>
 		The literature in which it appears is elsewhere about as hostile to Baal as a literature can
-		be. This is not a borrowing anybody would have admitted to.
+		be. Nobody involved would have admitted to the borrowing.
 	</p>
 	<p>
 		<strong>Poetic formulae are stickier than the theology attached to them.</strong> A phrase that
@@ -86,12 +86,12 @@
 		to the argument. The incentive runs towards getting it right.
 	</p>
 	<p>
-		That is a claim you would want to test rather than assume, and it was testable. Manuscript
+		That is a claim you would want to test, and it was testable. Manuscript
 		finds in Egypt and along the Silk Road during the twentieth century finally supplied
 		Manichaean texts directly, which allowed the hostile summaries to be checked against the real
 		thing.
 	</p>
-	<p>They came out of it reasonably well. Not perfectly, and better than their authors deserved.</p>
+	<p>They came out of it better than their authors deserved.</p>
 {/snippet}
 
 {#snippet gaulWrote()}
@@ -159,8 +159,7 @@
 {/snippet}
 {#snippet snorriGet()}
 	<p>
-		<strong>That prologue is a solution to Snorri's problem rather than a piece of
-		tradition.</strong> It let a Christian write down a pagan cosmology in detail without appearing
+		<strong>That prologue is Snorri solving a problem.</strong> It let a Christian write down a pagan cosmology in detail without appearing
 		to endorse any of it, which is presumably the only way the material was going to get written
 		down at all.
 	</p>
@@ -175,8 +174,8 @@
 {#snippet irelandSaid()}
 	<p>
 		Irish tradition describes a sequence of peoples arriving on the island, each displacing the
-		last. The Tuatha Dé Danann are defeated by the final wave and withdraw, not overseas but
-		downwards, into the mounds. They are still there, they are called the folk of the hills, and
+		last. The Tuatha Dé Danann are defeated by the final wave and withdraw downwards, into the
+		mounds. They are still there, they are called the folk of the hills, and
 		it is well understood that you do not annoy them.
 	</p>
 {/snippet}
@@ -252,17 +251,17 @@
 					it was.
 					<br />
 					<br />
-					Which means the awkward leftovers — the lines that no longer fit the beliefs of the people
-					preserving them — are very often the oldest and most reliable part of the whole thing.
+					Which means the awkward leftovers (the lines that no longer fit the beliefs of
+					the people preserving them) are very often the oldest and most reliable part of the whole thing.
 				</p>
 			</header>
 
 			<section class="un-section">
-				<h2>A text is not a thing. It is a stack of things.</h2>
+				<h2>A text is a stack of things.</h2>
 				<p class="un-lead">
 					When a story is written down, copied, added to and copied again over centuries, the
-					result is a single object that reads as though one person made it. It was not. Under
-					the surface there are earlier versions, later insertions, and material that came in
+					result is a single object that reads as though one person made it. Under the
+					surface there are earlier versions, later insertions, and material that came in
 					from somewhere else entirely.
 				</p>
 				<p>Usually that has to be argued for. Occasionally the seams are visible to anybody who looks, which makes it a good place to learn what looking involves.</p>
@@ -300,8 +299,8 @@
 				<p>
 					Deuteronomy 32 contains a short passage about how the world's peoples were divided up.
 					It exists in two forms, and the difference between them is a single phrase. What
-					follows is a description of the passage rather than any translation of it, and the
-					point at issue is a matter of manuscript evidence rather than of interpretation.
+					follows describes the passage without translating it, and the point at issue is
+					which manuscripts say what.
 				</p>
 
 				<Dig
@@ -314,7 +313,7 @@
 					Reasonable people read this differently, and the scholarship on it is extensive and not
 					settled. What is not in dispute is the manuscript situation: two ancient witnesses carry
 					one phrase, later manuscripts carry another, and the older reading is the more difficult
-					one, which is generally taken as a sign of age rather than of error.
+					one, which is generally taken as a sign of age.
 				</p>
 			</section>
 
@@ -366,7 +365,7 @@
 					harder. There are whole religions for which no follower ever wrote a surviving account,
 					and everything known about them comes from somebody who arrived from outside.
 				</p>
-				<p>That is not the same as the record being worthless. It does mean the record has a shape, and the shape belongs to the writer rather than to the subject.</p>
+				<p>The record is still worth having. It has a shape, though, and the shape belongs to the writer.</p>
 
 				<Stepped
 					where="Gaul · first century BC"
@@ -404,8 +403,7 @@
 				<h2>Some of them are cousins, and the family can be proved.</h2>
 				<p class="un-lead">
 					Everything so far has worked downwards through one tradition at a time. There is a
-					second method that works sideways, and it is the reason this subject is a subject
-					rather than a collection of resemblances.
+					second method that works sideways, and it is what holds this subject together.
 				</p>
 				<p>
 					Similar stories in different places prove nothing on their own. People everywhere have
@@ -416,13 +414,12 @@
 					What does prove something is a name that behaves like ordinary vocabulary. Take a word
 					nobody argues about. Latin <span class="un-term">pater</span> turns up as French
 					<span class="un-term">père</span>, Italian <span class="un-term">padre</span> and Spanish
-					<span class="un-term">padre</span>. Those are not four similar words. They are one word,
-					with each language's own regular changes applied to it, and those are the same changes
+					<span class="un-term">padre</span>. Those are one word, with each language's own regular changes applied to it, and those are the same changes
 					that language applies to every other word it inherited.
 				</p>
 				<p>
 					So if a divine name shows up across a family of languages, having been put through
-					exactly those same changes, it did not travel on its own. It rode the language, along
+					exactly those same changes, it rode the language, along
 					with the words for father and water and two.
 				</p>
 
@@ -453,13 +450,13 @@
 
 				{#if shown}
 					<p style="margin-top: 2rem;">
-						These are not similar names. They are the same name, in languages that separated
+						These are the same name, in languages that separated
 						thousands of years ago, each one having applied its own regular sound changes to it
 						along the way.
 					</p>
 					<p>
-						<strong>There was a community that said this.</strong> Not a theme, not an archetype,
-						not a pattern in the human mind. A group of people, somewhere, who addressed the
+						<strong>There was a community that said this:</strong> a group of people,
+						somewhere, who addressed the
 						daylit sky as father, and whose descendants carried the phrase to Iceland and to the
 						Ganges without ever knowing that they had.
 					</p>
@@ -474,7 +471,7 @@
 
 			<section class="un-section">
 				<h2>And they were doing this too.</h2>
-				<p class="un-lead">One last thing, and it is the reason the subject is worth a life rather than an afternoon.</p>
+				<p class="un-lead">One last thing, and it is the reason people give this subject their whole lives.</p>
 				<p>
 					Everything above has involved standing in front of a tradition and working out what is
 					underneath it. That is a modern activity with journals and departments attached. It is

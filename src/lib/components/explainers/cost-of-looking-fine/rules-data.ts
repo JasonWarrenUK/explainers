@@ -74,7 +74,7 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
 		options: ['0', '1', '2', '3'],
 		answer: '0',
 		hi: [1, 2, 4],
-		why: 'Shield 3 reduces 2 to 0. Does poison add 1? Rule 4 says poison adds damage to an attack that damages the figure, and this one did not. The answer turns on noticing what the word “damages” is doing in the sentence: it is a condition, not a description. Nobody wrote a rule for this case. The rule that exists was written so the case would fall out of it.'
+		why: 'Shield 3 reduces 2 to 0. Does poison add 1? Rule 4 says poison adds damage to an attack that damages the figure, and this one did not. The answer turns on noticing what the word “damages” is doing in the sentence: it is a condition. Nobody wrote a rule for this case. The rule that exists was written so the case would fall out of it.'
 	},
 	{
 		kicker: 'Model',
@@ -89,6 +89,6 @@ export const RULE_QUESTIONS: RuleQuestion[] = [
 		],
 		answer: 'No retaliate: a defeated figure has been removed and has nothing to act with',
 		hi: [5, 6, 7, 8],
-		why: 'There is no sentence to find. Retaliate is written as an action the monster performs (rule 5). Defeat is immediate removal (rule 6), removal ends its effects (rule 7), and actions resolve one at a time in full (rule 8): the attack finishes, the monster is gone, and there is no figure left to perform anything. The book was written so that this case falls out of its structure rather than needing its own line. A reader at this level is not searching the text; they are running it.'
+		why: 'There is no sentence to find. Retaliate is written as an action the monster performs (rule 5). Defeat is immediate removal (rule 6), removal ends its effects (rule 7), and actions resolve one at a time in full (rule 8): the attack finishes, the monster is gone, and there is no figure left to perform anything. The book was written so that this case falls out of its structure rather than needing its own line. A reader at this level is running the text like a program.'
 	}
 ];

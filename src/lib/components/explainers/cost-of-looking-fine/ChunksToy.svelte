@@ -54,8 +54,8 @@
 		<div>
 			<div style="font-size: 17px; margin: 0 0 1.15em;">
 				Two memory tasks, three seconds each, nine characters each. A bar counts the three seconds
-				down. Tap start, look, then type what you saw. This is a demonstration of a mechanism, not a
-				test of your memory.
+				down. Tap start, look, then type what you saw. This is a demonstration of a
+				mechanism, so a bad score is fine.
 			</div>
 			<Button onclick={() => show('showDigits', 'typeDigits')} active colour={C.drag}>
 				Start the first one

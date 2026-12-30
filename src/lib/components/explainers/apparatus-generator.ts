@@ -132,7 +132,7 @@ export const PROHIBITIONS: Prohibition[] = [
 	{ id: 'harmony', label: 'The vowels in a word must all be at the front of the mouth, or all at the back' },
 	{ id: 'norepeat', label: 'No consonant may be followed by itself' },
 	{ id: 'openend', label: 'Every word must end in a vowel' },
-	{ id: 'oneharsh', label: 'At most one hard stop — k, t, p, g or d — per word' }
+	{ id: 'oneharsh', label: 'At most one hard stop (k, t, p, g or d) per word' }
 ];
 
 export type OnRules = Record<Prohibition['id'], boolean>;

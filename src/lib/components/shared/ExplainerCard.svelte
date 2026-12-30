@@ -2,7 +2,7 @@
 	/**
 	 * One explainer on a hub listing, dressed in that explainer's livery.
 	 *
-	 * Collapsed (the default) it shows tags, title and two controls: "Expand"
+	 * Collapsed (the default) it shows tags, title, strapline and two controls: "Expand"
 	 * opens it to show the blurb, and "Read" goes straight to the explainer
 	 * without opening anything. Read and the tags are real links in the
 	 * server-rendered HTML, so the card works with no script, can be opened in
@@ -80,6 +80,7 @@
 			{/each}
 		</ul>
 		<h3 class="title" id={titleId}><span class="title-ink">{explainer.title}</span></h3>
+		<p class="strapline">{explainer.strapline}</p>
 
 		{#if open}
 			<div class="detail" id={detailId} transition:slide={{ duration: slideDuration() }}>
@@ -313,6 +314,22 @@
 		-webkit-box-decoration-break: clone;
 	}
 
+	.strapline {
+		margin: 0;
+		font-family: var(--livery-body);
+		font-size: 0.98rem;
+		line-height: 1.4;
+		color: var(--livery-ink-soft);
+	}
+
+	/* Clear of the under-text down the edge, and of the comb under the title. */
+	.card--ghost .strapline {
+		padding-right: 1.75rem;
+	}
+	.card--comb .strapline {
+		margin-top: 0.2rem;
+	}
+
 	/* Lifted over the toggle's layer so the blurb can be selected and copied. */
 	.detail {
 		position: relative;
@@ -401,10 +418,11 @@
 		.card--open .sheet {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			grid-template-rows: auto auto 1fr;
+			grid-template-rows: auto auto auto 1fr;
 			grid-template-areas:
 				'tags tags'
 				'title detail'
+				'strapline detail'
 				'actions detail';
 			column-gap: 1.75rem;
 			row-gap: 0.45rem;
@@ -415,6 +433,9 @@
 		}
 		.card--open .title {
 			grid-area: title;
+		}
+		.card--open .strapline {
+			grid-area: strapline;
 		}
 		.card--open .detail {
 			grid-area: detail;

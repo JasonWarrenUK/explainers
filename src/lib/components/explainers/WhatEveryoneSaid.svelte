@@ -38,7 +38,7 @@
 					verdict: 'You chose the survey',
 					body: `<p>That is the option with the most evidence behind it. Staff surveys are a mature instrument, refined over decades, and they give you the one thing neither of the others does: a number that means the same thing next year. Marchwood scores 3.1 on meetings this March and 3.4 next March, and that comparison is real. You can also compare against other housing associations, because they ask the same question. Almost everything an organisation actually does with information like this depends on comparing it to something, and the survey is the only method here that makes comparison cheap.</p>
 			 <p>The bill is that a survey returns what you thought to ask. You asked about meetings, so you will find out about meetings. If the thing eating Marchwood is the rota software, or one particular manager, or the fact that half the vans will not start, the survey comes back saying meetings are fine and everyone believes it, because a number arrived.</p>
-			 <p>There is a subtler cost, and it is the one that matters for the rest of this page. A survey question <em>is</em> a vocabulary. &ldquo;How satisfied are you with the number of meetings you attend&rdquo; is a list of the things you are permitted to say, and the list has one item on it. Choosing a survey does not avoid the commitment the third option makes. It makes it so small you stop noticing it is there.</p>
+			 <p>There is a subtler cost, and it is the one that matters for the rest of this page. A survey question <em>is</em> a vocabulary. &ldquo;How satisfied are you with the number of meetings you attend&rdquo; is a list of the things you are permitted to say, and the list has one item on it. The third option makes the same commitment. A survey makes it so small you stop noticing it is there.</p>
 			 <p>Marchwood chose the third option, and this page follows Marchwood. You get to watch your commitment at full size.</p>`
 				},
 				{
@@ -60,7 +60,7 @@
 					costs: 'Every question you can ever ask is fixed before anybody speaks.',
 					pays: 'Whoever wants to say a thing the grid does not contain.',
 					verdict: 'You chose composition',
-					body: `<p>That is what Marchwood bought, and it is a real third thing rather than a fudge. The verb comes off a fixed grid so it can be counted. The object is typed, so people can talk about things nobody anticipated. Countable at one end and open at the other, which is exactly the gap the other two leave.</p>
+					body: `<p>That is what Marchwood bought, and it is a real third thing. The verb comes off a fixed grid so it can be counted. The object is typed, so people can talk about things nobody anticipated. Countable at one end and open at the other, which is exactly the gap the other two leave.</p>
 			 <p>Here is the bill, and it arrives before anybody has said a word. Every question you will ever be able to ask of this data is a question about the tiles. &ldquo;What does everyone here hate&rdquo; is answerable only if the grid contains hating. &ldquo;Who is being obstructed&rdquo; is answerable only if the grid contains obstruction. The grid is the set of axes, and the axes get chosen by whoever writes the grid, months before the first person opens the tool.</p>
 			 <p>This is worse than it sounds, because it cannot be fixed later. Add a verb in month nine and you have two populations: everybody who spoke before the change and could not have used it, and everybody after. Any count spanning the change is a count of two different instruments. The vocabulary is the one part of the system that has to be right first time, and it is guaranteed to be written by people who do not yet know what anybody wants to say.</p>
 			 <p>The rest of this page is the four decisions that follow from yours.</p>`
@@ -90,7 +90,7 @@ the 9am on Mondays</div>
 					pays: 'Anybody hoping for a number about meetings.',
 					verdict: 'You kept the phrase',
 					body: `<p>You have kept everything, which means nothing has been decided on Priya&rsquo;s behalf, and that is worth more credit than it usually gets. Every other option here involves a machine forming an opinion about what her sentence was about. Go back to her string in five years and it still says what she said, which is the only guarantee on this page that survives a change of staff.</p>
-			 <p>What you have is free text with extra steps. Six strings, six things. Ask how Marchwood feels about the Monday meeting and you get back whichever of the six you happened to type into the query. You paid for a controlled vocabulary at the verb end and got an uncontrolled one at the noun end, so the count works along one axis of a two-axis system, and the axis it works on is the one saying how people feel rather than the one saying what about.</p>
+			 <p>What you have is free text with extra steps. Six strings, six things. Ask how Marchwood feels about the Monday meeting and you get back whichever of the six you happened to type into the query. You paid for a controlled vocabulary at the verb end and got an uncontrolled one at the noun end, so the count works along one axis of a two-axis system, and the axis it works on is the one saying how people feel.</p>
 			 <p>That is recoverable, at a price, and the price is the next two decisions plus a person doing by hand what a parser would have done badly.</p>`
 				},
 				{
@@ -115,7 +115,7 @@ planning mtg
     &rarr; mtg
 the 9am on Mondays
     &rarr; 9am</div>
-			 <p>Six strings, five nodes, and only two of them found each other. The parser has done nothing wrong: <code>session</code>, <code>planning</code>, <code>mtg</code> and <code>9am</code> genuinely are the nouns those phrases are built around. It is that people name a recurring event after whichever part of it annoys them, so the trimmings collapse and the names do not, and the names are the part that differs.</p>
+			 <p>Six strings, five nodes, and only two of them found each other. The parser has done nothing wrong: <code>session</code>, <code>planning</code>, <code>mtg</code> and <code>9am</code> genuinely are the nouns those phrases are built around. People name a recurring event after whichever part of it annoys them, so the trimmings collapse and the names do not, and the names are the part that differs.</p>
 			 <p>There is a second thing hiding inside the word head. Deciding which word a phrase is built around is deciding what the phrase was about. The parser read the first line there and concluded it was about a meeting. Priya wrote it because it was about pointlessness, and <code>pointless</code> came out as a property, and properties are not axes, so nothing counts them. Both readings are defensible and one of them gets a node.</p>`
 				},
 				{
@@ -193,12 +193,12 @@ the 9am on Mondays
 				{
 					when: (s) => s.d2 === 'c' && s.d3 === 'a',
 					tag: 'Because of decision two',
-					body: `<p>Exact matching costs you less than it costs anybody else here, because you already spent decision two collapsing the six phrasings onto one node. Your scatter is across genuinely different concepts, <code>meeting</code> against <code>stand-up</code>, rather than across ways of typing the same one. That is the version of this problem worth having.</p>`
+					body: `<p>Exact matching costs you less than it costs anybody else here, because you already spent decision two collapsing the six phrasings onto one node. Your scatter is across genuinely different concepts, <code>meeting</code> against <code>stand-up</code>, and each of them has one spelling. That is the version of this problem worth having.</p>`
 				},
 				{
 					when: (s) => s.d2 === 'a' && s.d3 === 'a',
 					tag: 'Because of decision two',
-					body: `<p>You kept every phrase and you are matching exactly, so a query for <code>meeting</code> misses <code>the pointless Monday planning meeting</code> as thoroughly as it misses Tom. There are as many nodes as there are sentences. This is not a count with a gap in it, it is a list.</p>`
+					body: `<p>You kept every phrase and you are matching exactly, so a query for <code>meeting</code> misses <code>the pointless Monday planning meeting</code> as thoroughly as it misses Tom. There are as many nodes as there are sentences. What you have is a list.</p>`
 				}
 			]
 		},
@@ -206,9 +206,9 @@ the 9am on Mondays
 			id: 'd4',
 			n: 'Decision four',
 			setup: `<p>Now the other slot.</p>
-	  <p>The verbs are not typed. They are tiles on a grid, seventy-four of them, sorted alphabetically. Here is one row of it as Priya saw it:</p>
+	  <p>The verbs are tiles on a grid, seventy-four of them, sorted alphabetically. Here is one row of it as Priya saw it:</p>
 	  <div class="grid-row"><span>Collaborate</span><span class="hostile">Condemn</span><span class="hostile">Confront</span><span>Connect</span><span>Cooperate</span></div>
-	  <p>Thirty-two of the seventy-four are hostile. That is a requirement rather than an oversight: if you want to ask what people hate, hating has to be on the grid, which means the organisation decided in advance that it wanted complaints to be countable.</p>
+	  <p>Thirty-two of the seventy-four are hostile. That was a requirement: if you want to ask what people hate, hating has to be on the grid, which means the organisation decided in advance that it wanted complaints to be countable.</p>
 	  <p>Look at what kind of words they are. Of the thirty-two, thirty name something you do: Avoid, Withdraw, Resist, Delay, Interrupt, Condemn. Two name a state, Dislike and Disapprove. There is no tile for exhausted, bored, humiliated or afraid.</p>
 	  <p>Priya pressed Dislike. Tom pressed Avoid. Sadia pressed Challenge. Marcus pressed nothing, because there is no tile for turning up, saying nothing and going home tired.</p>
 	  <p>Three people, one feeling about one meeting, three different edges in the graph.</p>`,
@@ -221,8 +221,8 @@ the 9am on Mondays
 					costs: 'An axis with one value on it carries no information.',
 					pays: "Anybody whose feeling differs from the one the question&rsquo;s author assumed.",
 					verdict: 'You preset the verb',
-					body: `<p>This produces the only genuinely comparable statements on the page, and comparability is the entire reason you preferred composition to free text at decision one. If everybody answering &ldquo;how do you find the Monday meeting&rdquo; uses the same verb, then the differences between their answers are differences about the meeting rather than differences about vocabulary. Every measuring instrument that works does something along these lines.</p>
-			 <p>Count what is left. An axis where every value is identical is not an axis. You built a grid of seventy-four tiles to capture how people feel, then set the answer, so the verb slot now carries nothing and every scrap of signal has moved into the object. You are counting nouns. Composition&rsquo;s whole claim was a countable feeling and an open topic, and the countable half has just been spent.</p>
+					body: `<p>This produces the only genuinely comparable statements on the page, and comparability is the entire reason you preferred composition to free text at decision one. If everybody answering &ldquo;how do you find the Monday meeting&rdquo; uses the same verb, then the differences between their answers are differences about the meeting. Every measuring instrument that works does something along these lines.</p>
+			 <p>Count what is left. An axis where every value is identical tells you nothing. You built a grid of seventy-four tiles to capture how people feel, then set the answer, so the verb slot now carries nothing and every scrap of signal has moved into the object. You are counting nouns. Composition&rsquo;s whole claim was a countable feeling and an open topic, and the countable half has just been spent.</p>
 			 <p>The other thing is smaller and worse. Priya thinks the Monday meeting is pointless and attends every one. Tom skips it. Under a preset verb both are recorded as having done the same thing, and the record says whichever thing the question&rsquo;s author picked. You have told two people what their feeling was, and at least one of them is now in the data as something she is not.</p>`
 				},
 				{
@@ -232,7 +232,7 @@ the 9am on Mondays
 					costs: 'The count is partly a measurement of how people use a grid.',
 					pays: 'Anybody in a category with a long tail of ones.',
 					verdict: 'You left the grid open',
-					body: `<p>Keep the seventy-four and the difference between Priya and Tom survives, which matters because it is not noise. Dislike-and-attend and Avoid-and-skip are different problems with different fixes: one is a meeting that should be shorter, the other is a person who has already left in every sense but the formal one. Any scheme that merges them throws away the most actionable thing in the dataset.</p>
+					body: `<p>Keep the seventy-four and the difference between Priya and Tom survives, which matters. Dislike-and-attend and Avoid-and-skip are different problems with different fixes: one is a meeting that should be shorter, the other is a person who has already left in every sense but the formal one. Any scheme that merges them throws away the most actionable thing in the dataset.</p>
 			 <p>The price is that your counts are partly a measurement of how people use a grid. Sadia pressed Challenge, and she might have pressed Confront or Disagree or Oppose, all of which were on screen. The grid is alphabetical, so Condemn sits between Collaborate and Confront, and if you believe adjacency has no effect on what people press then you have never watched anybody use a form.</p>
 			 <p>You also cannot repair this the way a noun can be repaired. Collapsing <code>planning mtg</code> onto <code>meeting</code> would take nothing from anybody, because nobody means anything by an abbreviation. Collapsing Condemn onto Criticize overrules a choice somebody made deliberately with the alternative visible beside it. Repairs to the noun slot are free and repairs to the verb slot are not, and in a schema the two look identical.</p>`
 				},
@@ -245,7 +245,7 @@ the 9am on Mondays
 					verdict: 'You collapsed the grid',
 					body: `<p>Five is a defensible number. It is roughly what people can reliably discriminate, it is where most sentiment instruments settle after a few iterations, and it puts Priya, Tom and Sadia in one bucket where a manager can see that there are three of them. Seventy-four tiles produce a histogram with a long tail of ones, and a histogram of ones tells nobody anything.</p>
 			 <p>You have deleted the distinction you most needed. Priya attends and hates it. Tom has stopped attending. Those are different situations needing different responses, and after the collapse they are the same row. The tail you were annoyed by is where the specific information was living.</p>
-			 <p>The other cost is timing. Whichever five you choose, you are stuck with them. Widen the set in year two and everybody who spoke before the change could not have used the new words, so any comparison spanning it compares two instruments rather than two years.</p>`
+			 <p>The other cost is timing. Whichever five you choose, you are stuck with them. Widen the set in year two and everybody who spoke before the change could not have used the new words, so any comparison spanning it compares two instruments.</p>`
 				}
 			],
 			inserts: [
@@ -291,7 +291,7 @@ negative statement about meetings.</div>
 					label: 'The statement is deleted and every figure derived from it is recomputed.',
 					buys: 'The only reading under which the right to withdraw reaches anything that matters.',
 					costs: 'Two published numbers a day apart differ by one, and the difference is a person.',
-					pays: 'Priya, identified by arithmetic rather than by access.',
+					pays: 'Priya, identified by arithmetic.',
 					verdict: 'You recompute',
 					body: `<p>Recomputing is what withdrawal obviously means. Anything less is a system claiming to have removed somebody while continuing to use them, and if the right to withdraw does not reach the figures then it does not reach anything that matters. This is the option a decent person picks and there is nothing stupid about picking it.</p>
 			 <p>It leaks. Marchwood publishes eleven of thirty-four in September and ten of thirty-four in November. The difference between two published numbers is one person, and anybody who knows Priya asked to be removed in November now knows exactly what her statement said. This needs no access to the database, no permission and no bad faith. It needs arithmetic. It is called a differencing attack and it is why statistical agencies do not simply republish.</p>
@@ -312,7 +312,7 @@ negative statement about meetings.</div>
 				{
 					when: (s) => s.d5 === 'b' && (s.d3 === 'b' || s.d3 === 'c'),
 					tag: 'Because of decision three',
-					body: `<p>You rolled statements up, so Priya&rsquo;s one sentence was counted more than once: at <code>meeting</code>, at whatever sits above it, and in every figure derived from those. Recomputing moves all of them by one on the same day. That is not one difference for somebody to notice. It is three, and three differences moving together is a signature.</p>`
+					body: `<p>You rolled statements up, so Priya&rsquo;s one sentence was counted more than once: at <code>meeting</code>, at whatever sits above it, and in every figure derived from those. Recomputing moves all of them by one on the same day. That gives somebody three differences to notice, and three differences moving together is a signature.</p>`
 				}
 			]
 		}
@@ -414,8 +414,8 @@ negative statement about meetings.</div>
 		<hr class="div" />
 
 		<p>
-			So: suppose you have to find out what nine hundred people think. Not what any one of them thinks, which is
-			easy, you ask them. What all of them think, as a single answer somebody could act on.
+			So: suppose you have to find out what nine hundred people think, all of them together,
+			as a single answer somebody could act on. One person is easy, you ask them.
 		</p>
 		<p>What do you actually do?</p>
 
@@ -555,7 +555,7 @@ negative statement about meetings.</div>
 					with a properly developed coding frame for its free text and trained coders who check each other, is a
 					mature instrument with decades of methodology behind it, and it handles several of the problems above
 					better than anything described here. It got a short hearing because the page is about the other
-					thing. That is a choice about attention rather than a finding about surveys.
+					thing. Do not take the short hearing as a verdict on surveys.
 				</p>
 				<h3>What was cut</h3>
 				<p>
@@ -576,12 +576,12 @@ negative statement about meetings.</div>
 				</p>
 				<h3>My own position</h3>
 				<p>
-					I would build it. I would control the object with an explicit list rather than a parser, count exact
-					matches rather than rolling up, keep a coarse verb set, publish nothing below twenty people, and say
+					I would build it. I would control the object with an explicit list, count exact
+					matches, keep a coarse verb set, publish nothing below twenty people, and say
 					at the moment somebody types the sentence that deletion removes the record and cannot remove anything
 					already done with it. Every one of those is the cautious option, and the person who pays for all five
-					is whoever&rsquo;s complaint has no node: their problem is now formally absent rather than merely
-					unmeasured, and absence is much harder to argue with than a small number.
+					is whoever&rsquo;s complaint has no node: their problem is now formally absent,
+					and absence is much harder to argue with than a small number.
 				</p>
 			</details>
 		{/if}

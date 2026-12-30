@@ -25,7 +25,7 @@ export const LOOP: LoopStep[] = [
 	},
 	{
 		t: 'Time goes missing',
-		r: () => 'Deadlines are known in the abstract and not felt in the body. It is suddenly the night before.',
+		r: () => 'Deadlines are known in the abstract and never felt. It is suddenly the night before.',
 		who: C.drag
 	},
 	{
@@ -41,7 +41,7 @@ export const LOOP: LoopStep[] = [
 		r: (lap) =>
 			lap === 0
 				? '“If I’m this capable, this shouldn’t be hard.” Landing on a nervous system already primed to feel criticism as pain.'
-				: 'Not a new feeling now; a familiar one, arriving on schedule, and a little larger each time because it has evidence.',
+				: 'A familiar feeling by now, arriving on schedule, and a little larger each time because it has evidence.',
 		who: C.drag
 	},
 	{

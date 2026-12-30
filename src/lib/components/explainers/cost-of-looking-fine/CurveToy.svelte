@@ -58,7 +58,7 @@
 			from extended norms, and the error bars are wide.
 		{/if}
 		{#if score === 162}
-			And in the case this page is built around, the 162 is not one measurement. It is an average
+			And in the case this page is built around, the 162 is an average
 			across several index scores, on extended norms, with the lowest of them down at 118. The marker
 			is standing where the midpoint of a very wide spread happens to fall. Toy 4 opens that spread up.
 		{/if}

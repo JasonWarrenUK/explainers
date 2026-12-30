@@ -83,7 +83,7 @@
 				<Prose>
 					This page is about people who live in that scene permanently: a reasoning ability so far
 					out on the curve the tests barely reach it, and a severe form of ADHD that affects both
-					attention and impulse control. Not either trait alone. The collision. Eleven toys in
+					attention and impulse control. The subject is what happens when they collide. Eleven toys in
 					three parts: what the number is, what the room does, and what is left behind. Each
 					section is folded; open them in order the first time.
 				</Prose>
@@ -93,8 +93,8 @@
 
 			<Section id="1" n="1" title="How Far Out Is Far Out?" open={!!openIds['1']} onToggle={() => toggle('1')}>
 				<Prose>
-					One thing you need before the rest makes sense. An IQ score is a position on a curve, not
-					a quantity of anything. The middle is 100, and each step of 15 is one standard deviation.
+					One thing you need before the rest makes sense. An IQ score is a position on a
+					curve. The middle is 100, and each step of 15 is one standard deviation.
 					Drag the marker to see what a given number means, and pay attention to what happens past
 					150, and again past 160.
 				</Prose>
@@ -112,7 +112,7 @@
 					What does a higher number buy, concretely? Mostly one thing: how many rules you can hold
 					in relation at the same moment. The grid below is the kind of item the tests use. Start
 					with one rule and turn it up; then the same load arrives as one turn of a card game, where
-					you have to pick. The point is to feel the load, not to pass.
+					you have to pick. The point is to feel the load, so failing is fine.
 				</Prose>
 				<GridToy />
 				<Prose>
@@ -151,7 +151,7 @@
 				</Prose>
 				<RulersToy />
 				<Prose>
-					The two research camps here are not really contradicting each other. One measured against
+					The two research camps here were asking different questions. One measured against
 					the population and found the person fine. The other measured against the person&rsquo;s
 					own ceiling and found them impaired. For somebody whose composite is 162, the second
 					ruler is the honest one, and it is also the one almost nobody picks up, because 118 is a
@@ -195,13 +195,14 @@
 			<Section
 				id="7"
 				n="7"
-				title="The Attention System Is a Switch, Not a Dial"
+				title="The Attention System Is a Switch"
 				open={!!openIds['7']}
 				onToggle={() => toggle('7')}
 			>
 				<Prose>
-					The second thing you need. ADHD is badly named. The attention is all there; what is
-					missing is any way of pointing it. Interest turns it on. Importance does not. Drag the
+					The second thing you need. ADHD is badly named. The attention is all there; what
+					is missing is any way of pointing it. Interest turns it on, and importance
+					leaves it exactly where it was. Drag the
 					slider and watch what comes out.
 				</Prose>
 				<AttentionToy />
@@ -232,12 +233,12 @@
 					told less, because it does not flatter anyone: the drop comes at twelve, when secondary
 					school hands the structure over to a child who cannot carry it; the dropout comes before
 					the exams; and the one spectacular success comes years later, in a room that happened to
-					supply both scaffolding and fascination at once. Brute cleverness explains why primary
-					school looked fine. It does not explain the sawtooth. The room does.
+					supply both scaffolding and fascination at once. Brute cleverness explains why
+					primary school looked fine. The room explains the sawtooth.
 				</Prose>
 				<Prose>
-					Two things follow. The distinction was not a recovery, and the collapse afterwards was not
-					a relapse; nothing inside the person changed between them. And the population data agrees
+					Two things follow. Nothing inside the person changed between the distinction and
+					the collapse, so calling them a recovery and a relapse gets both wrong. And the population data agrees
 					with the sawtooth more than with the slide: a large Mayo Clinic cohort found no difference
 					in age of diagnosis by IQ at all. The slow-slide story is strong among people who
 					eventually turn up at clinics with a clean academic record. It is not the only shape, and
@@ -250,12 +251,12 @@
 				<Prose>
 					The most common piece of advice this person receives, from teachers, parents, managers
 					and eventually themselves, is some version of &ldquo;you know what you need to do.&rdquo;
-					They do. That is the problem. This toy gives you the £41 expense form from the opening
+					They do, and it makes no difference. This toy gives you the £41 expense form from the opening
 					scene. Move the slider first and watch the plan improve; then try to actually do it.
 				</Prose>
 				<DoingToy />
 				<Prose>
-					The numbers behind the button are fixed, not random, so the ratio you got is the ratio
+					The numbers behind the button are fixed, so the ratio you got is the ratio
 					everyone gets: roughly four false starts for every step, alone, and roughly one for every
 					five with somebody sitting there. Those are my figures, chosen to show the shape. What
 					they stand for is real: the only thing that moved the right-hand column was structure
@@ -279,12 +280,12 @@
 				</Prose>
 				<LoopToy />
 				<Prose>
-					Clinicians describe the emotional side of this as central rather than incidental. Brown
+					Clinicians describe the emotional side of this as central. Brown
 					argues that weak working memory lets a single feeling flood the whole system, with nothing
 					left over for the other facts and memories that would put it in proportion. Combine that
 					with a very high internal standard, and ordinary feedback lands as catastrophe. This
 					part of the picture is well described by people who treat it, and thinly measured; take
-					it as good testimony rather than settled effect sizes.
+					it as good testimony.
 				</Prose>
 			</Section>
 
@@ -292,7 +293,7 @@
 				<Prose>
 					One more piece of residue, and it belongs to the reasoning trait rather than the ADHD. At
 					the top of the scale, the intermediate steps of one&rsquo;s own thinking are often not
-					available to look at. This toy does not tell you that. It times you. Three rounds, from
+					available to look at. This toy times you. Three rounds, from
 					a paper puzzle through drawn faces to arguments: in each you judge against a clock, then
 					explain with nothing offered to choose from and no clock, then say which came first.
 				</Prose>
@@ -300,7 +301,7 @@
 				<Prose>
 					Put this next to the loop. A person who cannot show their working, and who has spent
 					years failing at things everyone else finds easy, has two independent reasons to conclude
-					that the good results were flukes. Neither reason is evidence. Both feel like it.
+					that the good results were flukes. Both feel like evidence.
 				</Prose>
 			</Section>
 
@@ -310,15 +311,15 @@
 					group, so the whole picture is extrapolated from people a standard deviation or two
 					lower. Second, the numbers in these toys are mostly models drawn to show a shape; the bar
 					heights, curves, grids, rulebook and puzzles are mine. The exceptions are in Toy 4, where
-					the composite of 162 and the floor of 118 are real anchors and the two reasoning peaks are
-					inferred from them, not measured. Third, the lived-experience material comes largely from
+					the composite of 162 and the floor of 118 are real anchors and the two reasoning
+					peaks are inferred from them. Third, the lived-experience material comes largely from
 					clinicians and from people describing their own lives, and above 160 it is a few dozen
-					children in a century of case notes. It is consistent and vivid. It is not measurement.
+					children in a century of case notes. It is consistent and vivid, and nobody has measured it.
 				</Prose>
 				<Prose>
 					One thing that does hold up: medication seems to work about as well at high IQ as at any
 					other, and the practical corrections are the same ones anyone with ADHD needs, structure
-					outside the head rather than resolve inside it. The difference for this person is that
+					outside the head. The difference for this person is that
 					they will be told they don&rsquo;t need any of it, by people who saw the rail timetable
 					and never saw the expense form.
 				</Prose>

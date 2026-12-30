@@ -28,6 +28,7 @@ describe('ExplainerCard, collapsed', () => {
 			for (const tag of explainer.tags) {
 				expect(hrefs.some((h) => h?.endsWith(`/tag/${tag}`))).toBe(true);
 			}
+			expect(container.querySelector('.strapline')?.textContent).toBe(explainer.strapline);
 			expect(container.querySelector('button a, a button')).toBeNull();
 			expect(container.querySelector('button')?.getAttribute('aria-expanded')).toBe('false');
 		});
