@@ -30,6 +30,7 @@ describe('getExplainersByTag', () => {
 				'4-englishes',
 				'inherited-property',
 				'reach',
+				'same-spot-different-world',
 				'the-break',
 				'the-older-layer',
 				'the-other-face'

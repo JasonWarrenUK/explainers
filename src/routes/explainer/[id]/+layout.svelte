@@ -11,14 +11,14 @@
 	 * applying the choice and keeps the hub's dark tokens away
 	 * (src/lib/theme/tokens.ts).
 	 *
-	 * Reach is drawn in both light and dark, so it leaves the meta out and the
-	 * bar's control works on it.
+	 * Reach and Same Spot, Different World are drawn in both light and dark, so
+	 * they leave the meta out and the bar's control works on them.
 	 *
 	 * Moving between pages without a reload, <html> has to be put right by
 	 * hand: the choice comes off on the way into a fixed page, and goes back on
-	 * for Reach or on the way out to a hub page.
+	 * for one of those two or on the way out to a hub page.
 	 */
-	const DRAWN_IN_BOTH = new Set(['reach']);
+	const DRAWN_IN_BOTH = new Set(['reach', 'same-spot-different-world']);
 	const fixedLook = $derived(!DRAWN_IN_BOTH.has(page.params.id ?? ''));
 
 	function applySavedChoice(): void {

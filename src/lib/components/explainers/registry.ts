@@ -13,5 +13,6 @@ export const explainerComponents: Record<string, () => Promise<{ default: Compon
 	'norway-is-not-a-boolean': () => import('./NorwayIsNotABoolean.svelte'),
 	'last-verified': () => import('./LastVerified.svelte'),
 	'colour-is-a-defect': () => import('./colour-is-a-defect/ColourIsADefect.svelte'),
-	reach: () => import('./reach/Reach.svelte')
+	reach: () => import('./reach/Reach.svelte'),
+	'same-spot-different-world': () => import('./same-spot/SameSpot.svelte')
 };
