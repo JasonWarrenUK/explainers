@@ -1,0 +1,76 @@
+/*
+ * Same Spot, Different World: every colour outside the pictures themselves.
+ * Scoped with :has(.same-spot) so nothing here outlives the page, and written
+ * out twice because the explainer's nav and footer read the same values.
+ *
+ * The --same-spot-livery-* bridge is what livery.ts reads (see Reach's, which
+ * works the same way): on this page the nav and footer follow the light/dark
+ * choice; anywhere else it is unset and the card's yellow applies.
+ */
+:root:has(.same-spot) {
+	--same-spot-paper: #ffffff;
+	--same-spot-ink: #1b1f24;
+	--same-spot-ink-soft: #4c545c;
+	--same-spot-line: #d5d9db;
+	--same-spot-pressed: #fdf3cd;
+
+	--same-spot-village-text: #1f5135;
+	--same-spot-manchester-text: #8a2f25;
+	--same-spot-boston-text: #1f3f63;
+	--same-spot-barbados-text: #0c5a5e;
+	--same-spot-all-text: #34383e;
+
+	/* The same in light and dark: grounds for white text, and the key colour. */
+	--same-spot-village: #1f5135;
+	--same-spot-manchester: #7d2b22;
+	--same-spot-boston: #1f3f63;
+	--same-spot-barbados: #0b5458;
+	--same-spot-all: #34383e;
+	--same-spot-key: #f4c62e;
+	--same-spot-black: #1b1f24;
+	--same-spot-white: #ffffff;
+
+	--same-spot-display: 'Libre Caslon Text', Georgia, serif;
+	--same-spot-body: 'Source Sans 3', system-ui, sans-serif;
+
+	--same-spot-livery-ground: var(--same-spot-paper);
+	--same-spot-livery-panel: var(--same-spot-paper);
+	--same-spot-livery-ink: var(--same-spot-ink);
+	--same-spot-livery-ink-soft: var(--same-spot-ink-soft);
+	--same-spot-livery-rule: var(--same-spot-line);
+	--same-spot-livery-accent: var(--same-spot-village-text);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:has(.same-spot):not([data-theme='light']) {
+		--same-spot-paper: #15181b;
+		--same-spot-ink: #eceae4;
+		--same-spot-ink-soft: #b9bfc3;
+		--same-spot-line: #363d42;
+		--same-spot-pressed: #3b3312;
+		--same-spot-village-text: #8fd0a6;
+		--same-spot-manchester-text: #f0a594;
+		--same-spot-boston-text: #9cc3ea;
+		--same-spot-barbados-text: #7fd3d4;
+		--same-spot-all-text: #d5d9db;
+	}
+	:root:has(.same-spot):not([data-theme='light']) .same-spot {
+		color-scheme: dark;
+	}
+}
+
+:root:has(.same-spot)[data-theme='dark'] {
+	--same-spot-paper: #15181b;
+	--same-spot-ink: #eceae4;
+	--same-spot-ink-soft: #b9bfc3;
+	--same-spot-line: #363d42;
+	--same-spot-pressed: #3b3312;
+	--same-spot-village-text: #8fd0a6;
+	--same-spot-manchester-text: #f0a594;
+	--same-spot-boston-text: #9cc3ea;
+	--same-spot-barbados-text: #7fd3d4;
+	--same-spot-all-text: #d5d9db;
+}
+:root:has(.same-spot)[data-theme='dark'] .same-spot {
+	color-scheme: dark;
+}
